@@ -1,69 +1,69 @@
 {
-  "generatedAt": "2026-12-26T17:20:00Z",
+  "generatedAt": "2026-12-26T17:52:00Z",
   "voiceover": "audio/voiceover.mp3",
   "broll": {
-    "ep02_earth_space": "broll/ep02_earth_space.mp4",
-    "ep02_coffee_office": "broll/ep02_coffee_office.mp4",
-    "ep02_clock_time": "broll/ep02_clock_time.mp4",
-    "ep02_office_work": "broll/ep02_office_work.mp4",
-    "ep02_city_aerial": "broll/ep02_city_aerial.mp4",
-    "ep02_highway_traffic": "broll/ep02_highway_traffic.mp4",
-    "ep02_car_driving": "broll/ep02_car_driving.mp4",
-    "ep02_airplane_clouds": "broll/ep02_airplane_clouds.mp4",
-    "ep02_airplane_wing": "broll/ep02_airplane_wing.mp4",
-    "ep02_ocean_waves": "broll/ep02_ocean_waves.mp4",
-    "ep02_ocean_coast": "broll/ep02_ocean_coast.mp4",
-    "ep02_skyscrapers": "broll/ep02_skyscrapers.mp4",
-    "ep02_construction_steel": "broll/ep02_construction_steel.mp4",
-    "ep02_news_studio": "broll/ep02_news_studio.mp4",
-    "ep02_smartphone_social": "broll/ep02_smartphone_social.mp4",
-    "ep02_science_lab": "broll/ep02_science_lab.mp4",
-    "ep02_empty_street": "broll/ep02_empty_street.mp4",
-    "ep02_crowd_walking": "broll/ep02_crowd_walking.mp4",
-    "ep02_metro_train": "broll/ep02_metro_train.mp4",
-    "ep02_traffic_light": "broll/ep02_traffic_light.mp4",
-    "ep02_home_interior": "broll/ep02_home_interior.mp4",
-    "ep02_laptop_work": "broll/ep02_laptop_work.mp4",
-    "ep02_basketball_court": "broll/ep02_basketball_court.mp4",
-    "ep02_parkour_jump": "broll/ep02_parkour_jump.mp4"
+    "ep03_morning_wake": "broll/ep03_morning_wake.mp4",
+    "ep03_couple_talk": "broll/ep03_couple_talk.mp4",
+    "ep03_office_meeting": "broll/ep03_office_meeting.mp4",
+    "ep03_phone_chat": "broll/ep03_phone_chat.mp4",
+    "ep03_boss_desk": "broll/ep03_boss_desk.mp4",
+    "ep03_tv_interview": "broll/ep03_tv_interview.mp4",
+    "ep03_news_broadcast": "broll/ep03_news_broadcast.mp4",
+    "ep03_billboard_city": "broll/ep03_billboard_city.mp4",
+    "ep03_soda_drink": "broll/ep03_soda_drink.mp4",
+    "ep03_money_bank": "broll/ep03_money_bank.mp4",
+    "ep03_dating_phone": "broll/ep03_dating_phone.mp4",
+    "ep03_court_gavel": "broll/ep03_court_gavel.mp4",
+    "ep03_restaurant_quiet": "broll/ep03_restaurant_quiet.mp4",
+    "ep03_family_dinner": "broll/ep03_family_dinner.mp4",
+    "ep03_stock_market": "broll/ep03_stock_market.mp4",
+    "ep03_crowd_street": "broll/ep03_crowd_street.mp4",
+    "ep03_social_scroll": "broll/ep03_social_scroll.mp4",
+    "ep03_psychologist": "broll/ep03_psychologist.mp4",
+    "ep03_thinking_window": "broll/ep03_thinking_window.mp4",
+    "ep03_contract_sign": "broll/ep03_contract_sign.mp4",
+    "ep03_weather_sky": "broll/ep03_weather_sky.mp4",
+    "ep03_friends_laugh": "broll/ep03_friends_laugh.mp4",
+    "ep03_sunrise_relief": "broll/ep03_sunrise_relief.mp4",
+    "ep03_city_calm": "broll/ep03_city_calm.mp4"
   },
   "music": [
     {
-      "file": "music/ep02/01_hook_chill.mp3",
+      "file": "music/ep03/01_hook_mystery.mp3",
       "mood": "experimentos_mentales",
       "credit": "Cheel - Blue Dream (YouTube Audio Library)"
     },
     {
-      "file": "music/ep02/02_min1_quirky.mp3",
+      "file": "music/ep03/02_min1_quirky.mp3",
       "mood": "experimentos_mentales",
       "credit": "Toby Fox - sans. (Undertale OST)"
     },
     {
-      "file": "music/ep02/03_hour1_morning.mp3",
+      "file": "music/ep03/03_hour1_morning.mp3",
       "mood": "experimentos_mentales",
       "credit": "Edvard Grieg - Morning Mood (Dominio público)"
     },
     {
-      "file": "music/ep02/04_day1_days.mp3",
+      "file": "music/ep03/04_day1_chill.mp3",
       "mood": "experimentos_mentales",
       "credit": "LAKEY INSPIRED - Better Days (CC / crédito requerido)"
     },
     {
-      "file": "music/ep02/05_week1_energy.mp3",
+      "file": "music/ep03/05_week1_energy.mp3",
       "mood": "experimentos_mentales",
       "credit": "Electro-Light - Symbolism [NCS Release] (NCS / crédito requerido)"
     },
     {
-      "file": "music/ep02/06_outro_drama.mp3",
+      "file": "music/ep03/06_outro_reflect.mp3",
       "mood": "experimentos_mentales",
-      "credit": "W. A. Mozart - Lacrimosa (Dominio público)"
+      "credit": "C418 - Sweden (Minecraft OST)"
     }
   ],
   "memes": {
-    "ep02_meme_seinfeld": "memes/ep02_meme_seinfeld.mp4",
-    "ep02_meme_fine": "memes/ep02_meme_fine.mp4",
-    "ep02_meme_violin": "memes/ep02_meme_violin.mp4",
-    "ep02_meme_judge": "memes/ep02_meme_judge.mp4"
+    "ep03_meme_sideeye": "memes/ep03_meme_sideeye.mp4",
+    "ep03_meme_fine": "memes/ep03_meme_fine.mp4",
+    "ep03_meme_violin": "memes/ep03_meme_violin.mp4",
+    "ep03_meme_judge": "memes/ep03_meme_judge.mp4"
   },
   "pets": {
     "mirada_juzgadora": "memes/pets/cat_judging.png",

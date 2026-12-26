@@ -47,7 +47,7 @@ export const EditorialCutout: React.FC<EditorialCutoutProps> = ({
         padding: isVertical ? '0 76px 200px' : '0 260px',
       }}
     >
-      <Audio src={staticFile('sfx/impact.wav')} volume={0.3} />
+      <Audio src={staticFile('sfx/paper_rustle.wav')} volume={0.22} />
 
       <div
         style={{

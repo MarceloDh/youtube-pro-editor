@@ -1,5 +1,12 @@
 import React from 'react';
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import {
+  AbsoluteFill,
+  OffthreadVideo,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 import { HandInkedCharacter, type CharacterAction } from './HandInkedCharacter';
 import { FONTS } from '../fonts';
 
@@ -11,9 +18,15 @@ export type PropPreset =
   | 'megaphone_alert'
   | 'globe_spin'
   | 'falling_vase'
-  | 'phone_scroll';
+  | 'phone_scroll'
+  | 'truth_bubble'
+  | 'lie_detector'
+  | 'contract_doc'
+  | 'tv_mic';
 
 export type SceneFraming = 'full' | 'closeup' | 'object_only';
+
+export type HandInkedBgVariant = 'mixed_media' | 'parallax_25d' | 'comic_burst';
 
 interface HandInkedSceneProps {
   action: CharacterAction;
@@ -22,6 +35,10 @@ interface HandInkedSceneProps {
   flipX?: boolean;
   prop: PropPreset;
   framing?: SceneFraming;
+  bgVariant?: HandInkedBgVariant;
+  brollBg?: string;
+  phaseColor?: string;
+  comicColor?: string;
   accentText?: string;
   inkColor: string;
   accentColor: string;
@@ -29,67 +46,8 @@ interface HandInkedSceneProps {
 
 const INK = '#18181B';
 
-const GroundEnvironment: React.FC<{ prop: PropPreset; inkColor: string }> = ({ prop, inkColor }) => {
-  const stroke = {
-    stroke: inkColor,
-    strokeWidth: 4,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-  };
-
-  return (
-    <svg
-      width="1920"
-      height="1080"
-      viewBox="0 0 1920 1080"
-      style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
-    >
-      {/* Mobiliario mínimo de fondo según contexto */}
-      {(prop === 'floating_coffee' || prop === 'seatbelt_chair') && (
-        <g>
-          {/* Ventana de oficina minimalista */}
-          <rect x="140" y="130" width="380" height="310" fill="#DBEAFE" {...stroke} />
-          <line x1="330" y1="130" x2="330" y2="440" {...stroke} />
-          <line x1="140" y1="285" x2="520" y2="285" {...stroke} />
-          {/* Escritorio de oficina en plano medio */}
-          <rect x="1160" y="690" width="600" height="36" fill="#D6D3D1" {...stroke} />
-          <rect x="1200" y="726" width="28" height="194" fill="#A8A29E" {...stroke} />
-          <rect x="1690" y="726" width="28" height="194" fill="#A8A29E" {...stroke} />
-        </g>
-      )}
-
-      {prop === 'basketball_zero_g' && (
-        <g>
-          {/* Cancha: piso de madera plano y arco de 3 puntos */}
-          <rect x="0" y="880" width="1920" height="200" fill="#E7CFA8" />
-          <line x1="0" y1="880" x2="1920" y2="880" {...stroke} strokeWidth={5} />
-          <ellipse cx="1320" cy="960" rx="460" ry="70" fill="none" stroke="#EA580C" strokeWidth="7" opacity="0.7" />
-        </g>
-      )}
-
-      {(prop === 'clock_1200' || prop === 'falling_vase' || prop === 'globe_spin') && (
-        <g>
-          {/* Zócalo de habitación + estante minimalista */}
-          <rect x="0" y="885" width="1920" height="195" fill="#E8E1D4" />
-          <rect x="130" y="390" width="310" height="22" fill="#A8A29E" {...stroke} />
-          <rect x="170" y="325" width="38" height="65" fill="#E04F26" {...stroke} />
-          <rect x="215" y="340" width="34" height="50" fill="#2563EB" {...stroke} />
-        </g>
-      )}
-
-      {prop === 'megaphone_alert' && (
-        <g>
-          {/* Vereda / podio callejero */}
-          <rect x="0" y="885" width="1920" height="195" fill="#DCD7CD" />
-          <rect x="1180" y="760" width="360" height="125" fill="#C7C0B5" {...stroke} />
-        </g>
-      )}
-
-      {/* Línea de suelo orgánica en todas las escenas */}
-      <line x1="80" y1="885" x2="1840" y2="885" stroke={INK} strokeWidth={5} strokeLinecap="round" />
-    </svg>
-  );
-};
+const STICKER_FILTER =
+  'drop-shadow(4px 0 0 #FFFFFF) drop-shadow(-4px 0 0 #FFFFFF) drop-shadow(0 4px 0 #FFFFFF) drop-shadow(0 -4px 0 #FFFFFF) drop-shadow(0 14px 26px rgba(0,0,0,0.48))';
 
 const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number; fps: number; big?: boolean }> = ({
   prop,
@@ -98,9 +56,9 @@ const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number
   fps,
   big = false,
 }) => {
-  const floatY = Math.sin(frame * 0.14) * 18;
+  const floatY = Math.sin(frame * 0.14) * 14;
   const enter = spring({ frame, fps, config: { damping: 14, stiffness: 170 } });
-  const scaleFactor = big ? 1.32 : 1;
+  const scaleFactor = big ? 1.28 : 1;
   const stroke = {
     stroke: INK,
     strokeWidth: 4,
@@ -108,19 +66,97 @@ const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number
     strokeLinejoin: 'round' as const,
   };
 
+  if (prop === 'truth_bubble') {
+    return (
+      <svg width={480 * scaleFactor} height={420 * scaleFactor} viewBox="0 0 480 420" style={{ transform: `translateY(${floatY * 0.5}px) scale(${0.86 + enter * 0.14})` }}>
+        <path
+          d="M 55 75 Q 55 45 95 45 H 385 Q 425 45 425 75 V 255 Q 425 285 385 285 H 185 L 115 355 L 125 285 H 95 Q 55 285 55 255 Z"
+          fill="#FFFDF8"
+          {...stroke}
+          strokeWidth={7}
+        />
+        <path d="M 60 250 V 255 Q 60 280 95 280 H 385 Q 420 280 420 255 V 225 H 60 Z" fill="#E7E5E4" />
+        <text x="240" y="152" textAnchor="middle" fill={accentColor} fontSize="56" fontWeight="800" fontFamily={FONTS.display}>
+          100%
+        </text>
+        <text x="240" y="218" textAnchor="middle" fill={INK} fontSize="48" fontWeight="800" fontFamily={FONTS.display}>
+          SIN FILTRO
+        </text>
+      </svg>
+    );
+  }
+
+  if (prop === 'lie_detector') {
+    const needleX = 120 + ((frame * 9) % 240);
+    const wavePts = Array.from({ length: 16 }, (_, i) => {
+      const x = 90 + i * 20;
+      const amp = i % 3 === 0 ? 52 : 20;
+      const y = 210 + Math.sin(frame * 0.45 + i * 1.1) * amp;
+      return `${x},${y.toFixed(1)}`;
+    }).join(' ');
+    return (
+      <svg width={480 * scaleFactor} height={420 * scaleFactor} viewBox="0 0 480 420">
+        <rect x="45" y="70" width="390" height="280" fill="#27272A" {...stroke} strokeWidth={7} />
+        <rect x="75" y="105" width="330" height="200" fill="#FAF6EE" {...stroke} strokeWidth={5} />
+        <polyline points={wavePts} fill="none" stroke={accentColor} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1={needleX} y1="105" x2={needleX} y2="305" stroke="#0F766E" strokeWidth="4" strokeDasharray="8 6" />
+        <circle cx="95" cy="328" r="10" fill="#EF4444" />
+        <circle cx="128" cy="328" r="10" fill="#22C55E" />
+        <text x="392" y="336" textAnchor="end" fill="#FACC15" fontSize="28" fontWeight="800" fontFamily={FONTS.display}>
+          POLÍGRAFO
+        </text>
+      </svg>
+    );
+  }
+
+  if (prop === 'contract_doc') {
+    const stampPop = spring({ frame: Math.max(0, frame - 12), fps, config: { damping: 10, stiffness: 280 } });
+    return (
+      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440" style={{ transform: `rotate(${-3 + Math.sin(frame * 0.08) * 1.5}deg)` }}>
+        <rect x="85" y="45" width="290" height="350" fill="#18181B" transform="translate(14 14)" />
+        <rect x="85" y="45" width="290" height="350" fill="#FFFDF8" {...stroke} strokeWidth={6} />
+        <rect x="118" y="88" width="180" height="20" fill={INK} />
+        <rect x="118" y="138" width="224" height="12" fill="#A1A1AA" />
+        <rect x="118" y="168" width="202" height="12" fill="#A1A1AA" />
+        <rect x="118" y="198" width="218" height="12" fill="#A1A1AA" />
+        <rect x="118" y="228" width="160" height="12" fill="#A1A1AA" />
+        <g transform={`translate(230 300) scale(${1.5 - stampPop * 0.5}) rotate(-12)`} opacity={stampPop}>
+          <rect x="-105" y="-32" width="210" height="64" fill="none" stroke="#DC2626" strokeWidth="7" />
+          <text x="0" y="12" textAnchor="middle" fill="#DC2626" fontSize="34" fontWeight="800" fontFamily={FONTS.display}>
+            ANULADO
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  if (prop === 'tv_mic') {
+    const pulse = 1 + Math.sin(frame * 0.35) * 0.08;
+    return (
+      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
+        <g transform={`translate(230 220) rotate(-18)`}>
+          <rect x="-26" y="15" width="52" height="150" fill="#27272A" {...stroke} strokeWidth={6} />
+          <rect x="-56" y="45" width="112" height="58" fill="#B91C1C" {...stroke} strokeWidth={5} />
+          <text x="0" y="83" textAnchor="middle" fill="#FFFDF8" fontSize="28" fontWeight="800" fontFamily={FONTS.display}>
+            VIVO
+          </text>
+          <circle cx="0" cy="-42" r={56 * pulse} fill="#52525B" {...stroke} strokeWidth={6} />
+          <path d="M -38 -42 H 38 M -32 -66 H 32 M -32 -18 H 32" stroke="#18181B" strokeWidth="4" />
+        </g>
+        <circle cx="345" cy="95" r="18" fill="#EF4444" opacity={Math.floor(frame / 10) % 2 === 0 ? 1 : 0.25} />
+      </svg>
+    );
+  }
+
   if (prop === 'floating_coffee') {
     return (
       <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
         <g transform={`translate(230 ${145 + floatY}) scale(${enter})`}>
           <circle cx="0" cy="0" r="68" fill="#6F4E37" {...stroke} />
           <path d="M -64 -10 A 68 68 0 0 0 36 58 Q -22 36 -42 -26 Z" fill="#4E342E" />
-          <ellipse cx="-24" cy="-24" rx="18" ry="12" fill="#A1887F" opacity="0.7" />
         </g>
-        <circle cx="120" cy={105 - floatY} r="14" fill="#6F4E37" {...stroke} />
-        <circle cx="335" cy={170 + floatY * 0.8} r="18" fill="#6F4E37" {...stroke} />
         <g transform={`translate(220 ${305 - floatY * 0.6}) rotate(-18)`}>
           <path d="M -68 -50 L 68 -50 L 58 62 L -58 62 Z" fill="#FAF6EE" {...stroke} />
-          <path d="M -66 -48 L -22 -48 L -18 60 L -56 60 Z" fill="#E6DFD2" />
           <path d="M 64 -32 C 112 -32, 112 34, 60 34" fill="none" stroke={INK} strokeWidth="10" />
         </g>
       </svg>
@@ -132,10 +168,6 @@ const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number
     return (
       <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440" style={{ transform: `scale(${0.85 + enter * 0.15})` }}>
         <circle cx="230" cy="220" r="158" fill="#FAF6EE" {...stroke} strokeWidth={8} />
-        <path d="M 230 62 A 158 158 0 0 0 112 325 Q 158 232 230 62 Z" fill="#E6DFD2" />
-        {[0, 90, 180, 270].map((deg) => (
-          <line key={deg} x1="230" y1="82" x2="230" y2="108" stroke={INK} strokeWidth="10" transform={`rotate(${deg} 230 220)`} />
-        ))}
         <line x1="230" y1="220" x2="230" y2="122" stroke={INK} strokeWidth="14" strokeLinecap="round" />
         <line x1="230" y1="220" x2="230" y2="100" stroke={accentColor} strokeWidth="8" strokeLinecap="round" transform={`rotate(${tickRot} 230 220)`} />
         <circle cx="230" cy="220" r="14" fill={accentColor} {...stroke} />
@@ -143,69 +175,7 @@ const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number
     );
   }
 
-  if (prop === 'seatbelt_chair') {
-    return (
-      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440" style={{ transform: `translateY(${floatY * 0.4}px)` }}>
-        <rect x="145" y="65" width="170" height="190" fill="#2563EB" {...stroke} strokeWidth={6} />
-        <rect x="148" y="68" width="54" height="184" fill="#1D4ED8" />
-        <line x1="150" y1="78" x2="310" y2="245" stroke="#FFE156" strokeWidth="20" strokeLinecap="round" />
-        <line x1="310" y1="78" x2="150" y2="245" stroke="#FFE156" strokeWidth="20" strokeLinecap="round" />
-        <rect x="206" y="138" width="48" height="44" fill="#18181B" {...stroke} />
-        <rect x="125" y="255" width="210" height="40" fill="#2563EB" {...stroke} strokeWidth={6} />
-        <rect x="218" y="295" width="24" height="82" fill="#52525B" {...stroke} />
-        <line x1="145" y1="380" x2="315" y2="380" stroke={INK} strokeWidth="14" strokeLinecap="round" />
-      </svg>
-    );
-  }
-
-  if (prop === 'basketball_zero_g') {
-    const ballY = 250 + Math.sin(frame * 0.16) * 85;
-    return (
-      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
-        <rect x="115" y="45" width="230" height="145" fill="#FAF6EE" {...stroke} strokeWidth={7} />
-        <rect x="180" y="100" width="100" height="72" fill="none" stroke={accentColor} strokeWidth="8" />
-        <ellipse cx="230" cy="190" rx="58" ry="14" fill="none" stroke={accentColor} strokeWidth="10" />
-        <g transform={`translate(230 ${ballY}) rotate(${frame * 3})`}>
-          <circle cx="0" cy="0" r="56" fill="#EA580C" {...stroke} strokeWidth={6} />
-          <path d="M -52 0 H 52 M 0 -52 V 52" stroke={INK} strokeWidth="5" />
-          <path d="M -36 -38 Q -10 0 -36 38 M 36 -38 Q 10 0 36 38" fill="none" stroke={INK} strokeWidth="4" />
-        </g>
-      </svg>
-    );
-  }
-
-  if (prop === 'megaphone_alert') {
-    const wave = 0.75 + ((frame % 18) / 18) * 0.45;
-    return (
-      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
-        <g transform={`translate(210 220) rotate(${Math.sin(frame * 0.3) * 6})`}>
-          <path d="M -95 -36 L 75 -118 L 75 118 L -95 36 Z" fill={accentColor} {...stroke} strokeWidth={6} />
-          <path d="M -95 8 L 75 44 L 75 118 L -95 36 Z" fill="#B91C1C" />
-          <rect x="-125" y="34" width="44" height="92" fill={INK} {...stroke} />
-          <path d="M 110 -58 Q 148 0 110 58" fill="none" stroke={INK} strokeWidth="8" strokeLinecap="round" transform={`scale(${wave})`} />
-          <path d="M 142 -92 Q 192 0 142 92" fill="none" stroke={accentColor} strokeWidth="8" strokeLinecap="round" transform={`scale(${wave})`} />
-        </g>
-      </svg>
-    );
-  }
-
-  if (prop === 'falling_vase') {
-    const dropY = 120 + floatY;
-    return (
-      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
-        <g transform={`translate(230 ${dropY}) rotate(${14 + Math.sin(frame * 0.12) * 8})`}>
-          <path d="M -32 -78 H 32 L 24 -36 C 68 -8, 68 78, 32 96 H -32 C -68 78, -68 -8, -24 -36 Z" fill="#F59E0B" {...stroke} strokeWidth={6} />
-          <path d="M -22 -36 C -58 -6, -58 76, -26 94 H -8 C -30 60, -28 0, -10 -36 Z" fill="#D97706" />
-          <line x1="0" y1="-78" x2="-12" y2="-132" stroke="#16A34A" strokeWidth="8" strokeLinecap="round" />
-          <circle cx="-16" cy="-140" r="18" fill="#E11D48" {...stroke} />
-        </g>
-        <text x="230" y="385" textAnchor="middle" fill={accentColor} fontSize="50" fontWeight="800" fontFamily={FONTS.display}>
-          ¡CUIDADO!
-        </text>
-      </svg>
-    );
-  }
-
+  // globe_spin fallback
   return (
     <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
       <g transform={`translate(230 ${220 + floatY * 0.4}) rotate(${frame * 1.1})`}>
@@ -225,25 +195,127 @@ export const HandInkedScene: React.FC<HandInkedSceneProps> = ({
   flipX = false,
   prop,
   framing = 'full',
+  bgVariant = 'parallax_25d',
+  brollBg,
+  phaseColor = '#E0E7FF',
+  comicColor = '#D97706',
   accentText,
   inkColor,
   accentColor,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
+  const t = Math.min(1, frame / Math.max(1, durationInFrames));
   const badgePop = spring({ frame: Math.max(0, frame - 6), fps, config: { damping: 12, stiffness: 230 } });
+
+  // Paralaje 2.5D: 3 velocidades distintas de cámara
+  const bgShift = (t - 0.5) * -28;
+  const midShift = (t - 0.5) * -56;
+  const fgScale = 1 + t * 0.06;
+
+  const isLightText = bgVariant === 'mixed_media' || bgVariant === 'comic_burst';
+  const headlineColor = isLightText ? '#FFFDF8' : inkColor;
+  const headlineShadow = isLightText ? '6px 6px 0 #18181B' : 'none';
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
-      <GroundEnvironment prop={prop} inkColor={inkColor} />
+      {/* VARIANTE 1: MIXED-MEDIA (B-roll real con blur(3px) y brillo 85% + sticker blanco) */}
+      {bgVariant === 'mixed_media' && (
+        <AbsoluteFill style={{ backgroundColor: '#18181B' }}>
+          {brollBg ? (
+            <OffthreadVideo
+              src={staticFile(brollBg)}
+              muted
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'blur(3px) brightness(0.85) contrast(1.06) saturate(0.92)',
+                transform: `scale(${1.04 + t * 0.05})`,
+              }}
+            />
+          ) : null}
+          <AbsoluteFill
+            style={{
+              background: 'linear-gradient(180deg, rgba(15,15,18,0.18) 0%, rgba(15,15,18,0.42) 100%)',
+            }}
+          />
+        </AbsoluteFill>
+      )}
 
+      {/* VARIANTE 2: ESCENARIO 2.5D CON PARALAJE (3 capas SVG: pared + luz diagonal, mobiliario, personaje) */}
+      {bgVariant === 'parallax_25d' && (
+        <>
+          {/* Capa 1: Pared con color de la fase + luz diagonal de ventana */}
+          <AbsoluteFill style={{ backgroundColor: phaseColor, transform: `translateX(${bgShift}px) scale(1.08)` }}>
+            <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+              <rect x="0" y="0" width="1920" height="870" fill={phaseColor} />
+              {/* Ventana + haz de luz diagonal cálido */}
+              <polygon points="180,140 540,140 1280,870 760,870" fill="#FFFDF8" opacity="0.28" />
+              <rect x="180" y="140" width="360" height="310" fill="#E0F2FE" stroke={INK} strokeWidth={5} />
+              <line x1="360" y1="140" x2="360" y2="450" stroke={INK} strokeWidth={5} />
+              <line x1="180" y1="295" x2="540" y2="295" stroke={INK} strokeWidth={5} />
+              {/* Zócalo y suelo */}
+              <rect x="0" y="870" width="1920" height="210" fill="#D6D3D1" />
+              <line x1="0" y1="870" x2="1920" y2="870" stroke={INK} strokeWidth={6} />
+            </svg>
+          </AbsoluteFill>
+
+          {/* Capa 2: Mobiliario / siluetas editoriales en plano medio */}
+          <AbsoluteFill style={{ transform: `translateX(${midShift}px) scale(1.05)`, pointerEvents: 'none' }}>
+            <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+              <rect x="1180" y="675" width="560" height="34" fill="#A8A29E" stroke={INK} strokeWidth={5} />
+              <rect x="1220" y="709" width="26" height="161" fill="#78716C" stroke={INK} strokeWidth={5} />
+              <rect x="1675" y="709" width="26" height="161" fill="#78716C" stroke={INK} strokeWidth={5} />
+              <rect x="1320" y="595" width="145" height="80" fill="#27272A" stroke={INK} strokeWidth={5} />
+              <rect x="148" y="520" width="260" height="24" fill="#78716C" stroke={INK} strokeWidth={5} />
+              <rect x="180" y="450" width="38" height="70" fill={accentColor} stroke={INK} strokeWidth={5} />
+              <rect x="228" y="468" width="34" height="52" fill="#0F766E" stroke={INK} strokeWidth={5} />
+            </svg>
+          </AbsoluteFill>
+        </>
+      )}
+
+      {/* VARIANTE 3: FONDO CÓMIC ANIMADO (rayos radiales giratorios + halftone diagonal sobre color vibrante) */}
+      {bgVariant === 'comic_burst' && (
+        <AbsoluteFill style={{ backgroundColor: comicColor }}>
+          <svg
+            width="1920"
+            height="1080"
+            viewBox="0 0 1920 1080"
+            style={{ position: 'absolute', inset: 0 }}
+          >
+            <g transform={`translate(960 540) rotate(${frame * 0.65})`}>
+              {Array.from({ length: 16 }, (_, i) => (
+                <polygon
+                  key={i}
+                  points="0,0 -95,-1400 95,-1400"
+                  fill="#FFFDF8"
+                  opacity="0.18"
+                  transform={`rotate(${i * 22.5})`}
+                />
+              ))}
+            </g>
+          </svg>
+          <AbsoluteFill
+            style={{
+              backgroundImage: 'radial-gradient(#18181B33 2.4px, transparent 2.4px)',
+              backgroundSize: '26px 26px',
+              backgroundPosition: `${(frame * 1.1) % 26}px ${(frame * 0.8) % 26}px`,
+            }}
+          />
+        </AbsoluteFill>
+      )}
+
+      {/* Capa 3: Personaje + Prop en primer plano */}
       <AbsoluteFill
         style={{
           flexDirection: 'row',
           alignItems: framing === 'closeup' ? 'flex-end' : 'center',
           justifyContent: 'center',
           gap: framing === 'object_only' ? 0 : 110,
-          padding: framing === 'closeup' ? '0 120px 0' : '0 120px 40px',
+          padding: framing === 'closeup' ? '0 120px 0' : '0 120px 44px',
+          transform: `scale(${fgScale})`,
         }}
       >
         {framing !== 'object_only' ? (
@@ -251,9 +323,10 @@ export const HandInkedScene: React.FC<HandInkedSceneProps> = ({
             style={{
               transform:
                 framing === 'closeup'
-                  ? 'translateY(190px) scale(2.05)'
+                  ? 'translateY(185px) scale(2.05)'
                   : 'translateY(75px) scale(1.45)',
               transformOrigin: 'center bottom',
+              filter: bgVariant === 'mixed_media' || bgVariant === 'comic_burst' ? STICKER_FILTER : undefined,
             }}
           >
             <HandInkedCharacter
@@ -265,14 +338,23 @@ export const HandInkedScene: React.FC<HandInkedSceneProps> = ({
           </div>
         ) : null}
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: framing === 'object_only' ? 980 : 680 }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            maxWidth: framing === 'object_only' ? 980 : 680,
+            filter: bgVariant === 'mixed_media' ? 'drop-shadow(0 12px 24px rgba(0,0,0,0.45))' : undefined,
+          }}
+        >
           {accentText ? (
             <div
               style={{
                 fontFamily: FONTS.display,
                 fontSize: framing === 'object_only' ? 98 : 80,
                 fontWeight: 800,
-                color: inkColor,
+                color: headlineColor,
+                textShadow: headlineShadow,
                 textAlign: 'center',
                 lineHeight: 1.0,
                 letterSpacing: '-0.03em',

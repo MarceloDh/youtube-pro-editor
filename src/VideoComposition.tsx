@@ -1,9 +1,8 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, useVideoConfig } from 'remotion';
+import { AbsoluteFill, useVideoConfig } from 'remotion';
 import { AudioMix, type MusicSegment } from './components/AudioMix';
 import { CleanSubtitles } from './components/CleanSubtitles';
 import { FilmGrain } from './components/FilmGrain';
-import { TornPaperTransition } from './components/TornPaperTransition';
 import { Scene01_Hook } from './scenes/Scene01_Hook';
 import { Scene02_Minute1 } from './scenes/Scene02_Minute1';
 import { Scene03_Hour1Physics } from './scenes/Scene03_Hour1Physics';
@@ -36,7 +35,7 @@ const manifest = assetsManifestJson as AssetsManifest;
 const episodeConfig = episodeConfigJson as EpisodeConfig;
 
 export const VideoComposition: React.FC = () => {
-  const { fps } = useVideoConfig();
+  useVideoConfig();
   const byScene = (name: string) => storyboard.blocks.filter((b) => b.scene === name);
 
   return (
@@ -48,21 +47,7 @@ export const VideoComposition: React.FC = () => {
       <Scene05_Week1Society brief={brief} blocks={byScene('Scene05_Week1Society')} manifest={manifest} />
       <Scene06_SportsAndEnding brief={brief} blocks={byScene('Scene06_SportsAndEnding')} manifest={manifest} />
 
-      {/* Transiciones de papel rasgado entre actos con SFX paper_tear */}
-      {episodeConfig.actTransitions.map((sec, idx) => (
-        <Sequence
-          key={`tear-${idx}`}
-          from={Math.max(0, Math.round(sec * fps) - 5)}
-          durationInFrames={14}
-        >
-          <TornPaperTransition
-            paperColor={brief.palette.bg}
-            inkColor={brief.palette.ink}
-          />
-        </Sequence>
-      ))}
-
-      {/* Subtítulos limpios sin caja únicamente en bloques puntuales (showSubtitles: true) */}
+      {/* Subtítulos limpios adaptativos únicamente en bloques puntuales (showSubtitles: true) */}
       <CleanSubtitles
         words={transcript.words}
         accentColor={brief.palette.accent}
@@ -77,8 +62,8 @@ export const VideoComposition: React.FC = () => {
         blocks={storyboard.blocks}
       />
 
-      {/* Capa global de grano de película (6%) */}
-      <FilmGrain opacity={0.06} />
+      {/* Capa global de grano de película (5%) */}
+      <FilmGrain opacity={0.05} />
     </AbsoluteFill>
   );
 };

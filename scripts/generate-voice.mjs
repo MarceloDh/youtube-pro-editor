@@ -20,44 +20,56 @@ ensureDir(audioDir);
 ensureDir(segmentsDir);
 ensureDir(dataDir);
 
-// Voces más naturales en español recomendadas por defecto
 const voice = brief?.tts?.voice || 'es-ES-AlvaroNeural';
-// Evitar aceleración robótica: +0% por defecto (entre -2% y +0%)
-const rate = brief?.tts?.rate || '+0%';
+const baseRate = brief?.tts?.rate || '+0%';
 
 const finalMp3Path = path.join(audioDir, 'voiceover.mp3');
 const vttPath = path.join(dataDir, 'subtitles.vtt');
 
 /**
- * Divide el guion en segmentos alternando texto y pausas `[pause:0.5s]` (o `[pause:500ms]`).
+ * Divide el guion soportando:
+ * - `[pause:0.5s]` / `[pause:400ms]` (silencios reales FFmpeg)
+ * - `[pace:fast]...[/pace]` (+6% velocidad para secuencias caóticas)
+ * - `[pace:tense]...[/pace]` (-4% velocidad, -3Hz pitch para momentos tensos)
  */
-function splitScriptWithPauses(text) {
-  const regex = /\[pause:\s*([0-9.]+)\s*(ms|s)?\s*\]/gi;
+function parseScriptTokens(text) {
+  const tokenRegex =
+    /\[pause:\s*([0-9.]+)\s*(ms|s)?\s*\]|\[pace:\s*(fast|tense)\s*\]([\s\S]*?)\[\/pace\]/gi;
   const items = [];
   let lastIndex = 0;
   let match;
 
-  while ((match = regex.exec(text)) !== null) {
-    const chunk = text.slice(lastIndex, match.index).trim();
-    if (chunk) items.push({ kind: 'text', value: chunk });
+  while ((match = tokenRegex.exec(text)) !== null) {
+    const plain = text.slice(lastIndex, match.index).trim();
+    if (plain) items.push({ kind: 'text', value: plain, rate: baseRate, pitch: null });
 
-    const num = Number(match[1]);
-    const unit = (match[2] || 's').toLowerCase();
-    const sec = unit === 'ms' ? num / 1000 : num;
-    if (Number.isFinite(sec) && sec > 0) {
-      items.push({ kind: 'pause', durationSec: Math.min(3, Math.max(0.1, sec)) });
+    if (match[1] !== undefined) {
+      const num = Number(match[1]);
+      const unit = (match[2] || 's').toLowerCase();
+      const sec = unit === 'ms' ? num / 1000 : num;
+      if (Number.isFinite(sec) && sec > 0) {
+        items.push({ kind: 'pause', durationSec: Math.min(3, Math.max(0.1, sec)) });
+      }
+    } else if (match[3] && match[4]) {
+      const pace = match[3].toLowerCase();
+      const chunk = match[4].trim();
+      if (chunk) {
+        items.push({
+          kind: 'text',
+          value: chunk,
+          rate: pace === 'fast' ? '+6%' : '-4%',
+          pitch: pace === 'tense' ? '-3Hz' : null,
+        });
+      }
     }
-    lastIndex = regex.lastIndex;
+    lastIndex = tokenRegex.lastIndex;
   }
 
   const tail = text.slice(lastIndex).trim();
-  if (tail) items.push({ kind: 'text', value: tail });
+  if (tail) items.push({ kind: 'text', value: tail, rate: baseRate, pitch: null });
   return items;
 }
 
-/**
- * Obtiene la duración exacta de un archivo de audio con `ffmpeg` (sin depender de ffprobe).
- */
 function getAudioDurationSec(filePath) {
   const res = spawnSync('ffmpeg', ['-i', filePath, '-f', 'null', '-'], {
     encoding: 'utf8',
@@ -120,14 +132,15 @@ function formatVttTime(sec) {
   ).padStart(2, '0')},${String(ms).padStart(3, '0')}`;
 }
 
-const items = splitScriptWithPauses(rawScript);
-if (!items.some((it) => it.kind === 'text')) {
+const items = parseScriptTokens(rawScript);
+const textCount = items.filter((i) => i.kind === 'text').length;
+if (textCount === 0) {
   console.error('[voice] El guion no contiene texto locutable.');
   process.exit(1);
 }
 
 console.log(
-  `[voice] Generando ${items.filter((i) => i.kind === 'text').length} segmento(s) con edge-tts (${voice}, rate=${rate}) y pausas reales...`
+  `[voice] Generando ${textCount} segmento(s) dinámicos con edge-tts (${voice}, baseRate=${baseRate})...`
 );
 
 const concatEntries = [];
@@ -146,23 +159,26 @@ try {
       const segVttPath = path.join(segmentsDir, `seg_${idx}.vtt`);
 
       fs.writeFileSync(txtPath, item.value, 'utf8');
-      execFileSync(
-        'edge-tts',
-        [
-          '--voice',
-          voice,
-          `--rate=${rate}`,
-          '--file',
-          txtPath,
-          '--write-media',
-          mp3Path,
-          '--write-subtitles',
-          segVttPath,
-        ],
-        { stdio: 'inherit' }
-      );
+      const baseArgs = [
+        '--voice',
+        voice,
+        `--rate=${item.rate}`,
+        '--file',
+        txtPath,
+        '--write-media',
+        mp3Path,
+        '--write-subtitles',
+        segVttPath,
+      ];
 
-      // Convertir a WAV uniforme (44.1 kHz, estéreo) para concatenación exacta sin desfase
+      try {
+        const args = item.pitch ? [...baseArgs, `--pitch=${item.pitch}`] : baseArgs;
+        execFileSync('edge-tts', args, { stdio: 'inherit' });
+      } catch {
+        // Fallback automático sin --pitch si algún entorno rechaza el flag
+        execFileSync('edge-tts', baseArgs, { stdio: 'inherit' });
+      }
+
       execFileSync(
         'ffmpeg',
         ['-y', '-i', mp3Path, '-ar', '44100', '-ac', '2', '-c:a', 'pcm_s16le', wavPath],
@@ -173,9 +189,7 @@ try {
       const segVtt = fs.existsSync(segVttPath)
         ? fs.readFileSync(segVttPath, 'utf8')
         : '';
-      const segWords = parseVttToWords(segVtt, cumulativeOffsetSec);
-      allWords.push(...segWords);
-
+      allWords.push(...parseVttToWords(segVtt, cumulativeOffsetSec));
       concatEntries.push(wavPath);
       cumulativeOffsetSec += segDur;
     } else if (item.kind === 'pause') {
@@ -204,10 +218,12 @@ try {
   }
 
   const listPath = path.join(segmentsDir, 'concat.txt');
-  const listContent = concatEntries
-    .map((p) => `file '${p.replace(/\\/g, '/').replace(/'/g, "'\\''")}'`)
-    .join('\n');
-  fs.writeFileSync(listPath, listContent + '\n', 'utf8');
+  fs.writeFileSync(
+    listPath,
+    concatEntries.map((p) => `file '${p.replace(/\\/g, '/').replace(/'/g, "'\\''")}'`).join('\n') +
+      '\n',
+    'utf8'
+  );
 
   const mergedWav = path.join(segmentsDir, 'merged.wav');
   execFileSync(
@@ -216,7 +232,6 @@ try {
     { stdio: 'pipe' }
   );
 
-  // Calidez ligera + compresión suave + normalización -14 LUFS
   execFileSync(
     'ffmpeg',
     [
@@ -233,14 +248,11 @@ try {
     ],
     { stdio: 'pipe' }
   );
-  console.log(
-    '[voice] Audio unido con pausas reales, compresión suave y normalizado a -14 LUFS en public/audio/voiceover.mp3'
-  );
+  console.log('[voice] Audio unido con ritmo dinámico, pausas reales y -14 LUFS.');
 } finally {
   fs.rmSync(segmentsDir, { recursive: true, force: true });
 }
 
-// Reconstruir subtitles.vtt global alineado con los offsets reales
 const vttLines = ['WEBVTT', ''];
 for (let i = 0; i < allWords.length; i += 6) {
   const slice = allWords.slice(i, i + 6);

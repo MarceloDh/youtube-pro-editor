@@ -1,13 +1,20 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig } from 'remotion';
 import { BlueprintPhysicsGraphic } from './BlueprintPhysicsGraphic';
 import { BrollShot } from './BrollShot';
+import { CameraRig } from './CameraRig';
 import { CreativeBackground } from './CreativeBackground';
 import { EditorialCutout } from './EditorialCutout';
 import { HandInkedScene } from './HandInkedScene';
 import { KineticType } from './KineticType';
 import { MemeCutaway } from './MemeCutaway';
 import { PetMemePopup } from './PetMemePopup';
+import { PhaseSeparator } from './PhaseSeparator';
+import {
+  BreakingNewsProp,
+  PhoneNotificationProp,
+  ViralSocialPostProp,
+} from './RealWorldProps';
 import type { AssetsManifest, ProjectBrief, StoryboardBlock } from '../types';
 
 export interface ModularSceneProps {
@@ -32,14 +39,25 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
         const durationInFrames = Math.max(1, Math.round((block.endSec - block.startSec) * fps));
         const bgTheme = block.background ?? 'boiling_paper';
         const brollSrc = block.assetId ? manifest.broll[block.assetId] : undefined;
+        const brollBgSrc = block.brollBgId ? manifest.broll[block.brollBgId] : undefined;
         const memeSrc = block.memeId ? manifest.memes[block.memeId] : undefined;
         const petFile =
           block.petMemeOverlay?.file ??
           (block.petMemeOverlay ? manifest.pets[block.petMemeOverlay.emotion] : undefined);
 
-        return (
-          <Sequence key={block.id} from={from} durationInFrames={durationInFrames}>
-            {block.type !== 'broll_video' && block.type !== 'meme_cutaway' ? (
+        const skipCamera = block.type === 'meme_cutaway' || block.type === 'phase_separator';
+        const needBaseBg =
+          block.type !== 'broll_video' &&
+          block.type !== 'meme_cutaway' &&
+          block.type !== 'vector_character_scene' &&
+          block.type !== 'phase_separator';
+
+        // J-Cut: whoosh sutil 0.3s (9 frames) antes de cada separador de fase
+        const jCutStart = Math.max(0, from - 9);
+
+        const inner = (
+          <>
+            {needBaseBg ? (
               <CreativeBackground
                 theme={bgTheme}
                 baseColor={brief.palette.bg}
@@ -64,8 +82,12 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                 isTalking={block.characterAction === 'talk'}
                 outfitColor={block.outfitColor ?? defaultOutfitColor}
                 flipX={idx % 2 === 1}
-                prop={block.propPreset ?? 'floating_coffee'}
+                prop={block.propPreset ?? 'truth_bubble'}
                 framing={block.framing ?? 'full'}
+                bgVariant={block.bgVariant ?? 'parallax_25d'}
+                brollBg={brollBgSrc}
+                phaseColor={block.phaseColor ?? '#E0E7FF'}
+                comicColor={block.comicColor ?? '#D97706'}
                 accentText={block.accentText}
                 inkColor={brief.palette.ink}
                 accentColor={brief.palette.accent}
@@ -77,7 +99,7 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                 preset={block.blueprintPreset ?? 'gravity_drop'}
                 accentColor={brief.palette.accent}
                 accentText={block.accentText}
-                brollBg={block.brollBgId ? manifest.broll[block.brollBgId] : undefined}
+                brollBg={brollBgSrc}
               />
             ) : null}
 
@@ -99,23 +121,80 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
               />
             ) : null}
 
-            {block.type === 'meme_cutaway' && memeSrc ? (
-              <MemeCutaway src={memeSrc} />
+            {block.type === 'phase_separator' ? (
+              <PhaseSeparator
+                phaseTitle={block.headline ?? 'FASE'}
+                phaseSubtitle={block.phaseSubtitle ?? 'SIGUIENTE NIVEL'}
+                phaseIndex={block.phaseIndex ?? 1}
+                bgColor={block.phaseColor ?? '#0F766E'}
+              />
             ) : null}
 
-            {brief.allowMemes && block.petMemeOverlay?.enabled && petFile ? (
-              <Sequence
-                from={Math.round(block.petMemeOverlay.delaySec * fps)}
-                durationInFrames={Math.max(1, Math.round(block.petMemeOverlay.durationSec * fps))}
-              >
-                <PetMemePopup
-                  src={petFile}
-                  position={idx % 2 === 0 ? 'bottom-right' : 'bottom-left'}
-                  maxWidth={400}
-                />
+            {block.type === 'phone_notification' ? (
+              <PhoneNotificationProp
+                appName={block.appName ?? 'MENSAJES'}
+                sender={block.sender ?? 'Contacto'}
+                message={block.message ?? block.headline ?? ''}
+                accentColor={brief.palette.accent}
+              />
+            ) : null}
+
+            {block.type === 'breaking_news' ? (
+              <BreakingNewsProp
+                headline={block.headline ?? 'ÚLTIMA HORA'}
+                kicker={block.accentText ?? 'ÚLTIMA HORA'}
+                stampText={block.stampText ?? 'EN VIVO'}
+                accentColor={brief.palette.accent}
+              />
+            ) : null}
+
+            {block.type === 'viral_post' ? (
+              <ViralSocialPostProp
+                handle={block.handle ?? '@sin_filtro'}
+                content={block.message ?? block.headline ?? ''}
+                accentColor={brief.palette.accent}
+              />
+            ) : null}
+
+            {block.type === 'meme_cutaway' && memeSrc ? <MemeCutaway src={memeSrc} /> : null}
+          </>
+        );
+
+        return (
+          <React.Fragment key={block.id}>
+            {block.type === 'phase_separator' && from > 9 ? (
+              <Sequence from={jCutStart} durationInFrames={14}>
+                <Audio src={staticFile('sfx/whoosh.wav')} volume={0.14} />
               </Sequence>
             ) : null}
-          </Sequence>
+
+            <Sequence from={from} durationInFrames={durationInFrames}>
+              {skipCamera ? (
+                inner
+              ) : (
+                <CameraRig
+                  mode={block.cameraMode ?? (idx % 3 === 0 ? 'pan' : 'breathe')}
+                  zoomPunch={Boolean(block.cameraPunch)}
+                  microShake={Boolean(block.cameraShake)}
+                >
+                  {inner}
+                </CameraRig>
+              )}
+
+              {brief.allowMemes && block.petMemeOverlay?.enabled && petFile ? (
+                <Sequence
+                  from={Math.round(block.petMemeOverlay.delaySec * fps)}
+                  durationInFrames={Math.max(1, Math.round(block.petMemeOverlay.durationSec * fps))}
+                >
+                  <PetMemePopup
+                    src={petFile}
+                    position={idx % 2 === 0 ? 'bottom-right' : 'bottom-left'}
+                    maxWidth={400}
+                  />
+                </Sequence>
+              ) : null}
+            </Sequence>
+          </React.Fragment>
         );
       })}
     </AbsoluteFill>

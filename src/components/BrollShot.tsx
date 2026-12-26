@@ -54,7 +54,7 @@ export const BrollShot: React.FC<BrollShotProps> = ({
             height: '100%',
             objectFit: 'cover',
             transform: `scale(${scale})`,
-            filter: 'contrast(1.06) saturate(0.95)',
+            filter: 'contrast(1.06) saturate(0.92)',
           }}
         />
       ) : null}

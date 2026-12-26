@@ -1,43 +1,43 @@
 {
-  "episodeId": "ep02-sin-gravedad-5s",
-  "durationSec": 525.77,
+  "episodeId": "ep03-sin-mentiras-7d",
+  "durationSec": 360.67,
   "actTransitions": [
-    53.42,
-    164.69,
-    279.15,
-    374.02,
-    488.9
+    54.74,
+    115.53,
+    187.13,
+    257.87,
+    339.36
   ],
   "musicSegments": [
     {
-      "file": "music/ep02/01_hook_chill.mp3",
+      "file": "music/ep03/01_hook_mystery.mp3",
       "startSec": 0.0,
-      "endSec": 53.42
+      "endSec": 54.74
     },
     {
-      "file": "music/ep02/02_min1_quirky.mp3",
-      "startSec": 53.42,
-      "endSec": 164.69
+      "file": "music/ep03/02_min1_quirky.mp3",
+      "startSec": 54.74,
+      "endSec": 115.53
     },
     {
-      "file": "music/ep02/03_hour1_morning.mp3",
-      "startSec": 164.69,
-      "endSec": 279.15
+      "file": "music/ep03/03_hour1_morning.mp3",
+      "startSec": 115.53,
+      "endSec": 187.13
     },
     {
-      "file": "music/ep02/04_day1_days.mp3",
-      "startSec": 279.15,
-      "endSec": 374.02
+      "file": "music/ep03/04_day1_chill.mp3",
+      "startSec": 187.13,
+      "endSec": 257.87
     },
     {
-      "file": "music/ep02/05_week1_energy.mp3",
-      "startSec": 374.02,
-      "endSec": 488.9
+      "file": "music/ep03/05_week1_energy.mp3",
+      "startSec": 257.87,
+      "endSec": 339.36
     },
     {
-      "file": "music/ep02/06_outro_drama.mp3",
-      "startSec": 488.9,
-      "endSec": 525.77
+      "file": "music/ep03/06_outro_reflect.mp3",
+      "startSec": 339.36,
+      "endSec": 360.67
     }
   ]
 }

@@ -46,6 +46,8 @@ No pidas al usuario que copie el guion manualmente. Usa `scripts/generate-voice.
   * **Local offline (priorizar si están instalados):** **Kokoro TTS** o **Piper TTS** para mejor entonación sin depender de red.
   * **API de estudio (opcional):** Si existe `ELEVENLABS_API_KEY` en `.env` o GitHub Secrets, úsala por bloques para máxima naturalidad.
 * **Pausas reales con FFmpeg (`[pause:Xs]`):** Divide `src/data/script.txt` en segmentos por cada etiqueta `[pause:0.5s]`, genera cada segmento por separado e inserta **silencios reales** (`anullsrc` de 300–650 ms) entre bloques al concatenar. Antes de normalizar a `-14 LUFS`, aplica calidez y compresión suave (`highpass=f=75,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=180,loudnorm=I=-14:TP=-1.5:LRA=11`) para que la narración respire con naturalidad.
+* **Ritmo vocal dinámico (sin voz monótona):** En `src/data/script.txt` usa etiquetas de pausa (`[pause:400ms]`) y etiquetas de ritmo: `[pace:fast]...[/pace]` (`+6%`) para secuencias caóticas y `[pace:tense]...[/pace]` (`-4%`, `-3Hz`) para suspenso. Mantén el texto base en `+0%` y une con silencios reales FFmpeg (`anullsrc`), compresión suave y `-14 LUFS`.
+* **J-Cuts de audio (0.3 s):** Adelanta el SFX o ambiente de la escena siguiente ~`9 frames` (`0.3 s`) antes del corte visual en separadores de fase o impactos clave para una transición cinematográfica.
 * **Alineación palabra por palabra real:** Ejecuta Whisper CLI o `@remotion/whisper-webgpu` sobre `public/audio/voiceover.mp3` (o acumula el offset real de cada segmento + pausa desde `edge-tts`) para escribir `src/data/transcript.json`. **No** repartas tiempos a ojo sobre frases largas.
 
 ---
@@ -166,6 +168,18 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 * **PROHIBIDO** dibujar monitos de palito (*stickmen*) o círculos flotantes desconectados.
 * **PROHIBIDO** usar estilos SaaS, brillos neón, *glassmorphism* o gradientes.
 * **PROHIBIDO** dejar al personaje completamente estático durante una escena.
+
+### 5C. Cámara viva, fondos rotativos Hand-Inked, Micro-SFX y Props de mundo real
+
+* **Sistema rotativo de 3 fondos para `Hand-Inked Cartoon` (nunca repetir la misma variante 2 escenas seguidas, cero beige plano repetitivo):**
+  1. **`mixed_media`:** personaje con contorno blanco tipo sticker (`4px`) y `drop-shadow` suave sobre B-roll real acorde a la escena con `blur(3px) brightness(0.85)`.
+  2. **`parallax_25d`:** 3 capas SVG (pared con color de fase + haz diagonal de luz de ventana, mobiliario/objetos en plano medio, personaje en primer plano) con movimiento lento de cámara (`zoom 1.0 -> 1.06` o paneo) a distinta velocidad por capa.
+  3. **`comic_burst`:** rayos radiales giratorios suaves o trama *halftone* en movimiento diagonal sobre color sólido vibrante (ocre `#D97706`, coral `#EA580C` o petróleo `#0F766E`) para reacciones, sorpresas y giros.
+* **`<CameraRig>` global:** respiración lenta (`1.0 -> 1.04`) en todo plano, `zoomPunch` rápido (`1.0 -> 1.12` en 6 frames con `spring`) en remates y `microShake` (`±4px`, `0.25s`) en impactos/alertas.
+* **Capa de Micro-SFX táctil (-18 dB):** 10 audios CC0/sintetizados en `public/sfx/` (`pop.wav`, `whoosh.wav`, `tick.wav`, `paper_rustle.wav`, `paper_tear.wav`, `impact.wav`, `glitch.wav`, `notify.wav`, `bell_phase.wav`, `stamp.wav`) disparados automáticamente por tipo de escena/acción.
+* **Props de mundo real en código (`RealWorldProps.tsx`):** `PhoneNotificationProp` (push desde arriba + `notify.wav`), `BreakingNewsProp` (titular con `paper_rustle.wav` + sello rojo con `stamp.wav`) y `ViralSocialPostProp` (post/comentario viral con `pop.wav` + `tick.wav`).
+* **Separadores de fase (1.5 s / 45 frames):** placa de reset de dopamina entre fases temporales (`Minuto 1 → Hora 1 → Día 1 → Semana 1`) con barra de progreso y `bell_phase.wav` + `whoosh.wav`.
+* **Unificador de color en B-roll:** aplica `filter: 'contrast(1.06) saturate(0.92)'` + viñeta suave a todo clip B-roll.
 
 ---
 

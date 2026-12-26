@@ -160,17 +160,19 @@ jobs:
       - name: Publicar MP4 final y credits.txt en GitHub Releases (hasta 2 GB gratis)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
           TAG="render/${{ needs.prepare.outputs.episode_id }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" \
+          if gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" -R "$REPO" \
               "out/${{ needs.prepare.outputs.episode_id }}.mp4" \
               out/credits.txt \
               --clobber
           else
-            gh release create "$TAG" \
+            gh release create "$TAG" -R "$REPO" \
               "out/${{ needs.prepare.outputs.episode_id }}.mp4" \
               out/credits.txt \
+              --target "${{ github.sha }}" \
               --title "Render ${{ needs.prepare.outputs.episode_id }}" \
               --notes "Renderizado automáticamente en paralelo con Remotion + GitHub Actions."
           fi

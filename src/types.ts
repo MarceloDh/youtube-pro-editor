@@ -1,6 +1,6 @@
 import type { CharacterAction } from './components/HandInkedCharacter';
 import type { BlueprintPreset } from './components/BlueprintPhysicsGraphic';
-import type { PropPreset, SceneFraming } from './components/HandInkedScene';
+import type { HandInkedBgVariant, PropPreset, SceneFraming } from './components/HandInkedScene';
 
 export type VideoFormat = '16:9' | '9:16';
 
@@ -13,7 +13,11 @@ export type ShotType =
   | 'meme_cutaway'
   | 'pet_meme_popup'
   | 'editorial_cutout'
-  | 'kinetic_type';
+  | 'kinetic_type'
+  | 'phase_separator'
+  | 'phone_notification'
+  | 'breaking_news'
+  | 'viral_post';
 
 export interface ProjectBrief {
   episodeId: string;
@@ -77,16 +81,32 @@ export interface StoryboardBlock {
   assetId?: string;
   memeId?: string;
   petMemeOverlay?: PetMemeOverlay;
-  /** Activa subtítulos limpios únicamente en este bloque puntual */
+  /** Activa subtítulos limpios adaptativos únicamente en este bloque puntual */
   showSubtitles?: boolean;
-  /** Config opcional para escenas 2D Hand-Inked y gráficas Blueprint */
+  /** Config escenas 2D Hand-Inked (con 3 fondos rotativos) y gráficas */
   characterAction?: CharacterAction;
   propPreset?: PropPreset;
   framing?: SceneFraming;
+  bgVariant?: HandInkedBgVariant;
+  phaseColor?: string;
+  comicColor?: string;
   outfitColor?: string;
   blueprintPreset?: BlueprintPreset;
   brollBgId?: string;
   editorialVariant?: 'forum' | 'report' | 'comment';
+  /** Cámara viva */
+  cameraMode?: 'breathe' | 'pan';
+  cameraPunch?: boolean;
+  cameraShake?: boolean;
+  /** Separador de fase (1.5 s) */
+  phaseIndex?: number;
+  phaseSubtitle?: string;
+  /** Props de mundo real */
+  appName?: string;
+  sender?: string;
+  message?: string;
+  stampText?: string;
+  handle?: string;
   note?: string;
 }
 
