@@ -1,0 +1,28 @@
+{
+  "videoMemes": [
+    {
+      "id": "meme_incredulidad_01",
+      "intent": "incredulidad",
+      "file": "memes/incredulidad_01.mp4",
+      "sourceUrl": "",
+      "section": "*00:00:00-00:00:02",
+      "muteBackgroundMusic": true
+    }
+  ],
+  "petMemes": [
+    {
+      "id": "pet_mirada_juzgadora_01",
+      "emotion": "mirada_juzgadora",
+      "file": "memes/pets/cat_judging_01.jpg",
+      "query": "judging cat meme reaction pinterest",
+      "sourceUrl": ""
+    },
+    {
+      "id": "pet_confusion_01",
+      "emotion": "confusion",
+      "file": "memes/pets/dog_confused_01.jpg",
+      "query": "funny dog staring confused meme pinterest",
+      "sourceUrl": ""
+    }
+  ]
+}

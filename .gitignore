@@ -1,0 +1,28 @@
+# Dependencias y build
+node_modules/
+.remotion/
+out/
+
+# Variables locales y secretos
+.env
+.env.local
+
+# Media pesada (reconstruida por CLI / GitHub Actions - regla <200 KB en GitHub)
+public/broll/
+public/music/
+public/audio/
+public/memes/
+public/sfx/
+public/textures/*.jpg
+public/textures/*.png
+public/textures/*.webp
+
+# Biblioteca local de recursos pesados
+Recursos/
+
+# Sistema operativo
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

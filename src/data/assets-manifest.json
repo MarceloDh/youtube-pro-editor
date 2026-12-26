@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-26T17:20:00Z",
+  "voiceover": "audio/voiceover.mp3",
+  "broll": {
+    "ep02_earth_space": "broll/ep02_earth_space.mp4",
+    "ep02_coffee_office": "broll/ep02_coffee_office.mp4",
+    "ep02_clock_time": "broll/ep02_clock_time.mp4",
+    "ep02_office_work": "broll/ep02_office_work.mp4",
+    "ep02_city_aerial": "broll/ep02_city_aerial.mp4",
+    "ep02_highway_traffic": "broll/ep02_highway_traffic.mp4",
+    "ep02_car_driving": "broll/ep02_car_driving.mp4",
+    "ep02_airplane_clouds": "broll/ep02_airplane_clouds.mp4",
+    "ep02_airplane_wing": "broll/ep02_airplane_wing.mp4",
+    "ep02_ocean_waves": "broll/ep02_ocean_waves.mp4",
+    "ep02_ocean_coast": "broll/ep02_ocean_coast.mp4",
+    "ep02_skyscrapers": "broll/ep02_skyscrapers.mp4",
+    "ep02_construction_steel": "broll/ep02_construction_steel.mp4",
+    "ep02_news_studio": "broll/ep02_news_studio.mp4",
+    "ep02_smartphone_social": "broll/ep02_smartphone_social.mp4",
+    "ep02_science_lab": "broll/ep02_science_lab.mp4",
+    "ep02_empty_street": "broll/ep02_empty_street.mp4",
+    "ep02_crowd_walking": "broll/ep02_crowd_walking.mp4",
+    "ep02_metro_train": "broll/ep02_metro_train.mp4",
+    "ep02_traffic_light": "broll/ep02_traffic_light.mp4",
+    "ep02_home_interior": "broll/ep02_home_interior.mp4",
+    "ep02_laptop_work": "broll/ep02_laptop_work.mp4",
+    "ep02_basketball_court": "broll/ep02_basketball_court.mp4",
+    "ep02_parkour_jump": "broll/ep02_parkour_jump.mp4"
+  },
+  "music": [
+    {
+      "file": "music/ep02/01_hook_chill.mp3",
+      "mood": "experimentos_mentales",
+      "credit": "Cheel - Blue Dream (YouTube Audio Library)"
+    },
+    {
+      "file": "music/ep02/02_min1_quirky.mp3",
+      "mood": "experimentos_mentales",
+      "credit": "Toby Fox - sans. (Undertale OST)"
+    },
+    {
+      "file": "music/ep02/03_hour1_morning.mp3",
+      "mood": "experimentos_mentales",
+      "credit": "Edvard Grieg - Morning Mood (Dominio público)"
+    },
+    {
+      "file": "music/ep02/04_day1_days.mp3",
+      "mood": "experimentos_mentales",
+      "credit": "LAKEY INSPIRED - Better Days (CC / crédito requerido)"
+    },
+    {
+      "file": "music/ep02/05_week1_energy.mp3",
+      "mood": "experimentos_mentales",
+      "credit": "Electro-Light - Symbolism [NCS Release] (NCS / crédito requerido)"
+    },
+    {
+      "file": "music/ep02/06_outro_drama.mp3",
+      "mood": "experimentos_mentales",
+      "credit": "W. A. Mozart - Lacrimosa (Dominio público)"
+    }
+  ],
+  "memes": {
+    "ep02_meme_seinfeld": "memes/ep02_meme_seinfeld.mp4",
+    "ep02_meme_fine": "memes/ep02_meme_fine.mp4",
+    "ep02_meme_violin": "memes/ep02_meme_violin.mp4",
+    "ep02_meme_judge": "memes/ep02_meme_judge.mp4"
+  },
+  "pets": {
+    "mirada_juzgadora": "memes/pets/cat_judging.png",
+    "confusion": "memes/pets/dog_side_eye.jpg",
+    "panico": "memes/pets/dog_this_is_fine.jpg",
+    "indiferencia": "memes/pets/cat_angry_stare.jpg",
+    "orgullo": "memes/pets/dog_buff_cheems.png"
+  },
+  "textures": [
+    "textures/paper_16x9_01.jpg",
+    "textures/paper_16x9_02.jpg",
+    "textures/paper_16x9_03.jpg",
+    "textures/paper_16x9_04.jpg",
+    "textures/paper_16x9_05.jpg"
+  ]
+}

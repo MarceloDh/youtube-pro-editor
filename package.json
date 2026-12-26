@@ -1,0 +1,31 @@
+{
+  "name": "youtube-pro-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flujo modular de alta retencion para YouTube con Remotion, TTS automatico y GitHub Actions ($0)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts MainVideo out/video.mp4",
+    "still": "remotion still src/index.ts MainVideo out/check.png --frame=90",
+    "typecheck": "tsc --noEmit",
+    "voice": "node scripts/generate-voice.mjs",
+    "fetch:broll": "node scripts/fetch-broll.mjs",
+    "fetch:music": "node scripts/fetch-music.mjs",
+    "fetch:memes": "node scripts/fetch-memes.mjs",
+    "assets:all": "npm run voice && npm run fetch:broll && npm run fetch:music && npm run fetch:memes",
+    "validate:storyboard": "node scripts/validate-storyboard.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.290",
+    "@remotion/google-fonts": "^4.0.290",
+    "@remotion/media-utils": "^4.0.290",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.290"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.1",
+    "typescript": "^5.7.3"
+  }
+}

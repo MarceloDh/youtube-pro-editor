@@ -1,0 +1,192 @@
+---
+name: youtube-pro-editor
+description: >-
+  Flujo modular de ultra-alta retención y agnóstico de nicho para crear, renderizar y guardar videos de YouTube a costo $0 con Google Antigravity (Orchestrator), Remotion y GitHub Actions. Aplica regla visual 75/25 (mostrar > leer), prioridad de video B-roll real, memes en video con audio viral y fotos meme de gatos/perros (Pinterest) con sombreado negro en bordes y entrada deslizada hacia arriba, personajes vectoriales 2D, fondos creativos con textura viva, tipografías no quemadas, voz TTS automática y música sin copyright.
+---
+
+# YouTube Pro Editor (Antigravity + Remotion + GitHub Actions $0)
+
+Usa esta skill para cualquier formato o nicho de YouTube (ensayos, parábolas/relatos, documentales, tecnología, cultura de internet, 16:9 o Shorts 9:16). Es **100% agnóstica de nicho** y está diseñada para operar en piloto automático con el **Antigravity Orchestrator** y renderizado gratuito en **GitHub Actions**.
+
+## 1. Flujo automatizado en 6 fases (costo $0)
+
+1. **Brief de proyecto (`src/data/project-brief.json`):** Define `episodeId`, `channel` (`parabolas_modernas` o `experimentos_mentales`), formato (`16:9` o `9:16`), tono (`narrativo`, `documental`, `satirico`, `reflexivo`), paleta de 3 colores, `backgroundTheme`, `fontPairing`, `allowMemes` (`true`/`false`), `useVectorCharacters` (`true`/`false`), voz TTS y `musicMood`.
+2. **Generación automática de voz + timestamps (Audio-First):** Escribe el guion estructurado en `src/data/script.txt` (con pausas reales como `[pause:0.5s]`) y ejecuta el pipeline de TTS de la sección 2 para generar `public/audio/voiceover.mp3` y `src/data/transcript.json` antes de calcular la duración de las escenas.
+3. **Guion técnico Visual-First (`src/data/storyboard.json`):** Convierte `transcript.json` en bloques visuales con **regla 75/25** (mínimo 75% del metraje mostrando acción/video/animación/memes reales; máximo 25% pantallas de texto o cifras). Para un video de 10 min: **220 a 280 bloques visuales** en **40 a 50 escenas modulares** (12–15 s cada una):
+   * **Videos de fondo / B-roll real en movimiento:** `3.5 a 5.0 s` (prioridad #1; siempre que tengas terminal/internet, usa video MP4 real y no fotos estáticas).
+   * **Escenas vectoriales 2D con personajes articulados:** `3.0 a 4.5 s` (nueva acción cada ~1.2 s).
+   * **Motion graphics visuales (gráficas, mapas, objetos en movimiento):** `1.2 a 2.5 s`.
+   * **Memes en video real con audio viral o fotos meme de gatos/perros:** `0.8 a 2.2 s` en los remates (*punchlines*).
+   * **Tipografía cinética pura (solo 1–4 palabras de alto impacto):** `1.0 a 1.8 s` y **nunca dos pantallas de solo texto seguidas**.
+   * **Cero repetición:** nunca reutilices el mismo clip o imagen en un video corto ni en escenas cercanas de un video largo.
+4. **Descarga automatizada de recursos locales (Antigravity ejecuta el CLI):** Corre los scripts de la sección 3 para poblar `public/broll/`, `public/music/`, `public/memes/` (MP4 con audio original y fotos meme en `public/memes/pets/`), `public/textures/` y `public/sfx/`, generando `src/data/assets-manifest.json`. Jamás inventes URLs remotas.
+5. **Programación modular de alta densidad:** Divide videos largos en **módulos cortos de 12–15 segundos** (`src/scenes/Scene01_Hook.tsx` ... `Scene45_Cierre.tsx`). En modo Orchestrator, genera y verifica lotes de 3–4 escenas por iteración.
+6. **Contact sheet de QA y envío a GitHub Actions:** Renderiza un **contact sheet de QA** (mosaico de frames clave) o capturas `npx remotion still <CompId> out/check_<frame>.png --frame=<N>` para confirmar que no haya texto cortado, memes recortados ni solapamientos. Cuando pase el checklist, haz commit **solo del código y los JSON** y empuja el tag `render/<episodeId>` para ejecutar `.github/workflows/render-video.yml` (que renderiza gratis en paralelo en GitHub Actions y sube el MP4 final a GitHub Releases).
+
+### 1B. Canales activos
+
+* **Canal A — "Parábolas Modernas":**
+  * **Formato:** Relatos y fábulas modernas con tensión narrativa y un giro final memorable.
+  * **Tono:** Reflexivo, cinematográfico, pausado en momentos clave (`allowMemes: false`).
+  * **Estética:** Fondos de papel granulado animado (*boiling paper*), tipografía editorial con serif (*Fraunces* / *Newsreader*), música acústica/piano libre de derechos con *ducking*, B-roll atmosférico de hasta 5 s y personajes vectoriales estilizados.
+* **Canal B — "Experimentos Mentales" ("¿Qué pasaría si...?"):**
+  * **Formato:** Escenarios hipotéticos fascinantes estructurados por fases temporales reales: **Minuto 1 → Hora 1 → Día 1 → Semana 1** (con escalada de consecuencias y remate final).
+  * **Tono:** Curioso, ágil, ritmo alto y humor seco inteligente (`allowMemes: true`).
+  * **Estética:** Fondos creativos (*blueprint*, *boiling paper*, *halftone* cómic), tipografías no cliché (*Bricolage Grotesque*, *Caveat*, *Plus Jakarta Sans*), memes orgánicos en video con silencio cómico, `pet_meme_popup` (sombreado negro en bordes entrando desde abajo con `spring` suave) y personajes 2D obligatorios en estilo **Hand-Inked Cartoon** (`src/components/HandInkedCharacter.tsx`, sección 5B).
+
+---
+
+## 2. Pipeline automático de voz (TTS natural + sincronización)
+
+No pidas al usuario que copie el guion manualmente. Usa `scripts/generate-voice.mjs` (o `.py`) sobre `src/data/script.txt`:
+
+* **Regla de naturalidad (CERO voz acelerada/robótica):** Mantén `rate` en **`+0%` a `-2%`** por defecto en `edge-tts`; **PROHIBIDO** acelerar artificialmente la voz (`+5%`, `+10%`, etc.) porque suena robótica y mata la retención.
+* **Voces recomendadas en español (más naturales):**
+  * `edge-tts` ($0): `es-ES-AlvaroNeural`, `es-AR-TomasNeural`, `es-CO-GonzaloNeural`, `es-MX-DaliaNeural`.
+  * **Local offline (priorizar si están instalados):** **Kokoro TTS** o **Piper TTS** para mejor entonación sin depender de red.
+  * **API de estudio (opcional):** Si existe `ELEVENLABS_API_KEY` en `.env` o GitHub Secrets, úsala por bloques para máxima naturalidad.
+* **Pausas reales con FFmpeg (`[pause:Xs]`):** Divide `src/data/script.txt` en segmentos por cada etiqueta `[pause:0.5s]`, genera cada segmento por separado e inserta **silencios reales** (`anullsrc` de 300–650 ms) entre bloques al concatenar. Antes de normalizar a `-14 LUFS`, aplica calidez y compresión suave (`highpass=f=75,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=180,loudnorm=I=-14:TP=-1.5:LRA=11`) para que la narración respire con naturalidad.
+* **Alineación palabra por palabra real:** Ejecuta Whisper CLI o `@remotion/whisper-webgpu` sobre `public/audio/voiceover.mp3` (o acumula el offset real de cada segmento + pausa desde `edge-tts`) para escribir `src/data/transcript.json`. **No** repartas tiempos a ojo sobre frases largas.
+
+---
+
+## 3. Pipeline local de videos B-roll, memes con audio viral, música y SFX
+
+Antigravity debe descargar recursos reales por CLI en `public/` en lugar de rellenar con pantallas de texto.
+
+### A. Videos de fondo / B-roll real (Pexels / Pixabay API + `yt-dlp`)
+
+* `scripts/fetch-broll.mjs` lee `PEXELS_API_KEY` / `PIXABAY_API_KEY` (de `.env` o GitHub Secrets), descarga clips MP4 únicos en la orientación correcta (`landscape` 16:9 o `portrait` 9:16) a `public/broll/<id>.mp4` y normaliza con FFmpeg a 30 fps sin audio (`-r 30 -an`).
+* Para clips de archivo, dominio público o referencias puntuales:
+
+  ```bash
+  yt-dlp -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]" \
+    --download-sections "*00:01:12-00:01:18" \
+    --force-keyframes-at-cuts \
+    -o "public/broll/clip_archivo.mp4" "<URL>"
+  ```
+
+### B. Memes reales en video, fotos de gatos/perros (Pinterest) y audios virales
+
+* **Memes en video (con su audio original):** Descarga clips reales de memes o reacciones usando `yt-dlp --download-sections` o APIs de Tenor/Giphy hacia `public/memes/` e indéxalos en `src/data/memes-library.json` por intención (`incredulidad`, `giro_inesperado`, `ironia`, `exageracion`, `victoria`, `error`).
+* **Fotos meme de gatos y perros (Pinterest):** Mantén una subcarpeta `public/memes/pets/` alimentada por script/CLI desde búsquedas de Pinterest (`cat meme reaction`, `funny dog staring meme`, `confused cat meme`) y etiquetada por emoción en `src/data/memes-library.json` (`mirada_juzgadora`, `confusion`, `panico`, `indiferencia`, `orgullo`).
+* **Audios virales y SFX:** Descarga sonidos reconocibles y efectos táctiles (Freesound CC0 y carpetas curadas en `public/sfx/`: `whoosh/`, `pop/`, `tick/`, `snap/`, `riser/`, `impact/`, `paper_tear/`, `viral_sfx/`). Para sincronizar cortes al ritmo musical, genera `src/data/beats.json` con `librosa` o FFmpeg.
+
+### C. Música de fondo sin copyright (royalty-free / CC0)
+
+* `scripts/fetch-music.mjs` descarga pistas por `musicMood` desde **Pixabay Music API**, **Freesound (CC0)**, **Incompetech** o **Wikimedia Commons** hacia `public/music/<mood>/` y anota cualquier crédito `CC-BY` en `out/credits.txt`.
+* **Mezcla y *ducking*:** Con voz activa, música en `0.09 - 0.15` (`-18` a `-22 dB`). En pausas dramáticas sube a `0.32 - 0.42`. Durante un meme en video con audio propio, silencia la música a `0` (`volume: 0`) y vuelve con *hard cut*. Cambia de pista cada **60–90 segundos**.
+
+---
+
+## 4. Regla 75/25 (Mostrar > Leer) y rotación *Mixed Media*
+
+### Reglas anti-saturación de texto
+
+* **Mínimo 75% visual / máximo 25% texto:** Prioriza siempre mostrar la acción (video B-roll real, escena vectorial 2D con personajes, gráfica en movimiento o meme real) antes que escribir la frase en gigante.
+* **Subtítulos solo en momentos puntuales (NO en todo el video):** Los subtítulos NO deben correr de principio a fin. Actívalos únicamente en momentos clave de alto impacto (hook, frases memorables, giros o remates) marcando explícitamente `showSubtitles: true` en ese bloque de `storyboard.json` (nunca durante `meme_cutaway` ni `kinetic_type`). Agrupa en frases naturales cortas (máx. 4 palabras) respetando puntuación.
+* **Cero duplicación subtítulo + titular:** Si un bloque puntual muestra subtítulos abajo, **no repitas la misma oración gigante en el centro**. El texto en pantalla solo sirve para **1 cifra o 1–4 palabras clave** que refuercen el golpe visual.
+* **Nunca dos pantallas de solo texto seguidas:** Después de un bloque de tipografía cinética, el siguiente corte debe ser obligatoriamente `broll_video`, `vector_character_scene`, `meme_cutaway`, `pet_meme_popup` o `motion_graphic_visual`.
+
+### Catálogo de planos (rotación obligatoria)
+
+1. **`broll_video` (3.5–5.0 s):** `<OffthreadVideo>` real en movimiento a pantalla completa con micro-zoom lento (`1.00 -> 1.07`) y opcionalmente un acento dibujado (flecha, círculo o dato corto).
+2. **`vector_character_scene` (3.0–4.5 s):** Escena vectorial 2D en SVG/Canvas con **personajes u objetos articulados (*2D rigging*)** actuando el suceso en tiempo real siguiendo el estándar **"Cómic Indie con Tinta Expresiva (Hand-Inked Cartoon)"** de la sección 5B (brazos, expresiones, *boiling line* 8 fps, *cel-shading* plano de 2 tonos y pivotes reales; nunca *stickmen*, círculos flotantes ni poses estáticas).
+3. **`motion_graphic_visual` (1.2–2.5 s):** Gráficas animadas, curvas que se dibujan en vivo, mapas, diagramas con nodos en movimiento o *split-screen* visual (más gráficos/objetos que texto).
+4. **`meme_cutaway` (0.8–2.2 s):** Clip real de meme en video (con su audio viral si aplica) entrando en el remate (*punchline*) cuando `allowMemes: true`: máximo 1 cada 35–60 s, música en `0` durante el corte y regreso con *hard cut*. **Encuadre íntegro obligatorio:** **NUNCA** recortes memes horizontales con `objectFit: 'cover'` agresivo ni `crop` destructivo que oculte el chiste o al personaje (ej. *This Is Fine*). Si la relación de aspecto del meme difiere del lienzo, muéstralo con **`objectFit: 'contain'`** centrado sobre una copia difuminada oscura del mismo clip/imagen (`filter: blur(26px) brightness(0.32)`) o fondo negro limpio para que el **100% del meme** sea visible.
+5. **`pet_meme_popup` (1.2–2.2 s — sello de personalidad):** De repente, en reacciones o momentos de ironía (cuando `allowMemes: true`), deja aparecer una foto meme de gato o perro de `public/memes/pets/` sobre la escena actual con estas reglas obligatorias:
+   * **Encuadre íntegro:** Respeta la proporción natural de la foto (sin recortar caras ni el remate visual).
+   * **Sombreado negro en los bordes:** Aplica sombra negra marcada alrededor de todo el perímetro (`boxShadow: '0 14px 36px rgba(0, 0, 0, 0.82), 0 0 18px rgba(0, 0, 0, 0.60)'`) para que destaque limpia sobre cualquier fondo (sin bordes neón ni marcos de tarjeta SaaS).
+   * **Entrada siempre hacia arriba con desliz suave:** Anima desde abajo hacia su posición final (`translateY: 160px -> 0px`, `opacity: 0 -> 1`) usando `spring({ frame, fps, config: { damping: 20, stiffness: 135, mass: 0.9 } })` (deslizamiento fluido, sin rebote brusco) acompañado de un *pop* o *whoosh* sutil.
+6. **`editorial_cutout` (2.0–3.5 s):** Recorte de imagen/noticia única sobre fondo creativo texturizado con sombra dura y resaltado tipo marcador.
+7. **`kinetic_type` (1.0–1.8 s, uso dosificado):** Máximo 1–4 palabras de alto impacto sincronizadas a `transcript.json`.
+
+---
+
+## 5. Personalidad visual: fondos creativos, tipografías únicas y Lista Negra anti-IA
+
+### Fondos creativos con personalidad
+
+Elige 2 o 3 texturas en `project-brief.json` y altérnalas (evita depender solo de fondos negros planos):
+
+* **Papel vivo (*Boiling Paper*):** Guarda 4–6 fotos estáticas de papel arrugado/granulado en `public/textures/` y altérnalas en Remotion cada 2–3 frames (8–12 fps) con `mixBlendMode: 'multiply'` o `'overlay'` (efecto *stop-motion* artesanal ligero).
+* **Cuaderno técnico / Blueprint:** Cuadrícula fina o libreta punteada donde líneas, flechas y gráficos se dibujan solos.
+* **Trama *Halftone* / Risografía:** Puntos estilo imprenta editorial con paralaje suave.
+* **Transiciones de papel rasgado (*Torn Paper*):** Cortes táctiles entre actos con sonido de papel o *snap*.
+
+### Tipografías con carácter (no quemadas en IA ni YouTube)
+
+* **PROHIBIDAS:** *Montserrat*, *Poppins*, *Roboto*, *Inter*, *Bebas Neue*, *Anton*, *Bangers*, *Arial*.
+* **RECOMENDADAS (Google Fonts / Fontshare):**
+  * *Display / Títulos:* **Fraunces**, **Bricolage Grotesque**, **Syne**, **Instrument Serif**, **Newsreader**, **Unbounded**.
+  * *Acentos manuscritos / humor:* **Caveat**, **Reenie Beanie**.
+  * *Subtítulos limpios:* **Hanken Grotesk**, **Plus Jakarta Sans**, **DM Sans**.
+
+### Lista Negra estricta (anti-IA)
+
+* **PROHIBIDO** poner etiquetas HUD en esquinas (`PARÁBOLA 01 //`, `ESCENA 02 //`, `00:07 //`) ni barritas verticales decorativas (`|`).
+* **PROHIBIDO** poner subtítulos dentro de cajas negras rectangulares o píldoras con borde de color: usa **subtítulos limpios sin caja** (bold blanco/crema, contorno oscuro fino y palabra activa en color acento).
+* **PROHIBIDO** usar tarjetas con `border-radius` grande, *glassmorphism*, degradados morado/azul/cian tipo SaaS, listas tipo PowerPoint o `interpolate()` lineal.
+* **OBLIGATORIO:** Física real con `spring({ damping: 12, stiffness: 240 })` para golpes rápidos y `damping: 20` para deslizamientos suaves, más capa global de grano de película (5–7%).
+
+### 5B. Personajes 2D SVG — Estilo "Cómic Indie con Tinta Expresiva (Hand-Inked Cartoon)"
+
+Usa el componente reusable `src/components/HandInkedCharacter.tsx` (o construye personajes adicionales 100% en código SVG para Remotion) siguiendo estas reglas obligatorias:
+
+#### 1. Dirección de arte (obligatoria)
+* **Tinta gruesa orgánica:** Todos los contornos principales deben usar `stroke="#18181B"`, `strokeWidth="3.5"`, `strokeLinecap="round"` y `strokeLinejoin="round"`.
+* **Cel-shading plano de 2 tonos (CERO degradados):** Nunca uses `<linearGradient>`, `<radialGradient>` ni sombras difusas. Para dar volumen, dibuja una segunda forma interna más oscura en un costado del rostro, torso y ropa (ejemplo: polerón base `#2563EB` + sombra lateral plana `#1D4ED8`; piel `#FDE6CF` + sombra `#F3C59A`).
+* **Filtro *Boiling Line* (8 fps):** Incluye en `<defs>` un filtro SVG con `<feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed={Math.floor(frame / 4)} />` seguido de `<feDisplacementMap in="SourceGraphic" scale="1.5" />` y aplícalo al grupo raíz del personaje para que el trazo vibre sutilmente como dibujo a mano.
+* **Proporciones expresivas:** Cabeza ligeramente grande (~35% de la altura total), ojos blancos grandes con pupilas negras visibles, cejas gruesas independientes y zapatillas marcadas.
+
+#### 2. Jerarquía del Rig SVG (pivotes reales)
+Construye el personaje con grupos `<g>` anidados para que las extremidades roten desde sus articulaciones sin despegarse:
+* `root` (`translate(x, y + breatheY)`): contenedor general con sombra elíptica plana en el suelo.
+  * `legLeft` y `legRight`: pivote en la cadera; incluyen pantalón y zapatilla.
+  * `armLeft` (brazo trasero): pivote en el hombro izquierdo.
+  * `torso`: pivote en la cintura (rotación leve al respirar o gesticular).
+    * `head` (hijo del torso): pivote en la base del cuello (`rotate(headTilt)`). Contiene orejas, cara con sombra *cel-shading*, cabello con volumen y:
+      * `eyes`: ojos blancos + pupilas que se desplazan según hacia dónde mira + parpadeo automático (`scaleY(0.1)` durante 4 frames cada ~110 frames).
+      * `eyebrows`: dos arcos independientes que suben en sorpresa o se inclinan al explicar/dudar.
+      * `mouth`: `<path>` dinámico que alterna entre sonrisa cerrada, boca abierta animada al hablar (`isTalking`) y boca en `"O"` rellena de `#991B1B` en sorpresa.
+    * `armRight` (brazo delantero, hijo del torso): pivote en el hombro derecho para señalar, gesticular o levantarse.
+
+#### 3. Props y animaciones en Remotion
+El componente debe aceptar las props:
+`{ action: "idle" | "talk" | "explain" | "surprise" | "walk"; isTalking?: boolean; flipX?: boolean; outfitColor?: string; }`
+
+Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
+* **Movimiento vivo constante:** Incluso en `idle`, el torso respira suavemente (`Math.sin(frame * 0.12) * 2.5`) y los ojos parpadean.
+* **`talk`:** Cabeceo rítmico, gestos naturales con ambos brazos y apertura de boca modulada por onda compuesta (`Math.abs(Math.sin(frame * 0.45) + Math.sin(frame * 0.27))`).
+* **`explain`:** Brazo delantero se levanta señalando con entrada `spring()`, cejas arriba y ligera inclinación del torso hacia adelante.
+* **`surprise`:** Rebote vertical con `spring()`, ojos escalados a `1.25`, cejas altas, boca en `"O"` y ambos brazos arriba.
+* **`walk`:** Ciclo sinusoidal coordinado con piernas y brazos en contra-fase más rebote vertical del cuerpo en cada paso.
+
+#### 4. Reglas estrictas (qué evitar en personajes)
+* **PROHIBIDO** dibujar monitos de palito (*stickmen*) o círculos flotantes desconectados.
+* **PROHIBIDO** usar estilos SaaS, brillos neón, *glassmorphism* o gradientes.
+* **PROHIBIDO** dejar al personaje completamente estático durante una escena.
+
+---
+
+## 6. Arquitectura $0 en GitHub Actions (render paralelo y almacenamiento)
+
+1. **`.gitignore` obligatorio:** Ignora `public/broll/`, `public/music/`, `public/audio/`, `public/memes/` y `out/`. A GitHub solo sube código y JSON (<200 KB).
+2. **Reconstrucción en el runner:** `.github/workflows/render-video.yml` corre `generate-voice`, `fetch-broll`, `fetch-memes` y `fetch-music` usando **GitHub Secrets**.
+3. **Render paralelo para videos largos:** Para videos de 10 minutos (18,000 frames), divide el render en 8–12 runners gratis en paralelo (`coldframe` o `strategy.matrix`) en un repo público y une los fragmentos con FFmpeg sin recodificar.
+4. **Guardar en GitHub Releases (NO en Artifacts):** Usa `gh release create` (hasta 2 GB por archivo, sin consumir los 500 MB de Artifacts) para guardar el MP4 final + `out/credits.txt`.
+5. **Disparo limpio:** Empuja un tag por episodio (`git tag render/<episodeId> && git push origin render/<episodeId>`).
+
+---
+
+## 7. Checklist antes de disparar el render
+
+* [ ] ¿Se cumple la **regla 75/25** (mínimo 75% video/animación/memes reales, nunca 2 pantallas de solo texto seguidas ni frases largas duplicadas sobre el subtítulo)?
+* [ ] ¿Los **subtítulos** aparecen solo en momentos puntuales (`showSubtitles: true` en el storyboard, nunca en todo el video ni sobre memes/texto cinético) y sin cajas negras?
+* [ ] ¿La voz TTS suena natural (`rate` en `0%` a `-2%`, pausas reales insertadas con FFmpeg, calidez/compresión suave y normalización `-14 LUFS`)?
+* [ ] ¿Se usaron videos MP4 reales de B-roll, memes en video con audio viral mostrados **íntegros** (`objectFit: 'contain'` sobre fondo difuminado oscuro, sin recortes destructivos) y `pet_meme_popup` (gatos/perros con sombreado negro en bordes y desliz suave hacia arriba)?
+* [ ] ¿Se usan solo tipografías con carácter (cero *Montserrat/Poppins/Bebas/Inter*) y fondos creativos con textura viva?
+* [ ] ¿Se eliminaron etiquetas HUD (`//`), cajas de subtítulos, barritas `|` y tarjetas SaaS con degradados?
+* [ ] ¿Los personajes 2D usan el estilo **Hand-Inked Cartoon** (`stroke="#18181B"`, `strokeWidth="3.5"`, *cel-shading* plano de 2 tonos, filtro *Boiling Line* 8 fps, rig SVG con pivotes reales y movimiento vivo constante)?
+* [ ] ¿Se generó el **contact sheet de QA** sin texto cortado ni solapamientos y se dejó listo `.github/workflows/render-video.yml`?
+* [ ] ¿La locución y música sin copyright tienen *ducking* (y silencio en memes) más `out/credits.txt` generado?

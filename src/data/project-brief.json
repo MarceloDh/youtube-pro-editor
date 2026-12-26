@@ -1,0 +1,27 @@
+{
+  "episodeId": "ep02-sin-gravedad-5s",
+  "title": "¿Qué pasaría si la gravedad desapareciera 5 segundos cada día?",
+  "channel": "experimentos_mentales",
+  "format": "16:9",
+  "fps": 30,
+  "tone": "narrativo",
+  "palette": {
+    "bg": "#F4EFE6",
+    "ink": "#18181B",
+    "accent": "#E04F26"
+  },
+  "backgroundTheme": ["boiling_paper", "blueprint", "halftone"],
+  "fontPairing": {
+    "display": "Bricolage Grotesque",
+    "handwritten": "Caveat",
+    "subtitle": "Plus Jakarta Sans"
+  },
+  "allowMemes": true,
+  "useVectorCharacters": true,
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "es-ES-AlvaroNeural",
+    "rate": "+0%"
+  },
+  "musicMood": "divertido_gaming"
+}

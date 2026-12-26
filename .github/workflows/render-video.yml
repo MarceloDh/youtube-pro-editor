@@ -1,0 +1,176 @@
+name: Render YouTube Video ($0 Parallel + Releases)
+
+on:
+  push:
+    tags:
+      - 'render/*'
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'ID del episodio (ej: ep01-demo)'
+        required: true
+        default: 'ep01-demo'
+      chunks:
+        description: 'Cantidad de runners en paralelo (1 a 10)'
+        required: false
+        default: '8'
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      episode_id: ${{ steps.meta.outputs.episode_id }}
+      matrix: ${{ steps.meta.outputs.matrix }}
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias Node
+        run: npm ci
+
+      - name: Validar checklist 75/25 y anti-IA
+        run: npm run validate:storyboard
+
+      - name: Calcular bloques de render paralelo
+        id: meta
+        run: |
+          node -e '
+            const fs = require("fs");
+            const brief = JSON.parse(fs.readFileSync("src/data/project-brief.json", "utf8"));
+            const storyboard = JSON.parse(fs.readFileSync("src/data/storyboard.json", "utf8"));
+            const transcript = JSON.parse(fs.readFileSync("src/data/transcript.json", "utf8"));
+            const fps = brief.fps || 30;
+            const lastEnd = (storyboard.blocks || []).reduce((m, b) => Math.max(m, b.endSec || 0), 0);
+            const totalFrames = Math.max(1, Math.ceil(Math.max(lastEnd, transcript.durationSec || 0, 5) * fps));
+            const requested = Number(process.env.INPUT_CHUNKS || 8);
+            const chunks = Math.max(1, Math.min(requested, totalFrames < 300 ? 1 : 10));
+            const size = Math.ceil(totalFrames / chunks);
+            const include = [];
+            for (let i = 0; i < chunks; i++) {
+              const start = i * size;
+              const end = Math.min(totalFrames - 1, (i + 1) * size - 1);
+              if (start <= end) {
+                include.push({ index: String(i).padStart(2, "0"), start, end });
+              }
+            }
+            const tagEpisode = (process.env.GITHUB_REF_NAME || "").replace(/^render\//, "");
+            const episodeId = process.env.INPUT_EPISODE || tagEpisode || brief.episodeId || "episode";
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `episode_id=${episodeId}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include })}\n`);
+          '
+        env:
+          INPUT_EPISODE: ${{ github.event.inputs.episode_id }}
+          INPUT_CHUNKS: ${{ github.event.inputs.chunks }}
+
+  render-chunk:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar herramientas de audio y video (edge-tts, yt-dlp, ffmpeg)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install --quiet edge-tts yt-dlp
+
+      - name: Instalar dependencias Node
+        run: npm ci
+
+      - name: Obtener assets verificados (Release assets/<episode_id> o CLI fallback)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          mkdir -p out public
+          ASSET_TAG="assets/${{ needs.prepare.outputs.episode_id }}"
+          if gh release view "$ASSET_TAG" >/dev/null 2>&1; then
+            echo "[assets] Descargando paquete exacto desde Release $ASSET_TAG..."
+            gh release download "$ASSET_TAG" -p "assets.tar.gz" -p "credits.txt" -D /tmp/ep-assets --clobber
+            tar -xzf /tmp/ep-assets/assets.tar.gz -C public
+            if [ -f /tmp/ep-assets/credits.txt ]; then cp /tmp/ep-assets/credits.txt out/credits.txt; fi
+            rm -rf /tmp/ep-assets
+          else
+            echo "[assets] No hay paquete en $ASSET_TAG; ejecutando npm run assets:all..."
+            npm run assets:all
+          fi
+
+      - name: Renderizar fragmento ${{ matrix.index }} (${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts MainVideo "out/chunk_${{ matrix.index }}.mp4" \
+            --frames="${{ matrix.start }}-${{ matrix.end }}" \
+            --codec=h264
+
+      - name: Subir fragmento temporal
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: |
+            out/chunk_${{ matrix.index }}.mp4
+            out/credits.txt
+          retention-days: 1
+
+  publish-release:
+    needs: [prepare, render-chunk]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar fragmentos
+        uses: actions/download-artifact@v4
+        with:
+          path: chunks
+
+      - name: Instalar FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Unir fragmentos sin recodificar (-c copy)
+        run: |
+          mkdir -p out
+          find chunks -name 'chunk_*.mp4' | sort | awk '{print "file \x27" $0 "\x27"}' > list.txt
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy "out/${{ needs.prepare.outputs.episode_id }}.mp4"
+          CREDITS_FILE=$(find chunks -name 'credits.txt' | head -n 1)
+          if [ -n "$CREDITS_FILE" ]; then cp "$CREDITS_FILE" out/credits.txt; else echo "Sin créditos requeridos." > out/credits.txt; fi
+
+      - name: Publicar MP4 final y credits.txt en GitHub Releases (hasta 2 GB gratis)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="render/${{ needs.prepare.outputs.episode_id }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              "out/${{ needs.prepare.outputs.episode_id }}.mp4" \
+              out/credits.txt \
+              --clobber
+          else
+            gh release create "$TAG" \
+              "out/${{ needs.prepare.outputs.episode_id }}.mp4" \
+              out/credits.txt \
+              --title "Render ${{ needs.prepare.outputs.episode_id }}" \
+              --notes "Renderizado automáticamente en paralelo con Remotion + GitHub Actions."
+          fi
