@@ -1,43 +1,43 @@
 {
-  "episodeId": "ep03-sin-mentiras-7d",
-  "durationSec": 360.67,
+  "episodeId": "ep04-sin-internet-7d",
+  "durationSec": 306.67,
   "actTransitions": [
-    54.74,
-    115.53,
-    187.13,
-    257.87,
-    339.36
+    50.98,
+    98.72,
+    167.58,
+    224.43,
+    289.34
   ],
   "musicSegments": [
     {
-      "file": "music/ep03/01_hook_mystery.mp3",
+      "file": "music/ep04/01_hook.mp3",
       "startSec": 0.0,
-      "endSec": 54.74
+      "endSec": 50.98
     },
     {
-      "file": "music/ep03/02_min1_quirky.mp3",
-      "startSec": 54.74,
-      "endSec": 115.53
+      "file": "music/ep04/02_min1.mp3",
+      "startSec": 50.98,
+      "endSec": 98.72
     },
     {
-      "file": "music/ep03/03_hour1_morning.mp3",
-      "startSec": 115.53,
-      "endSec": 187.13
+      "file": "music/ep04/03_hour1.mp3",
+      "startSec": 98.72,
+      "endSec": 167.58
     },
     {
-      "file": "music/ep03/04_day1_chill.mp3",
-      "startSec": 187.13,
-      "endSec": 257.87
+      "file": "music/ep04/04_day1.mp3",
+      "startSec": 167.58,
+      "endSec": 224.43
     },
     {
-      "file": "music/ep03/05_week1_energy.mp3",
-      "startSec": 257.87,
-      "endSec": 339.36
+      "file": "music/ep04/05_week1.mp3",
+      "startSec": 224.43,
+      "endSec": 289.34
     },
     {
-      "file": "music/ep03/06_outro_reflect.mp3",
-      "startSec": 339.36,
-      "endSec": 360.67
+      "file": "music/ep04/06_outro.mp3",
+      "startSec": 289.34,
+      "endSec": 306.67
     }
   ]
 }

@@ -1,69 +1,68 @@
 {
-  "generatedAt": "2026-12-26T17:52:00Z",
+  "generatedAt": "2026-12-26T18:50:00Z",
   "voiceover": "audio/voiceover.mp3",
   "broll": {
-    "ep03_morning_wake": "broll/ep03_morning_wake.mp4",
-    "ep03_couple_talk": "broll/ep03_couple_talk.mp4",
-    "ep03_office_meeting": "broll/ep03_office_meeting.mp4",
-    "ep03_phone_chat": "broll/ep03_phone_chat.mp4",
-    "ep03_boss_desk": "broll/ep03_boss_desk.mp4",
-    "ep03_tv_interview": "broll/ep03_tv_interview.mp4",
-    "ep03_news_broadcast": "broll/ep03_news_broadcast.mp4",
-    "ep03_billboard_city": "broll/ep03_billboard_city.mp4",
-    "ep03_soda_drink": "broll/ep03_soda_drink.mp4",
-    "ep03_money_bank": "broll/ep03_money_bank.mp4",
-    "ep03_dating_phone": "broll/ep03_dating_phone.mp4",
-    "ep03_court_gavel": "broll/ep03_court_gavel.mp4",
-    "ep03_restaurant_quiet": "broll/ep03_restaurant_quiet.mp4",
-    "ep03_family_dinner": "broll/ep03_family_dinner.mp4",
-    "ep03_stock_market": "broll/ep03_stock_market.mp4",
-    "ep03_crowd_street": "broll/ep03_crowd_street.mp4",
-    "ep03_social_scroll": "broll/ep03_social_scroll.mp4",
-    "ep03_psychologist": "broll/ep03_psychologist.mp4",
-    "ep03_thinking_window": "broll/ep03_thinking_window.mp4",
-    "ep03_contract_sign": "broll/ep03_contract_sign.mp4",
-    "ep03_weather_sky": "broll/ep03_weather_sky.mp4",
-    "ep03_friends_laugh": "broll/ep03_friends_laugh.mp4",
-    "ep03_sunrise_relief": "broll/ep03_sunrise_relief.mp4",
-    "ep03_city_calm": "broll/ep03_city_calm.mp4"
+    "ep04_network_cables": "broll/ep04_network_cables.mp4",
+    "ep04_earth_night": "broll/ep04_earth_night.mp4",
+    "ep04_city_blackout": "broll/ep04_city_blackout.mp4",
+    "ep04_wifi_room": "broll/ep04_wifi_room.mp4",
+    "ep04_phone_offline": "broll/ep04_phone_offline.mp4",
+    "ep04_neighbor_window": "broll/ep04_neighbor_window.mp4",
+    "ep04_supermarket": "broll/ep04_supermarket.mp4",
+    "ep04_credit_card": "broll/ep04_credit_card.mp4",
+    "ep04_gas_station": "broll/ep04_gas_station.mp4",
+    "ep04_delivery_street": "broll/ep04_delivery_street.mp4",
+    "ep04_traffic_jam": "broll/ep04_traffic_jam.mp4",
+    "ep04_office_idle": "broll/ep04_office_idle.mp4",
+    "ep04_bank_atm": "broll/ep04_bank_atm.mp4",
+    "ep04_solar_sky": "broll/ep04_solar_sky.mp4",
+    "ep04_radio_vintage": "broll/ep04_radio_vintage.mp4",
+    "ep04_newspaper_read": "broll/ep04_newspaper_read.mp4",
+    "ep04_notebook_waiter": "broll/ep04_notebook_waiter.mp4",
+    "ep04_local_market": "broll/ep04_local_market.mp4",
+    "ep04_park_friends": "broll/ep04_park_friends.mp4",
+    "ep04_book_reading": "broll/ep04_book_reading.mp4",
+    "ep04_calm_sunset": "broll/ep04_calm_sunset.mp4",
+    "ep04_coffee_morning": "broll/ep04_coffee_morning.mp4",
+    "ep04_evening_lights": "broll/ep04_evening_lights.mp4",
+    "ep04_sunrise_new": "broll/ep04_sunrise_new.mp4"
   },
   "music": [
     {
-      "file": "music/ep03/01_hook_mystery.mp3",
+      "file": "music/ep04/01_hook.mp3",
       "mood": "experimentos_mentales",
-      "credit": "Cheel - Blue Dream (YouTube Audio Library)"
+      "credit": "Poppy Playtime OST (misterio/apertura)"
     },
     {
-      "file": "music/ep03/02_min1_quirky.mp3",
+      "file": "music/ep04/02_min1.mp3",
       "mood": "experimentos_mentales",
       "credit": "Toby Fox - sans. (Undertale OST)"
     },
     {
-      "file": "music/ep03/03_hour1_morning.mp3",
+      "file": "music/ep04/03_hour1.mp3",
       "mood": "experimentos_mentales",
-      "credit": "Edvard Grieg - Morning Mood (Dominio público)"
+      "credit": "Cheel - Blue Dream (YouTube Audio Library)"
     },
     {
-      "file": "music/ep03/04_day1_chill.mp3",
+      "file": "music/ep04/04_day1.mp3",
       "mood": "experimentos_mentales",
       "credit": "LAKEY INSPIRED - Better Days (CC / crédito requerido)"
     },
     {
-      "file": "music/ep03/05_week1_energy.mp3",
+      "file": "music/ep04/05_week1.mp3",
       "mood": "experimentos_mentales",
-      "credit": "Electro-Light - Symbolism [NCS Release] (NCS / crédito requerido)"
+      "credit": "Edvard Grieg - Morning Mood (Dominio público)"
     },
     {
-      "file": "music/ep03/06_outro_reflect.mp3",
+      "file": "music/ep04/06_outro.mp3",
       "mood": "experimentos_mentales",
       "credit": "C418 - Sweden (Minecraft OST)"
     }
   ],
   "memes": {
-    "ep03_meme_sideeye": "memes/ep03_meme_sideeye.mp4",
-    "ep03_meme_fine": "memes/ep03_meme_fine.mp4",
-    "ep03_meme_violin": "memes/ep03_meme_violin.mp4",
-    "ep03_meme_judge": "memes/ep03_meme_judge.mp4"
+    "ep04_meme_router": "memes/ep04_meme_router.mp4",
+    "ep04_meme_offline": "memes/ep04_meme_offline.mp4",
+    "ep04_meme_cash": "memes/ep04_meme_cash.mp4"
   },
   "pets": {
     "mirada_juzgadora": "memes/pets/cat_judging.png",

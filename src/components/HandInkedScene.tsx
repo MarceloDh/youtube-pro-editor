@@ -25,7 +25,10 @@ export type PropPreset =
   | 'tv_mic'
   | 'chat_phone'
   | 'mouth_tape'
-  | 'stock_chart';
+  | 'stock_chart'
+  | 'broken_router'
+  | 'card_declined'
+  | 'paper_map';
 
 export type SceneFraming = 'full' | 'closeup' | 'object_only';
 
@@ -68,6 +71,98 @@ const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
   };
+
+  if (prop === 'broken_router') {
+    const blink = Math.floor(frame / 9) % 2 === 0;
+    return (
+      <svg width={480 * scaleFactor} height={420 * scaleFactor} viewBox="0 0 480 420" style={{ transform: `translateY(${floatY * 0.3}px)` }}>
+        {/* Antenas */}
+        <line x1="130" y1="240" x2="105" y2="115" stroke={INK} strokeWidth="14" strokeLinecap="round" />
+        <line x1="350" y1="240" x2="375" y2="115" stroke={INK} strokeWidth="14" strokeLinecap="round" />
+        {/* Señal Wi-Fi tachada */}
+        <g transform="translate(240 135)">
+          <path d="M -70 -10 Q 0 -75 70 -10" fill="none" stroke="#52525B" strokeWidth="12" strokeLinecap="round" />
+          <path d="M -42 18 Q 0 -22 42 18" fill="none" stroke="#52525B" strokeWidth="12" strokeLinecap="round" />
+          <circle cx="0" cy="40" r="10" fill="#52525B" />
+          <line x1="-64" y1="-48" x2="64" y2="54" stroke="#DC2626" strokeWidth="14" strokeLinecap="round" />
+        </g>
+        {/* Cuerpo del router */}
+        <rect x="65" y="240" width="350" height="105" rx="14" fill="#18181B" transform="translate(10 10)" />
+        <rect x="65" y="240" width="350" height="105" rx="14" fill="#27272A" {...stroke} strokeWidth={7} />
+        <rect x="69" y="295" width="342" height="46" rx="10" fill="#18181B" />
+        <circle cx="120" cy="292" r="12" fill={blink ? '#EF4444' : '#7F1D1D'} />
+        <circle cx="160" cy="292" r="12" fill="#3F3F46" />
+        <circle cx="200" cy="292" r="12" fill="#3F3F46" />
+        <text x="380" y="302" textAnchor="end" fill="#FACC15" fontSize="26" fontWeight="800" fontFamily={FONTS.display}>
+          SIN SEÑAL
+        </text>
+      </svg>
+    );
+  }
+
+  if (prop === 'card_declined') {
+    const shake = Math.sin(frame * 0.6) * 3;
+    return (
+      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440" style={{ transform: `translateX(${shake}px)` }}>
+        {/* Datáfono / terminal */}
+        <rect x="125" y="55" width="210" height="330" rx="22" fill="#18181B" transform="translate(12 12)" />
+        <rect x="125" y="55" width="210" height="330" rx="22" fill="#3F3F46" {...stroke} strokeWidth={7} />
+        {/* Pantalla roja de error */}
+        <rect x="150" y="85" width="160" height="130" rx="10" fill="#991B1B" {...stroke} strokeWidth={5} />
+        <text x="230" y="138" textAnchor="middle" fill="#FACC15" fontSize="26" fontWeight="800" fontFamily={FONTS.display}>
+          OFFLINE
+        </text>
+        <text x="230" y="178" textAnchor="middle" fill="#FFFDF8" fontSize="20" fontWeight="800" fontFamily={FONTS.subtitle}>
+          RECHAZADA
+        </text>
+        {/* Teclas */}
+        {[0, 1, 2].map((r) =>
+          [0, 1, 2].map((c) => (
+            <rect
+              key={`${r}-${c}`}
+              x={158 + c * 52}
+              y={242 + r * 38}
+              width="38"
+              height="26"
+              rx="5"
+              fill={r === 2 && c === 0 ? '#DC2626' : '#E4E4E7'}
+              {...stroke}
+              strokeWidth={3}
+            />
+          ))
+        )}
+      </svg>
+    );
+  }
+
+  if (prop === 'paper_map') {
+    const draw = spring({ frame, fps, config: { damping: 18, stiffness: 95 } });
+    return (
+      <svg width={480 * scaleFactor} height={420 * scaleFactor} viewBox="0 0 480 420" style={{ transform: `rotate(${-2 + Math.sin(frame * 0.08) * 1.2}deg)` }}>
+        {/* Mapa plegado en 3 paneles (cel-shading) */}
+        <polygon points="45,95 170,65 170,335 45,365" fill="#FEF3C7" {...stroke} strokeWidth={6} />
+        <polygon points="170,65 310,95 310,365 170,335" fill="#FDE68A" {...stroke} strokeWidth={6} />
+        <polygon points="310,95 435,65 435,335 310,365" fill="#FEF3C7" {...stroke} strokeWidth={6} />
+        {/* Río / zonas verdes */}
+        <path d="M 85 280 Q 170 210 245 250 T 395 180" fill="none" stroke="#38BDF8" strokeWidth="14" strokeLinecap="round" opacity="0.7" />
+        {/* Ruta punteada animada */}
+        <path
+          d="M 95 155 Q 165 190 210 150 T 365 265"
+          fill="none"
+          stroke={accentColor}
+          strokeWidth="9"
+          strokeDasharray="380"
+          strokeDashoffset={380 * (1 - draw)}
+          strokeLinecap="round"
+        />
+        <circle cx="95" cy="155" r="14" fill="#22C55E" {...stroke} strokeWidth={4} />
+        <circle cx="365" cy="265" r="16" fill={accentColor} {...stroke} strokeWidth={4} />
+        <text x="240" y="398" textAnchor="middle" fill={INK} fontSize="34" fontWeight="800" fontFamily={FONTS.display}>
+          MAPA DE PAPEL
+        </text>
+      </svg>
+    );
+  }
 
   if (prop === 'chat_phone') {
     return (
@@ -386,7 +481,7 @@ export const HandInkedScene: React.FC<HandInkedSceneProps> = ({
           alignItems: framing === 'closeup' ? 'flex-end' : 'center',
           justifyContent: 'center',
           gap: framing === 'object_only' ? 0 : 110,
-          padding: framing === 'closeup' ? '0 120px 0' : '0 120px 44px',
+          padding: framing === 'closeup' ? '0 120px 150px' : '0 120px 110px',
           transform: `scale(${fgScale})`,
         }}
       >
@@ -395,8 +490,8 @@ export const HandInkedScene: React.FC<HandInkedSceneProps> = ({
             style={{
               transform:
                 framing === 'closeup'
-                  ? 'translateY(185px) scale(2.05)'
-                  : 'translateY(75px) scale(1.45)',
+                  ? 'translateY(330px) scale(1.95)'
+                  : 'translateY(95px) scale(1.42)',
               transformOrigin: 'center bottom',
               filter: bgVariant === 'mixed_media' || bgVariant === 'comic_burst' ? STICKER_FILTER : undefined,
             }}

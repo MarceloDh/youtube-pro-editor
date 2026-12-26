@@ -24,6 +24,8 @@ interface BlueprintPhysicsGraphicProps {
   accentText?: string;
   /** B-roll real desenfocado detrás de datos/gráficos (reemplaza fondo blueprint) */
   brollBg?: string;
+  /** Etapas personalizadas del timeline para que cada episodio tenga las suyas */
+  timelineStages?: Array<{ label: string; desc: string; color: string }>;
 }
 
 const INK_LIGHT = '#FFFDF8';
@@ -54,6 +56,7 @@ export const BlueprintPhysicsGraphic: React.FC<BlueprintPhysicsGraphicProps> = (
   accentColor,
   accentText,
   brollBg,
+  timelineStages,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -341,13 +344,15 @@ export const BlueprintPhysicsGraphic: React.FC<BlueprintPhysicsGraphicProps> = (
     );
   }
 
-  // civilization_timeline (B-roll desenfocado detrás + textos >= 36px!)
-  const stages = [
-    { label: 'MIN 1', desc: 'Caos en chats', color: YELLOW_MARK },
-    { label: 'HORA 1', desc: 'Anuncios caen', color: CYAN_SOFT },
-    { label: 'DÍA 1', desc: 'Silencio total', color: '#FF6B4A' },
-    { label: 'SEMANA 1', desc: 'Nueva honestidad', color: '#4ADE80' },
-  ];
+  // civilization_timeline (etapas dinámicas por episodio + B-roll desenfocado detrás)
+  const stages = timelineStages && timelineStages.length > 0
+    ? timelineStages
+    : [
+        { label: 'MIN 1', desc: 'Caos en chats', color: YELLOW_MARK },
+        { label: 'HORA 1', desc: 'Anuncios caen', color: CYAN_SOFT },
+        { label: 'DÍA 1', desc: 'Silencio total', color: '#FF6B4A' },
+        { label: 'SEMANA 1', desc: 'Nueva honestidad', color: '#4ADE80' },
+      ];
 
   return (
     <AbsoluteFill>

@@ -93,6 +93,7 @@ export interface StoryboardBlock {
   outfitColor?: string;
   blueprintPreset?: BlueprintPreset;
   brollBgId?: string;
+  timelineStages?: Array<{ label: string; desc: string; color: string }>;
   editorialVariant?: 'forum' | 'report' | 'comment';
   /** Cámara viva */
   cameraMode?: 'breathe' | 'pan';

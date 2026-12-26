@@ -100,6 +100,7 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                 accentColor={brief.palette.accent}
                 accentText={block.accentText}
                 brollBg={brollBgSrc}
+                timelineStages={block.timelineStages}
               />
             ) : null}
 
