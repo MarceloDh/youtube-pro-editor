@@ -14,45 +14,44 @@ def main():
     fps = sb.get("fps", 30)
     blocks = sb["blocks"]
 
+    def block_at(sec):
+        for b in blocks:
+            if b["startSec"] <= sec <= b["endSec"]:
+                return b
+        return blocks[-1]
+
     picks = []
     seen = set()
 
-    def pick(pred, label):
+    def pick_at(sec, label):
+        b = block_at(sec)
+        picks.append((b["id"], label, sec, int(round(sec * fps))))
+        seen.add(b["id"])
+
+    def pick_pred(pred, label):
         for b in blocks:
-            if b["id"] in seen:
-                continue
-            if pred(b):
+            if b["id"] not in seen and pred(b):
                 mid = (b["startSec"] + b["endSec"]) / 2.0
-                if b.get("petMemeOverlay", {}).get("enabled"):
-                    mid = b["startSec"] + b["petMemeOverlay"]["delaySec"] + 0.75
                 picks.append((b["id"], label, mid, int(round(mid * fps))))
                 seen.add(b["id"])
                 return
 
-    pick(lambda b: b["type"] == "broll_video" and b["scene"] == "Scene01_Hook", "Hook B-roll")
-    pick(lambda b: b["type"] == "vector_character_scene" and b.get("bgVariant") == "comic_burst", "Comic Burst BG")
-    pick(lambda b: b["type"] == "phone_notification", "Phone Push Prop")
-    pick(lambda b: b["type"] == "vector_character_scene" and b.get("bgVariant") == "mixed_media", "Mixed-Media Sticker")
-    pick(lambda b: b["type"] == "phase_separator", "Phase Separator")
-    pick(lambda b: b["type"] == "vector_character_scene" and b.get("bgVariant") == "parallax_25d", "Parallax 2.5D")
-    pick(lambda b: b["type"] == "breaking_news", "Breaking News Stamp")
-    pick(lambda b: b["type"] == "viral_post", "Viral Post Prop")
-    pick(lambda b: b["type"] == "meme_cutaway", "Meme ZeroBars")
-    pick(lambda b: b.get("petMemeOverlay", {}).get("enabled") and b["type"] != "viral_post", "PetMeme Popup")
-    pick(lambda b: b["type"] == "motion_graphic_visual", "Timeline BrollBG")
-    pick(lambda b: b["type"] == "editorial_cutout" and b.get("showSubtitles"), "Adaptive Sub Cream")
-
-    for b in blocks:
-        if len(picks) >= 12:
-            break
-        if b["id"] not in seen and b["type"] != "kinetic_type":
-            mid = (b["startSec"] + b["endSec"]) / 2.0
-            picks.append((b["id"], b["type"], mid, int(round(mid * fps))))
-            seen.add(b["id"])
+    pick_pred(lambda b: b.get("blueprintPreset") == "civilization_timeline", "Timeline Fixed (1x)")
+    pick_pred(lambda b: b.get("propPreset") == "mouth_tape", "Mouth Tape Prop")
+    pick_pred(lambda b: b.get("propPreset") == "chat_phone", "Chat Phone Prop")
+    pick_at(136.0, "02:16 Sync Publicidad")
+    pick_at(149.0, "02:29 Sync Refresco/Banco")
+    pick_pred(lambda b: b.get("propPreset") == "stock_chart", "Stock Chart Prop")
+    pick_pred(lambda b: b["type"] == "viral_post" and b.get("handle") == "@banco_honesto", "Viral Banco")
+    pick_pred(lambda b: b["type"] == "viral_post" and b.get("handle") == "@marketing_real", "Viral Marketing")
+    pick_pred(lambda b: b["type"] == "breaking_news", "Breaking News")
+    pick_pred(lambda b: b["type"] == "phase_separator", "Phase Separator")
+    pick_at(346.0, "05:46 No Cat Meme")
+    pick_pred(lambda b: b["type"] == "broll_video" and b["startSec"] > 10, "Subtitles Spacing")
 
     rendered = []
     for bid, label, sec, frame in picks[:12]:
-        out_png = os.path.join(OUT_DIR, f"qa_ep03_{bid}.png")
+        out_png = os.path.join(OUT_DIR, f"qa_ep03_v2_{bid}_{frame}.png")
         subprocess.run(
             ["npx.cmd", "remotion", "still", "src/index.ts", "MainVideo", out_png, f"--frame={frame}"],
             cwd=ROOT,
@@ -76,9 +75,9 @@ def main():
         draw.rectangle([x0 + 8, y0 + 8, x0 + 8 + len(tag) * 12 + 16, y0 + 40], fill=(15, 15, 18))
         draw.text((x0 + 16, y0 + 13), tag, fill=(255, 225, 86), font=font)
 
-    out_sheet = os.path.join(OUT_DIR, "qa_contact_sheet_ep03.png")
+    out_sheet = os.path.join(OUT_DIR, "qa_contact_sheet_ep03_v2.png")
     sheet.save(out_sheet, "PNG")
-    print(f"[qa] Saved ep03 contact sheet -> {out_sheet}")
+    print(f"[qa] Saved ep03 v2 contact sheet -> {out_sheet}")
 
 
 if __name__ == "__main__":

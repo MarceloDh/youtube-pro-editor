@@ -343,10 +343,10 @@ export const BlueprintPhysicsGraphic: React.FC<BlueprintPhysicsGraphicProps> = (
 
   // civilization_timeline (B-roll desenfocado detrás + textos >= 36px!)
   const stages = [
-    { label: 'MIN 1', desc: 'Caos y café', color: YELLOW_MARK },
-    { label: 'HORA 1', desc: 'Física real', color: CYAN_SOFT },
-    { label: 'DÍA 1', desc: 'Alerta 11:59', color: '#FF6B4A' },
-    { label: 'SEMANA 1', desc: 'Nueva rutina', color: '#4ADE80' },
+    { label: 'MIN 1', desc: 'Caos en chats', color: YELLOW_MARK },
+    { label: 'HORA 1', desc: 'Anuncios caen', color: CYAN_SOFT },
+    { label: 'DÍA 1', desc: 'Silencio total', color: '#FF6B4A' },
+    { label: 'SEMANA 1', desc: 'Nueva honestidad', color: '#4ADE80' },
   ];
 
   return (

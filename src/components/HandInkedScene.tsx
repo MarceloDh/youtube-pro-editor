@@ -22,7 +22,10 @@ export type PropPreset =
   | 'truth_bubble'
   | 'lie_detector'
   | 'contract_doc'
-  | 'tv_mic';
+  | 'tv_mic'
+  | 'chat_phone'
+  | 'mouth_tape'
+  | 'stock_chart';
 
 export type SceneFraming = 'full' | 'closeup' | 'object_only';
 
@@ -65,6 +68,75 @@ const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
   };
+
+  if (prop === 'chat_phone') {
+    return (
+      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440" style={{ transform: `translateY(${floatY * 0.4}px) scale(${0.88 + enter * 0.12})` }}>
+        <rect x="135" y="34" width="190" height="360" rx="22" fill="#18181B" transform="translate(12 12)" />
+        <rect x="135" y="34" width="190" height="360" rx="22" fill="#27272A" {...stroke} strokeWidth={7} />
+        <rect x="152" y="64" width="156" height="292" rx="10" fill="#F0FDF4" {...stroke} strokeWidth={4} />
+        <rect x="166" y="96" width="128" height="58" rx="10" fill="#DCFCE7" {...stroke} strokeWidth={4} />
+        <text x="230" y="131" textAnchor="middle" fill={INK} fontSize="18" fontWeight="800" fontFamily={FONTS.display}>
+          ¿Vienes hoy?
+        </text>
+        <rect x="162" y="176" width="136" height="72" rx="10" fill={accentColor} {...stroke} strokeWidth={4} />
+        <text x="230" y="207" textAnchor="middle" fill="#FFFDF8" fontSize="15" fontWeight="800" fontFamily={FONTS.display}>
+          No tenía ganas
+        </text>
+        <text x="230" y="232" textAnchor="middle" fill="#FDE68A" fontSize="14" fontWeight="800" fontFamily={FONTS.subtitle}>
+          VISTO 09:01 ✓✓
+        </text>
+        <circle cx="230" cy="374" r="10" fill="#A1A1AA" />
+      </svg>
+    );
+  }
+
+  if (prop === 'mouth_tape') {
+    const shake = Math.sin(frame * 0.25) * 2;
+    return (
+      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440" style={{ transform: `translateX(${shake}px)` }}>
+        <circle cx="230" cy="210" r="146" fill="#FDE6CF" {...stroke} strokeWidth={8} />
+        <path d="M 88 210 A 146 146 0 0 0 218 355 Q 150 280 144 170 Z" fill="#F3C59A" />
+        <circle cx="176" cy="158" r="16" fill="#FFFDF8" {...stroke} strokeWidth={5} />
+        <circle cx="176" cy="158" r="6" fill={INK} />
+        <circle cx="284" cy="158" r="16" fill="#FFFDF8" {...stroke} strokeWidth={5} />
+        <circle cx="284" cy="158" r="6" fill={INK} />
+        {/* Dos tiras de cinta adhesiva cruzadas en X */}
+        <g transform="translate(230 250)">
+          <rect x="-118" y="-26" width="236" height="52" fill="#E7E5E4" {...stroke} strokeWidth={6} transform="rotate(-14)" />
+          <rect x="-118" y="-26" width="236" height="52" fill="#D6D3D1" {...stroke} strokeWidth={6} transform="rotate(14)" />
+        </g>
+        <text x="230" y="405" textAnchor="middle" fill={accentColor} fontSize="42" fontWeight="800" fontFamily={FONTS.display}>
+          SILENCIO
+        </text>
+      </svg>
+    );
+  }
+
+  if (prop === 'stock_chart') {
+    const draw = spring({ frame, fps, config: { damping: 18, stiffness: 100 } });
+    return (
+      <svg width={480 * scaleFactor} height={420 * scaleFactor} viewBox="0 0 480 420">
+        <rect x="40" y="55" width="400" height="310" fill="#18181B" {...stroke} strokeWidth={7} />
+        <line x1="75" y1="320" x2="405" y2="320" stroke="#71717A" strokeWidth="4" />
+        <line x1="75" y1="90" x2="75" y2="320" stroke="#71717A" strokeWidth="4" />
+        <path
+          d="M 80 120 L 160 112 L 210 155 L 255 130 L 315 245 L 360 220 L 400 308"
+          fill="none"
+          stroke="#EF4444"
+          strokeWidth="12"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray="460"
+          strokeDashoffset={460 * (1 - draw)}
+        />
+        <circle cx="400" cy="308" r="14" fill="#EF4444" opacity={draw} />
+        <text x="240" y="102" textAnchor="middle" fill="#FACC15" fontSize="34" fontWeight="800" fontFamily={FONTS.display}>
+          -42% EN VIVO
+        </text>
+      </svg>
+    );
+  }
 
   if (prop === 'truth_bubble') {
     return (
