@@ -64,7 +64,7 @@ def main():
         draw.rectangle([x0 + 8, y0 + 8, x0 + 8 + len(tag) * 12 + 16, y0 + 40], fill=(15, 15, 18))
         draw.text((x0 + 16, y0 + 13), tag, fill=(255, 225, 86), font=font)
 
-    out_sheet = os.path.join(OUT_DIR, "qa_contact_sheet_pm01_v2.png")
+    out_sheet = os.path.join(OUT_DIR, "qa_contact_sheet_pm01_code_v3.png")
     sheet.save(out_sheet, "PNG")
     print(f"[qa] Saved pm01 contact sheet -> {out_sheet}")
 

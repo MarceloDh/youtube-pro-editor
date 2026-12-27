@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { HandInkedCharacter } from './HandInkedCharacter';
+import { StudioHeroHand, StudioWaterBottle } from './StudioSvgRig';
 import { FilmGrain } from './FilmGrain';
 import { FONTS } from '../fonts';
 
@@ -318,23 +319,55 @@ export const ThumbEp02: React.FC = () => (
 
 export const ThumbPm01: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: '#1C1917', overflow: 'hidden' }}>
+    {/* Foto real de taller de carpintería Mixkit (CERO imágenes generadas por IA) */}
     <Img
-      src={staticFile('scenes/pm01/bottle_closeup_water.jpg')}
+      src={staticFile('thumbs/pm01_workshop.jpg')}
       style={{
         width: '100%',
         height: '100%',
         objectFit: 'cover',
-        filter: 'brightness(0.84) contrast(1.12) saturate(1.06)',
-        transform: 'scale(1.16) translateX(48px)',
+        filter: 'brightness(0.54) contrast(1.16) saturate(0.92)',
+        transform: 'scale(1.06)',
       }}
     />
     <AbsoluteFill
       style={{
         background:
-          'linear-gradient(90deg, rgba(20,16,13,0.92) 0%, rgba(20,16,13,0.68) 48%, rgba(20,16,13,0.08) 100%)',
+          'linear-gradient(90deg, rgba(20,16,13,0.92) 0%, rgba(20,16,13,0.72) 52%, rgba(180,83,9,0.28) 100%)',
       }}
     />
-    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 68px', maxWidth: 820 }}>
+    {/* Mano + botella 100% en código SVG estilo sticker editorial (entra desde la derecha, texto despejado) */}
+    <svg
+      width="1280"
+      height="720"
+      viewBox="0 0 1280 720"
+      style={{ position: 'absolute', inset: 0, filter: STICKER }}
+    >
+      <g transform="translate(952 404) rotate(8) scale(-1.18 1.18)">
+        <StudioHeroHand
+          x={0}
+          y={0}
+          scale={1}
+          grip={0.92}
+          role="elder"
+          mode="hold"
+          betweenProp={
+            <g transform="scale(-1 1)">
+              <StudioWaterBottle
+                x={-8}
+                y={-82}
+                scale={1.82}
+                rotation={-5}
+                sloshPhase={0.9}
+                sloshAmp={9}
+                labelOffsetY={-22}
+              />
+            </g>
+          }
+        />
+      </g>
+    </svg>
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 68px', maxWidth: 800 }}>
       <div
         style={{
           display: 'inline-block',
