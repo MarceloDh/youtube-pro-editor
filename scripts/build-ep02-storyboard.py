@@ -167,13 +167,13 @@ def main():
             elif stype == "kinetic_type":
                 raw_durs.append(1.6)
             elif stype == "motion_graphic_visual":
-                raw_durs.append(6.6)
+                raw_durs.append(8.2)
             elif stype == "vector_character_scene":
-                raw_durs.append(4.8)
+                raw_durs.append(4.2)
             elif stype in ("phone_notification", "breaking_news", "viral_post", "editorial_cutout"):
-                raw_durs.append(4.4)
+                raw_durs.append(3.9)
             elif stype == "broll_video":
-                raw_durs.append(3.5)
+                raw_durs.append(3.2)
             else:
                 raw_durs.append(4.0)
         fixed = sum(d for (st, _), d in zip(specs, raw_durs) if st in ("meme_cutaway", "phase_separator"))
