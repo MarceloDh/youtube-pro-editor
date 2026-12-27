@@ -20,7 +20,7 @@ ensureDir(audioDir);
 ensureDir(segmentsDir);
 ensureDir(dataDir);
 
-const voice = brief?.tts?.voice || 'es-MX-DaliaNeural';
+const voice = brief?.tts?.voice || 'es-MX-JorgeNeural';
 const baseRate = brief?.tts?.rate || '+0%';
 
 const finalMp3Path = path.join(audioDir, 'voiceover.mp3');

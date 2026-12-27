@@ -1,43 +1,43 @@
 {
   "episodeId": "pm01-el-peso-de-la-botella",
-  "durationSec": 554.72,
+  "durationSec": 566.29,
   "actTransitions": [
-    81.62,
-    171.16,
-    256.61,
-    371.64,
-    486.72
+    84.46,
+    176.42,
+    262.57,
+    378.24,
+    496.54
   ],
   "musicSegments": [
     {
       "file": "music/pm01/01_prologue_bluedream.mp3",
       "startSec": 0.0,
-      "endSec": 81.62
+      "endSec": 84.46
     },
     {
       "file": "music/pm01/02_ch1_morning.mp3",
-      "startSec": 81.62,
-      "endSec": 171.16
+      "startSec": 84.46,
+      "endSec": 176.42
     },
     {
       "file": "music/pm01/03_ch2_musette.mp3",
-      "startSec": 171.16,
-      "endSec": 256.61
+      "startSec": 176.42,
+      "endSec": 262.57
     },
     {
       "file": "music/pm01/04_ch3_lacrimosa.mp3",
-      "startSec": 256.61,
-      "endSec": 371.64
+      "startSec": 262.57,
+      "endSec": 378.24
     },
     {
       "file": "music/pm01/05_ch4_betterdays.mp3",
-      "startSec": 371.64,
-      "endSec": 486.72
+      "startSec": 378.24,
+      "endSec": 496.54
     },
     {
       "file": "music/pm01/06_epilogue_bluedream.mp3",
-      "startSec": 486.72,
-      "endSec": 554.72
+      "startSec": 496.54,
+      "endSec": 566.29
     }
   ]
 }

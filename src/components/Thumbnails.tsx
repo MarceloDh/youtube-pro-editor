@@ -319,40 +319,22 @@ export const ThumbEp02: React.FC = () => (
 export const ThumbPm01: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: '#1C1917', overflow: 'hidden' }}>
     <Img
-      src={staticFile('thumbs/pm01_workshop.jpg')}
+      src={staticFile('scenes/pm01/bottle_closeup_water.jpg')}
       style={{
         width: '100%',
         height: '100%',
         objectFit: 'cover',
-        filter: 'brightness(0.42) contrast(1.22) saturate(0.82)',
-        transform: 'scale(1.06)',
+        filter: 'brightness(0.84) contrast(1.12) saturate(1.06)',
+        transform: 'scale(1.16) translateX(48px)',
       }}
     />
     <AbsoluteFill
       style={{
         background:
-          'linear-gradient(90deg, rgba(28,25,23,0.94) 0%, rgba(28,25,23,0.72) 56%, rgba(180,83,9,0.34) 100%)',
+          'linear-gradient(90deg, rgba(20,16,13,0.92) 0%, rgba(20,16,13,0.68) 48%, rgba(20,16,13,0.08) 100%)',
       }}
     />
-    {/* Botella de agua gigante Hand-Inked (500 g) */}
-    <svg
-      width="320"
-      height="480"
-      viewBox="0 0 200 300"
-      style={{ position: 'absolute', right: 118, top: 108, transform: 'rotate(8deg)', filter: 'drop-shadow(10px 14px 0 #18181B)' }}
-    >
-      <rect x="74" y="18" width="52" height="28" rx="6" fill="#1D4ED8" stroke="#18181B" strokeWidth="8" />
-      <path d="M 78 46 L 122 46 L 146 92 L 54 92 Z" fill="#E0F2FE" stroke="#18181B" strokeWidth="8" />
-      <rect x="46" y="92" width="108" height="178" rx="20" fill="#E0F2FE" stroke="#18181B" strokeWidth="8" />
-      <path d="M 52 146 Q 100 162 148 146 L 148 250 Q 148 264 134 264 L 66 264 Q 52 264 52 250 Z" fill="#38BDF8" />
-      <rect x="64" y="110" width="14" height="110" rx="7" fill="#FFFFFF" opacity="0.65" />
-      <rect x="46" y="92" width="108" height="178" rx="20" fill="none" stroke="#18181B" strokeWidth="8" />
-      <rect x="46" y="156" width="108" height="54" fill="#FAF6EE" stroke="#18181B" strokeWidth="7" />
-      <text x="100" y="194" textAnchor="middle" fill="#1C1917" fontSize="30" fontWeight="800" fontFamily={FONTS.display}>
-        500 g
-      </text>
-    </svg>
-    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 68px', maxWidth: 860 }}>
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 68px', maxWidth: 820 }}>
       <div
         style={{
           display: 'inline-block',
@@ -398,6 +380,6 @@ export const ThumbPm01: React.FC = () => (
         ESTA NOCHE
       </div>
     </AbsoluteFill>
-    <FilmGrain opacity={0.07} />
+    <FilmGrain opacity={0.05} />
   </AbsoluteFill>
 );

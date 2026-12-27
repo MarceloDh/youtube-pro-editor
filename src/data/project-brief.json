@@ -21,7 +21,7 @@
   "enableSubtitles": false,
   "tts": {
     "engine": "edge-tts",
-    "voice": "es-MX-DaliaNeural",
+    "voice": "es-MX-JorgeNeural",
     "rate": "+0%"
   },
   "musicMood": "parabolas_modernas"

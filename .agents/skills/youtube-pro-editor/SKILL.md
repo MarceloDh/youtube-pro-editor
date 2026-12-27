@@ -41,8 +41,8 @@ Usa esta skill para cualquier formato o nicho de YouTube (ensayos, parábolas/re
 No pidas al usuario que copie el guion manualmente. Usa `scripts/generate-voice.mjs` (o `.py`) sobre `src/data/script.txt`:
 
 * **Regla de naturalidad (CERO voz acelerada/robótica ni `--pitch`):** Mantén `rate` en **`+0%`** por defecto en `edge-tts`; **PROHIBIDO** usar `--pitch` (genera artefactos metálicos) o acelerar artificialmente la voz base. Agrupa el guion en **párrafos fluidos de 2–3 oraciones** (14–18 segmentos en un video de 5–6 min), evitando picar frase por frase para conservar entonación natural.
-* **Voces recomendadas en español (más naturales, priorizando español mexicano):**
-  * `edge-tts` ($0): **`es-MX-DaliaNeural`** (principal, femenina natural) o **`es-MX-JorgeNeural`** (masculina natural) con redacción mexicana/LatAm cotidiana (*celular*, *terminal*, *meseros*, *efectivo*). Alternativas: `es-ES-AlvaroNeural`, `es-AR-TomasNeural`, `es-CO-GonzaloNeural`.
+* **Voces recomendadas en español (más naturales, priorizando español mexicano varonil):**
+  * `edge-tts` ($0): **`es-MX-JorgeNeural`** (voz principal varonil por defecto, natural y cálida) con redacción mexicana/LatAm cotidiana (*celular*, *terminal*, *meseros*, *efectivo*). Usa `es-MX-DaliaNeural` solo si el usuario solicita explícitamente voz femenina. Alternativas: `es-ES-AlvaroNeural`, `es-AR-TomasNeural`, `es-CO-GonzaloNeural`.
   * **Local offline (priorizar si están instalados):** **Kokoro TTS** o **Piper TTS** para mejor entonación sin depender de red.
   * **API de estudio (opcional):** Si existe `ELEVENLABS_API_KEY` en `.env` o GitHub Secrets, úsala por bloques para máxima naturalidad.
 * **Pausas reales con FFmpeg (`[pause:Xs]`):** Usa `[pause:450ms]` **únicamente en cambios reales de idea o acto** (no cada oración), genera cada párrafo y une con **silencios reales** (`anullsrc`). Antes de normalizar a `-14 LUFS`, aplica la cadena cálida de locución: `highpass=f=70,lowshelf=g=2.5:f=180,acompressor=threshold=-19dB:ratio=2:attack=20:release=200,loudnorm=I=-14:TP=-1.5:LRA=11`.
@@ -189,7 +189,8 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 
 ### 5D. Animaciones Narrativas Tipo Serie y Reglas Duras de Ritmo (Action-Sync Storytelling)
 
-* **Animaciones literales sincronizadas a la voz (`narrative_animation`):** Las escenas 2D/SVG deben **actuar literalmente lo que narra la locución** en ese instante (ej. si dice *"toma una botella y la suelta"*, la mano alcanza la botella, la levanta, tiembla bajo tensión y la deja caer con arco y rebote físico), estructuradas en fases (`start → mid → climax`) con cortes de plano cinematográficos (`wide → medium → closeup`).
+* **Animaciones literales sincronizadas a la voz (`narrative_animation`):** Las escenas deben **actuar literalmente lo que narra la locución** en ese instante (ej. si dice *"toma una botella y la suelta"*, se ve la mano agarrando, levantando, temblando y soltando la botella sobre la mesa), estructuradas en fases (`start → mid → climax`) con cortes de plano cinematográficos (`wide → medium → closeup`).
+* **Calidad visual obligatoria (PROHIBIDO usar muñecos geométricos/rectángulos tipo MS Paint):** Para narrativas de alta calidad (especialmente Canal A «Parábolas Modernas»), genera **ilustraciones editoriales 2D estilo novela gráfica pintada a mano (tinta negra orgánica + gouache cálido mate, estilo Ted-Ed / Studio Ghibli editorial, personajes consistentes, CERO texto incrustado y CERO brillo plástico 3D IA)** usando `image-generator`, y anímalas en Remotion con **cámara 2.5D (`wide/medium/closeup`), capas FX en tiempo real (lluvia diagonal multicapa, motas de aserrín en haces de luz, temblor físico, ondas de impacto con `spring`, fuga de luz dorada) y Micro-SFX sincronizado**.
 * **Coherencia estricta de props:** **PROHIBIDO** reutilizar el mismo SVG/prop para objetos distintos del guion (ej. no usar un florero para representar un carrito de avión). Si no existe el SVG exacto, créalo a medida o usa un clip `broll_video` real verificado.
 * **Reglas duras de ritmo y edición (validadas automáticamente por `scripts/validate-storyboard.mjs`):**
   1. **Placas de texto, tweets, notificaciones, titulares y certificados** (`kinetic_type`, `viral_post`, `phone_notification`, `breaking_news`, `editorial_cutout`): **MÁXIMO 4.0 s**.
@@ -217,7 +218,7 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 * [ ] ¿Se cumple la **regla 75/25** y el **balance 30/30/30** (nunca 3+ `broll_video` seguidos ni 2 pantallas de solo texto seguidas)?
 * [ ] ¿Cada clip **`broll_video`** tiene sentido literal/directo con la frase narrada en ese instante (`transcript.json`) y fue verificado visualmente (al menos 1 frame por clip, cero relleno genérico)?
 * [ ] ¿Los **subtítulos quemados** están desactivados por defecto en 16:9 (`enableSubtitles: false`, con `subtitles.vtt` listo para CC opcional en YouTube)?
-* [ ] ¿La voz TTS usa español mexicano natural (`es-MX-DaliaNeural` o `es-MX-JorgeNeural`, `rate` `+0%`, **sin `--pitch`**, párrafos de 2–3 oraciones, pausas reales solo en cambios de idea/acto, cadena cálida + `-14 LUFS`)?
+* [ ] ¿La voz TTS usa español mexicano natural varonil por defecto (**`es-MX-JorgeNeural`**, `rate` `+0%`, **sin `--pitch`**, párrafos de 2–3 oraciones, pausas reales solo en cambios de idea/acto, cadena cálida + `-14 LUFS`)?
 * [ ] ¿Los **Micro-SFX** (14 WAVs en `public/sfx/`) se escuchan equilibrados (`volume: 0.30–0.48`) y sincronizados con gráficos, transiciones, golpes de cámara y props?
 * [ ] ¿Se usaron videos MP4 reales de B-roll, memes en video con audio viral mostrados **íntegros** (`objectFit: 'contain'` sobre fondo difuminado oscuro, sin recortes destructivos) y `pet_meme_popup` (gatos/perros con sombreado negro en bordes y desliz suave hacia arriba)?
 * [ ] ¿Se usan solo tipografías con carácter (cero *Montserrat/Poppins/Bebas/Inter*) y fondos creativos con textura viva?
