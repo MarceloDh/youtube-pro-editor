@@ -67,6 +67,10 @@ Antigravity debe descargar recursos reales por CLI en `public/` en lugar de rell
     --force-keyframes-at-cuts \
     -o "public/broll/clip_archivo.mp4" "<URL>"
   ```
+* **Coherencia semántica y verificación visual obligatoria:**
+  * Cada clip `broll_video` debe coincidir directamente con lo que narra la locución en ese timestamp exacto (`transcript.json`); **PROHIBIDO** usar B-roll genérico de relleno (*stock filler*) o clips sin relación directa con la frase hablada.
+  * Tras descargar los clips en `public/broll/`, verifica visualmente al menos **1 frame de cada clip** (por ejemplo, generando un mosaico de revisión con FFmpeg/PIL) para confirmar que el contenido real corresponde al `assetId` y al tema narrado, ya que las búsquedas en Pexels/Pixabay/Mixkit suelen devolver resultados fuera de contexto.
+  * Si un clip no encaja con la frase narrada, reemplázalo por uno verificado o sustitúyelo por un `motion_graphic_visual` o `vector_character_scene` hecho a medida.
 
 ### B. Memes reales en video, fotos de gatos/perros (Pinterest) y audios virales
 
@@ -85,7 +89,7 @@ Antigravity debe descargar recursos reales por CLI en `public/` en lugar de rell
 
 ### Reglas anti-saturación de texto y balance visual
 
-* **Balance visual obligatorio (30/30/30 — cero abuso de B-roll):** En videos largos 16:9 distribuye el metraje aproximadamente en **~30–35% Motion Graphics en código** (gráficas, contadores, nodos, split-screen), **~30–35% Personajes Hand-Inked Cartoon + Props de mundo real** (`PhoneNotification`, `BreakingNews`, `ViralSocialPost`, `EditorialCutout`) y **~30–35% B-roll real máximo**. **PROHIBIDO poner 3 o más clips `broll_video` seguidos** sin intercalar un motion graphic, prop de mundo real o escena vectorial.
+* **Balance visual obligatorio (30/30/30 — cero abuso de B-roll):** En videos largos 16:9 distribuye el metraje aproximadamente en **~30–35% Motion Graphics en código** (gráficas, contadores, nodos, split-screen), **~30–35% Personajes Hand-Inked Cartoon + Props de mundo real** (`PhoneNotification`, `BreakingNews`, `ViralSocialPost`, `EditorialCutout`) y **~30–35% B-roll real máximo**. **PROHIBIDO poner 3 o más clips `broll_video` seguidos** sin intercalar un motion graphic, prop de mundo real o escena vectorial. El B-roll nunca se usa como relleno genérico: debe estar anclado a la frase exacta del guion y, si no existe un clip fiel al concepto, construye un gráfico animado o escena Hand-Inked en su lugar.
 * **Mínimo 75% visual / máximo 25% texto:** Prioriza siempre mostrar la acción (motion graphics, escena vectorial 2D con personajes, B-roll real o meme real) antes que escribir la frase en gigante.
 * **Subtítulos quemados DESACTIVADOS por defecto en videos largos 16:9:** Configura `enableSubtitles: false` en `project-brief.json`. `src/data/transcript.json` y `src/data/subtitles.vtt` se siguen generando para sincronizar cortes/SFX y para subir CC opcionales a YouTube. Si un episodio puntual activa `enableSubtitles: true` (ej. Shorts 9:16), úsalos solo en momentos clave (`showSubtitles: true`), sin cajas negras y nunca durante `meme_cutaway` ni `kinetic_type`.
 * **Cero duplicación subtítulo + titular:** El texto en pantalla solo sirve para **1 cifra o 1–4 palabras clave** que refuercen el golpe visual.
@@ -93,7 +97,7 @@ Antigravity debe descargar recursos reales por CLI en `public/` en lugar de rell
 
 ### Catálogo de planos (rotación obligatoria)
 
-1. **`broll_video` (3.5–5.0 s):** `<OffthreadVideo>` real en movimiento a pantalla completa con micro-zoom lento (`1.00 -> 1.07`) y opcionalmente un acento dibujado (flecha, círculo o dato corto).
+1. **`broll_video` (3.5–5.0 s):** `<OffthreadVideo>` real en movimiento a pantalla completa con micro-zoom lento (`1.00 -> 1.07`) y opcionalmente un acento dibujado (flecha, círculo o dato corto). **Coherencia obligatoria:** debe mostrar literalmente lo que dice la narración en ese instante (nunca relleno genérico); si no hay un clip fiel y verificado visualmente, usa `motion_graphic_visual` o `vector_character_scene`.
 2. **`vector_character_scene` (3.0–4.5 s):** Escena vectorial 2D en SVG/Canvas con **personajes u objetos articulados (*2D rigging*)** actuando el suceso en tiempo real siguiendo el estándar **"Cómic Indie con Tinta Expresiva (Hand-Inked Cartoon)"** de la sección 5B (brazos, expresiones, *boiling line* 8 fps, *cel-shading* plano de 2 tonos y pivotes reales; nunca *stickmen*, círculos flotantes ni poses estáticas).
 3. **`motion_graphic_visual` (1.2–2.5 s):** Gráficas animadas, curvas que se dibujan en vivo, mapas, diagramas con nodos en movimiento o *split-screen* visual (más gráficos/objetos que texto).
 4. **`meme_cutaway` (0.8–2.2 s):** Clip real de meme en video (con su audio viral si aplica) entrando en el remate (*punchline*) cuando `allowMemes: true`: máximo 1 cada 35–60 s, música en `0` durante el corte y regreso con *hard cut*. **Encuadre íntegro obligatorio:** **NUNCA** recortes memes horizontales con `objectFit: 'cover'` agresivo ni `crop` destructivo que oculte el chiste o al personaje (ej. *This Is Fine*). Si la relación de aspecto del meme difiere del lienzo, muéstralo con **`objectFit: 'contain'`** centrado sobre una copia difuminada oscura del mismo clip/imagen (`filter: blur(26px) brightness(0.32)`) o fondo negro limpio para que el **100% del meme** sea visible.
@@ -197,6 +201,7 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 ## 7. Checklist antes de disparar el render
 
 * [ ] ¿Se cumple la **regla 75/25** y el **balance 30/30/30** (nunca 3+ `broll_video` seguidos ni 2 pantallas de solo texto seguidas)?
+* [ ] ¿Cada clip **`broll_video`** tiene sentido literal/directo con la frase narrada en ese instante (`transcript.json`) y fue verificado visualmente (al menos 1 frame por clip, cero relleno genérico)?
 * [ ] ¿Los **subtítulos quemados** están desactivados por defecto en 16:9 (`enableSubtitles: false`, con `subtitles.vtt` listo para CC opcional en YouTube)?
 * [ ] ¿La voz TTS usa español mexicano natural (`es-MX-DaliaNeural` o `es-MX-JorgeNeural`, `rate` `+0%`, **sin `--pitch`**, párrafos de 2–3 oraciones, pausas reales solo en cambios de idea/acto, cadena cálida + `-14 LUFS`)?
 * [ ] ¿Los **Micro-SFX** (14 WAVs en `public/sfx/`) se escuchan equilibrados (`volume: 0.30–0.48`) y sincronizados con gráficos, transiciones, golpes de cámara y props?
