@@ -367,6 +367,105 @@ const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number
     );
   }
 
+  if (prop === 'seatbelt_chair') {
+    const bounce = Math.sin(frame * 0.16) * 6;
+    const strapTight = spring({ frame: Math.max(0, frame - 8), fps, config: { damping: 14, stiffness: 200 } });
+    return (
+      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440" style={{ transform: `translateY(${bounce * 0.4}px)` }}>
+        {/* Base giratoria y ruedas */}
+        <line x1="230" y1="315" x2="230" y2="375" stroke={INK} strokeWidth="14" strokeLinecap="round" />
+        <line x1="145" y1="382" x2="315" y2="382" stroke={INK} strokeWidth="12" strokeLinecap="round" />
+        <circle cx="150" cy="396" r="14" fill="#3F3F46" {...stroke} strokeWidth={5} />
+        <circle cx="230" cy="396" r="14" fill="#3F3F46" {...stroke} strokeWidth={5} />
+        <circle cx="310" cy="396" r="14" fill="#3F3F46" {...stroke} strokeWidth={5} />
+        {/* Respaldo (2 tonos cel-shading) */}
+        <rect x="132" y="68" width="196" height="200" rx="26" fill="#1D4ED8" {...stroke} strokeWidth={7} />
+        <rect x="132" y="68" width="142" height="200" rx="26" fill="#2563EB" />
+        <rect x="132" y="68" width="196" height="200" rx="26" fill="none" {...stroke} strokeWidth={7} />
+        {/* Asiento */}
+        <rect x="112" y="258" width="236" height="58" rx="18" fill="#1E3A8A" {...stroke} strokeWidth={7} />
+        {/* Cinturón de seguridad de 3 puntos */}
+        <g opacity={0.4 + strapTight * 0.6}>
+          <path d="M 142 92 L 318 278" stroke="#FACC15" strokeWidth="26" strokeLinecap="round" />
+          <path d="M 142 92 L 318 278" stroke={INK} strokeWidth="4" strokeLinecap="round" fill="none" strokeDasharray="10 10" />
+          <path d="M 318 92 L 142 278" stroke="#FACC15" strokeWidth="26" strokeLinecap="round" />
+          <rect x="200" y="160" width="60" height="52" rx="8" fill="#DC2626" {...stroke} strokeWidth={6} />
+          <rect x="218" y="176" width="24" height="20" rx="4" fill="#FAF6EE" />
+        </g>
+        <text x="230" y="428" textAnchor="middle" fill={INK} fontSize="28" fontWeight="800" fontFamily={FONTS.display}>
+          3 PUNTOS
+        </text>
+      </svg>
+    );
+  }
+
+  if (prop === 'basketball_zero_g') {
+    const floatBall = Math.sin(frame * 0.14) * 28;
+    const rotBall = frame * 1.4;
+    return (
+      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
+        {/* Tablero */}
+        <rect x="255" y="48" width="160" height="128" rx="8" fill="#FAF6EE" {...stroke} strokeWidth={7} />
+        <rect x="295" y="96" width="80" height="58" fill="none" stroke="#DC2626" strokeWidth="6" />
+        {/* Aro y red */}
+        <rect x="198" y="160" width="110" height="14" rx="6" fill="#EA580C" {...stroke} strokeWidth={5} />
+        <path d="M 206 174 L 222 252 L 284 252 L 300 174" fill="none" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+        <path d="M 228 174 L 242 252 M 266 174 L 258 252 M 212 212 L 294 212" stroke={INK} strokeWidth="4" />
+        {/* Estela punteada flotante */}
+        <path d="M 92 340 Q 112 220 148 165" fill="none" stroke={accentColor} strokeWidth="8" strokeDasharray="14 14" strokeLinecap="round" />
+        {/* Balón de baloncesto (2 tonos cel-shading) */}
+        <g transform={`translate(148 ${196 + floatBall}) rotate(${rotBall})`}>
+          <circle cx="0" cy="0" r="62" fill="#EA580C" {...stroke} strokeWidth={7} />
+          <path d="M -58 10 A 62 62 0 0 0 50 38 Q -12 36 -38 -42 Z" fill="#C2410C" />
+          <circle cx="0" cy="0" r="62" fill="none" {...stroke} strokeWidth={7} />
+          <line x1="-62" y1="0" x2="62" y2="0" stroke={INK} strokeWidth="5" />
+          <line x1="0" y1="-62" x2="0" y2="62" stroke={INK} strokeWidth="5" />
+          <path d="M -42 -42 Q -8 0 -42 42 M 42 -42 Q 8 0 42 42" fill="none" stroke={INK} strokeWidth="5" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (prop === 'falling_vase') {
+    const drop = Math.sin(frame * 0.2) * 22;
+    const tilt = 16 + Math.sin(frame * 0.24) * 8;
+    return (
+      <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
+        {/* Líneas de caída */}
+        {[120, 175, 295, 345].map((lx, i) => (
+          <line
+            key={i}
+            x1={lx}
+            y1={64 + ((frame * 6 + i * 35) % 85)}
+            x2={lx}
+            y2={132 + ((frame * 6 + i * 35) % 85)}
+            stroke={accentColor}
+            strokeWidth="8"
+            strokeLinecap="round"
+            opacity="0.78"
+          />
+        ))}
+        {/* Florero de cerámica cayendo (2 tonos) */}
+        <g transform={`translate(230 ${228 + drop}) rotate(${tilt})`}>
+          {/* Hojas */}
+          <ellipse cx="-26" cy="-120" rx="18" ry="42" fill="#22C55E" transform="rotate(-24 -26 -120)" {...stroke} strokeWidth={5} />
+          <ellipse cx="22" cy="-126" rx="18" ry="44" fill="#16A34A" transform="rotate(20 22 -126)" {...stroke} strokeWidth={5} />
+          {/* Cuerpo */}
+          <path d="M -44 -76 L 44 -76 L 34 -34 C 82 2, 86 98, 52 134 L -52 134 C -86 98, -82 2, -34 -34 Z" fill="#38BDF8" {...stroke} strokeWidth={7} />
+          <path d="M 6 -76 L 44 -76 L 34 -34 C 82 2, 86 98, 52 134 L 4 134 C 36 88, 34 6, 6 -34 Z" fill="#0284C7" />
+          <path d="M -44 -76 L 44 -76 L 34 -34 C 82 2, 86 98, 52 134 L -52 134 C -86 98, -82 2, -34 -34 Z" fill="none" {...stroke} strokeWidth={7} />
+          {/* Boca */}
+          <ellipse cx="0" cy="-76" rx="44" ry="12" fill="#0369A1" {...stroke} strokeWidth={6} />
+        </g>
+        {/* Suelo con alerta */}
+        <line x1="70" y1="392" x2="390" y2="392" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+        <text x="230" y="428" textAnchor="middle" fill="#DC2626" fontSize="30" fontWeight="800" fontFamily={FONTS.display}>
+          ¡12:00:05!
+        </text>
+      </svg>
+    );
+  }
+
   // globe_spin fallback
   return (
     <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">

@@ -190,7 +190,9 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                 <CameraRig
                   mode={
                     block.cameraMode ??
-                    (block.blueprintPreset === 'cloud_vs_local' || block.blueprintPreset === 'car_vs_plane'
+                    (block.blueprintPreset === 'cloud_vs_local' ||
+                    block.blueprintPreset === 'car_vs_plane' ||
+                    block.blueprintPreset === 'ad_honesty_split'
                       ? 'breathe'
                       : idx % 3 === 0
                         ? 'pan'

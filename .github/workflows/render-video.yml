@@ -168,6 +168,7 @@ jobs:
               "out/${{ needs.prepare.outputs.episode_id }}.mp4" \
               out/credits.txt \
               --clobber
+            gh release edit "$TAG" -R "$REPO" --draft=false --target "${{ github.sha }}"
           else
             gh release create "$TAG" -R "$REPO" \
               "out/${{ needs.prepare.outputs.episode_id }}.mp4" \

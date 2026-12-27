@@ -14,19 +14,8 @@ def main():
     fps = sb.get("fps", 30)
     blocks = sb["blocks"]
 
-    def block_at(sec):
-        for b in blocks:
-            if b["startSec"] <= sec <= b["endSec"]:
-                return b
-        return blocks[-1]
-
     picks = []
     seen = set()
-
-    def pick_at(sec, label):
-        b = block_at(sec)
-        picks.append((b["id"], label, sec, int(round(sec * fps))))
-        seen.add(b["id"])
 
     def pick_pred(pred, label):
         for b in blocks:
@@ -36,22 +25,22 @@ def main():
                 seen.add(b["id"])
                 return
 
-    pick_pred(lambda b: b.get("blueprintPreset") == "civilization_timeline", "Timeline Fixed (1x)")
-    pick_pred(lambda b: b.get("propPreset") == "mouth_tape", "Mouth Tape Prop")
-    pick_pred(lambda b: b.get("propPreset") == "chat_phone", "Chat Phone Prop")
-    pick_at(136.0, "02:16 Sync Publicidad")
-    pick_at(149.0, "02:29 Sync Refresco/Banco")
-    pick_pred(lambda b: b.get("propPreset") == "stock_chart", "Stock Chart Prop")
-    pick_pred(lambda b: b["type"] == "viral_post" and b.get("handle") == "@banco_honesto", "Viral Banco")
-    pick_pred(lambda b: b["type"] == "viral_post" and b.get("handle") == "@marketing_real", "Viral Marketing")
-    pick_pred(lambda b: b["type"] == "breaking_news", "Breaking News")
+    pick_pred(lambda b: b.get("blueprintPreset") == "civilization_timeline", "MG: ep03 Timeline (1x)")
+    pick_pred(lambda b: b.get("blueprintPreset") == "meeting_timer", "MG: Meeting Timer 00:40")
+    pick_pred(lambda b: b.get("blueprintPreset") == "ad_honesty_split", "MG: Ad Honesty Split")
+    pick_pred(lambda b: b.get("blueprintPreset") == "market_crash_chart", "MG: Market Crash -42%")
+    pick_pred(lambda b: b.get("blueprintPreset") == "white_lies_pie", "MG: White Lies 80/20")
     pick_pred(lambda b: b["type"] == "phase_separator", "Phase Separator")
-    pick_at(346.0, "05:46 No Cat Meme")
-    pick_pred(lambda b: b["type"] == "broll_video" and b["startSec"] > 10, "Subtitles Spacing")
+    pick_pred(lambda b: b.get("propPreset") == "mouth_tape" and b.get("framing") == "full", "Hand-Inked MouthTape")
+    pick_pred(lambda b: b.get("propPreset") == "lie_detector", "Hand-Inked Detector")
+    pick_pred(lambda b: b["type"] == "breaking_news", "Breaking News")
+    pick_pred(lambda b: b["type"] == "viral_post", "Viral Post Unique")
+    pick_pred(lambda b: b["type"] == "phone_notification", "Phone Notification")
+    pick_pred(lambda b: b["scene"] == "Scene06_SportsAndEnding" and b["type"] == "broll_video", "Clean Outro NoSubs")
 
     rendered = []
     for bid, label, sec, frame in picks[:12]:
-        out_png = os.path.join(OUT_DIR, f"qa_ep03_v2_{bid}_{frame}.png")
+        out_png = os.path.join(OUT_DIR, f"qa_ep03_v2_{bid}.png")
         subprocess.run(
             ["npx.cmd", "remotion", "still", "src/index.ts", "MainVideo", out_png, f"--frame={frame}"],
             cwd=ROOT,

@@ -22,7 +22,12 @@ export type BlueprintPreset =
   | 'payment_cascade'
   | 'cloud_vs_local'
   | 'info_revival'
-  | 'brain_detox';
+  | 'brain_detox'
+  | 'white_lies_pie'
+  | 'meeting_timer'
+  | 'ad_honesty_split'
+  | 'market_crash_chart'
+  | 'zero_g_impact';
 
 interface BlueprintPhysicsGraphicProps {
   preset: BlueprintPreset;
@@ -673,6 +678,244 @@ export const BlueprintPhysicsGraphic: React.FC<BlueprintPhysicsGraphicProps> = (
         <div style={{ fontFamily: FONTS.handwritten, fontSize: 64, fontWeight: 700, color: YELLOW_MARK, marginTop: 18 }}>
           día 7: tu mente baja una marcha que llevaba años acelerada
         </div>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'white_lies_pie') {
+    const empathyBar = spring({ frame: Math.max(0, frame - 6), fps, config: { damping: 14, stiffness: 150 } });
+    const egoBar = spring({ frame: Math.max(0, frame - 16), fps, config: { damping: 14, stiffness: 150 } });
+    const pct = Math.round(80 * Math.min(1, empathyBar));
+    return (
+      <AbsoluteFill>
+        <BlurredBrollBackdrop src={brollBg} />
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '56px 130px 76px' }}>
+          <Audio src={staticFile('sfx/tick.wav')} volume={0.34} />
+          <Audio src={staticFile('sfx/ding_counter.wav')} volume={0.38} />
+          <div style={{ fontFamily: FONTS.display, fontSize: 78, fontWeight: 800, color: INK_LIGHT, marginBottom: 48 }}>
+            {accentText || '¿POR QUÉ MENTIMOS CADA DÍA?'}
+          </div>
+          <div style={{ width: '100%', maxWidth: 1480, display: 'flex', flexDirection: 'column', gap: 46 }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
+                <span style={{ fontFamily: FONTS.display, fontSize: 54, fontWeight: 800, color: '#4ADE80' }}>
+                  EMPATÍA / PROTEGER A OTROS
+                </span>
+                <span style={{ fontFamily: FONTS.display, fontSize: 60, fontWeight: 800, color: YELLOW_MARK }}>
+                  {pct}%
+                </span>
+              </div>
+              <div style={{ width: '100%', height: 78, backgroundColor: '#18181B', border: '6px solid #FFFDF8' }}>
+                <div style={{ width: `${80 * empathyBar}%`, height: '100%', backgroundColor: '#16A34A' }} />
+              </div>
+            </div>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
+                <span style={{ fontFamily: FONTS.display, fontSize: 54, fontWeight: 800, color: '#FCA5A5' }}>
+                  EGOÍSMO / VENTAJA PROPIA
+                </span>
+                <span style={{ fontFamily: FONTS.display, fontSize: 60, fontWeight: 800, color: '#EF4444' }}>
+                  {Math.round(20 * Math.min(1, egoBar))}%
+                </span>
+              </div>
+              <div style={{ width: '100%', height: 78, backgroundColor: '#18181B', border: '6px solid #FFFDF8' }}>
+                <div style={{ width: `${20 * egoBar}%`, height: '100%', backgroundColor: '#DC2626' }} />
+              </div>
+            </div>
+          </div>
+          <div style={{ fontFamily: FONTS.handwritten, fontSize: 62, fontWeight: 700, color: YELLOW_MARK, marginTop: 40 }}>
+            el filtro social era el casco que evitaba choques diarios
+          </div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'meeting_timer') {
+    const secs = Math.min(40, Math.floor((frame / 42) * 40));
+    const stopped = secs >= 40;
+    const stampHit = spring({ frame: Math.max(0, frame - 42), fps, config: { damping: 10, stiffness: 280 } });
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#18181B', justifyContent: 'center', alignItems: 'center', padding: '56px 120px 80px' }}>
+        <Audio src={staticFile('sfx/tick.wav')} volume={0.34} />
+        <Audio src={staticFile('sfx/stamp.wav')} volume={0.42} />
+        <div style={{ fontFamily: FONTS.handwritten, fontSize: 66, fontWeight: 700, color: YELLOW_MARK, marginBottom: 12 }}>
+          {accentText || 'DURACIÓN DE LA JUNTA SIN MENTIRAS'}
+        </div>
+        <div
+          style={{
+            fontFamily: FONTS.display,
+            fontSize: 232,
+            fontWeight: 800,
+            color: stopped ? '#EF4444' : INK_LIGHT,
+            lineHeight: 0.96,
+            letterSpacing: '0.02em',
+          }}
+        >
+          00:{String(secs).padStart(2, '0')}
+        </div>
+        <div
+          style={{
+            marginTop: 42,
+            border: '8px solid #FACC15',
+            backgroundColor: '#991B1B',
+            color: '#FFFDF8',
+            fontFamily: FONTS.display,
+            fontSize: 56,
+            fontWeight: 800,
+            padding: '18px 46px',
+            transform: `scale(${1.5 - stampHit * 0.5}) rotate(-3deg)`,
+            opacity: stopped ? Math.max(0.2, stampHit) : 0,
+          }}
+        >
+          PUDO SER UN CORREO
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'ad_honesty_split') {
+    const leftIn = spring({ frame, fps, config: { damping: 14, stiffness: 190 } });
+    const rightIn = spring({ frame: Math.max(0, frame - 8), fps, config: { damping: 14, stiffness: 190 } });
+    return (
+      <AbsoluteFill style={{ flexDirection: 'row' }}>
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.36} />
+        <Audio src={staticFile('sfx/pop.wav')} volume={0.34} />
+        <div
+          style={{
+            flex: 1,
+            backgroundColor: '#7C2D12',
+            padding: '104px 72px 104px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            borderRight: '8px solid #18181B',
+          }}
+        >
+          <div style={{ fontFamily: FONTS.display, fontSize: 56, fontWeight: 800, color: YELLOW_MARK, opacity: leftIn }}>
+            PUBLICIDAD NORMAL
+          </div>
+          <div style={{ fontFamily: FONTS.display, fontSize: 94, fontWeight: 800, color: INK_LIGHT, lineHeight: 1.04, transform: `scale(${0.86 + leftIn * 0.14})` }}>
+            “Felicidad embotellada”
+          </div>
+          <div style={{ fontFamily: FONTS.subtitle, fontSize: 42, fontWeight: 800, color: '#FDE68A' }}>
+            Eslogan con filtro
+          </div>
+        </div>
+        <div
+          style={{
+            flex: 1,
+            backgroundColor: '#0F766E',
+            padding: '104px 72px 104px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ fontFamily: FONTS.display, fontSize: 56, fontWeight: 800, color: INK_LIGHT, opacity: rightIn }}>
+            SIN MENTIRAS
+          </div>
+          <div style={{ fontFamily: FONTS.display, fontSize: 88, fontWeight: 800, color: YELLOW_MARK, lineHeight: 1.04, transform: `scale(${0.86 + rightIn * 0.14})` }}>
+            “Agua con azúcar y colorante”
+          </div>
+          <div style={{ fontFamily: FONTS.subtitle, fontSize: 42, fontWeight: 800, color: INK_LIGHT }}>
+            {accentText || 'La verdad cruda en 1 segundo'}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'market_crash_chart') {
+    const progress = Math.min(1, Math.max(0, (frame - 4) / 60));
+    const dropPct = Math.round(-42 * (1 - (1 - progress) ** 2));
+    const pts = '90,120 260,115 410,165 560,130 740,260 920,235 1120,380 1280,430';
+    return (
+      <AbsoluteFill>
+        <BlurredBrollBackdrop src={brollBg} />
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '52px 110px 72px' }}>
+          <Audio src={staticFile('sfx/impact.wav')} volume={0.40} />
+          <Audio src={staticFile('sfx/glitch.wav')} volume={0.34} />
+          <div style={{ width: '100%', maxWidth: 1420, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 18 }}>
+            <span style={{ fontFamily: FONTS.display, fontSize: 64, fontWeight: 800, color: INK_LIGHT }}>
+              {accentText || 'BOLSA EN DIRECTO'}
+            </span>
+            <span style={{ fontFamily: FONTS.display, fontSize: 108, fontWeight: 800, color: '#EF4444' }}>
+              {dropPct}%
+            </span>
+          </div>
+          <svg width="1380" height="490" viewBox="0 0 1380 490">
+            <line x1="70" y1="450" x2="1320" y2="450" stroke={INK_LIGHT} strokeWidth="6" />
+            <line x1="70" y1="50" x2="70" y2="450" stroke={INK_LIGHT} strokeWidth="6" />
+            <line x1="70" y1="120" x2="1320" y2="120" stroke={YELLOW_MARK} strokeWidth="4" strokeDasharray="16 12" opacity="0.5" />
+            <polyline
+              points={pts}
+              fill="none"
+              stroke="#EF4444"
+              strokeWidth="16"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="1600"
+              strokeDashoffset={1600 * (1 - progress)}
+            />
+            <circle cx="1280" cy="430" r="18" fill={YELLOW_MARK} stroke="#18181B" strokeWidth="6" opacity={progress > 0.9 ? 1 : 0} />
+          </svg>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'zero_g_impact') {
+    const floatPhase = Math.min(1, frame / 32);
+    const slamBack = frame >= 62;
+    const hit = spring({ frame: Math.max(0, frame - 62), fps, config: { damping: 10, stiffness: 300 } });
+    const liftY = slamBack ? 0 : -floatPhase * 86;
+    const cards = [
+      { label: '0–5 SEG', value: 'g = 0', color: '#38BDF8', sub: 'Todo pierde peso' },
+      { label: 'ELEVACIÓN', value: '+15 cm', color: YELLOW_MARK, sub: 'Inercia orbital' },
+      { label: '12:00:05', value: 'IMPACTO', color: '#EF4444', sub: 'Regreso simultáneo' },
+    ];
+    return (
+      <AbsoluteFill>
+        <BlurredBrollBackdrop src={brollBg} />
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '56px 110px 76px' }}>
+          <Audio src={staticFile('sfx/tick.wav')} volume={0.34} />
+          <Audio src={staticFile('sfx/impact.wav')} volume={0.42} />
+          <div style={{ fontFamily: FONTS.display, fontSize: 74, fontWeight: 800, color: INK_LIGHT, marginBottom: 44 }}>
+            {accentText || 'ASÍ GOLPEA EL SEGUNDO 5'}
+          </div>
+          <div style={{ display: 'flex', gap: 40, width: '100%', maxWidth: 1500, justifyContent: 'center' }}>
+            {cards.map((c, idx) => {
+              const cardIn = spring({ frame: Math.max(0, frame - idx * 8), fps, config: { damping: 12, stiffness: 220 } });
+              return (
+                <div
+                  key={c.label}
+                  style={{
+                    flex: 1,
+                    backgroundColor: '#18181B',
+                    border: `7px solid ${c.color}`,
+                    padding: '38px 32px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    transform: `translateY(${idx === 1 ? liftY * 0.35 : 0}px) scale(${0.82 + cardIn * 0.18 + (slamBack && idx === 2 ? (1 - hit) * 0.2 : 0)})`,
+                    opacity: cardIn,
+                  }}
+                >
+                  <div style={{ fontFamily: FONTS.subtitle, fontSize: 36, fontWeight: 800, color: c.color, marginBottom: 14 }}>
+                    {c.label}
+                  </div>
+                  <div style={{ fontFamily: FONTS.display, fontSize: 82, fontWeight: 800, color: INK_LIGHT, lineHeight: 1.0, marginBottom: 14 }}>
+                    {c.value}
+                  </div>
+                  <div style={{ fontFamily: FONTS.subtitle, fontSize: 34, fontWeight: 700, color: '#E4E4E7', textAlign: 'center' }}>
+                    {c.sub}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </AbsoluteFill>
       </AbsoluteFill>
     );
   }
