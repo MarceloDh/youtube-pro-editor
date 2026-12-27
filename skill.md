@@ -40,13 +40,13 @@ Usa esta skill para cualquier formato o nicho de YouTube (ensayos, parábolas/re
 
 No pidas al usuario que copie el guion manualmente. Usa `scripts/generate-voice.mjs` (o `.py`) sobre `src/data/script.txt`:
 
-* **Regla de naturalidad (CERO voz acelerada/robótica):** Mantén `rate` en **`+0%` a `-2%`** por defecto en `edge-tts`; **PROHIBIDO** acelerar artificialmente la voz (`+5%`, `+10%`, etc.) porque suena robótica y mata la retención.
-* **Voces recomendadas en español (más naturales):**
-  * `edge-tts` (\$0): `es-ES-AlvaroNeural`, `es-AR-TomasNeural`, `es-CO-GonzaloNeural`, `es-MX-DaliaNeural`.
+* **Regla de naturalidad (CERO voz acelerada/robótica ni `--pitch`):** Mantén `rate` en **`+0%`** por defecto en `edge-tts`; **PROHIBIDO** usar `--pitch` (genera artefactos metálicos) o acelerar artificialmente la voz base. Agrupa el guion en **párrafos fluidos de 2–3 oraciones** (14–18 segmentos en un video de 5–6 min), evitando picar frase por frase para conservar entonación natural.
+* **Voces recomendadas en español (más naturales, priorizando español mexicano):**
+  * `edge-tts` (\$0): **`es-MX-DaliaNeural`** (principal, femenina natural) o **`es-MX-JorgeNeural`** (masculina natural) con redacción mexicana/LatAm cotidiana (*celular*, *terminal*, *meseros*, *efectivo*). Alternativas: `es-ES-AlvaroNeural`, `es-AR-TomasNeural`, `es-CO-GonzaloNeural`.
   * **Local offline (priorizar si están instalados):** **Kokoro TTS** o **Piper TTS** para mejor entonación sin depender de red.
   * **API de estudio (opcional):** Si existe `ELEVENLABS_API_KEY` en `.env` o GitHub Secrets, úsala por bloques para máxima naturalidad.
-* **Pausas reales con FFmpeg (`[pause:Xs]`):** Divide `src/data/script.txt` en segmentos por cada etiqueta `[pause:0.5s]`, genera cada segmento por separado e inserta **silencios reales** (`anullsrc` de 300–650 ms) entre bloques al concatenar. Antes de normalizar a `-14 LUFS`, aplica calidez y compresión suave (`highpass=f=75,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=180,loudnorm=I=-14:TP=-1.5:LRA=11`) para que la narración respire con naturalidad.
-* **Ritmo vocal dinámico (sin voz monótona):** En `src/data/script.txt` usa etiquetas de pausa (`[pause:400ms]`) y etiquetas de ritmo: `[pace:fast]...[/pace]` (`+6%`) para secuencias caóticas y `[pace:tense]...[/pace]` (`-4%`, `-3Hz`) para suspenso. Mantén el texto base en `+0%` y une con silencios reales FFmpeg (`anullsrc`), compresión suave y `-14 LUFS`.
+* **Pausas reales con FFmpeg (`[pause:Xs]`):** Usa `[pause:450ms]` **únicamente en cambios reales de idea o acto** (no cada oración), genera cada párrafo y une con **silencios reales** (`anullsrc`). Antes de normalizar a `-14 LUFS`, aplica la cadena cálida de locución: `highpass=f=70,lowshelf=g=2.5:f=180,acompressor=threshold=-19dB:ratio=2:attack=20:release=200,loudnorm=I=-14:TP=-1.5:LRA=11`.
+* **Ritmo vocal dinámico (sin voz monótona ni `--pitch`):** En `src/data/script.txt` usa etiquetas de ritmo solo por velocidad: `[pace:fast]...[/pace]` (`+5%`) para secuencias caóticas y `[pace:tense]...[/pace]` (`-3%`, **sin modificar pitch**) para suspenso. Mantén el texto base en `+0%`.
 * **J-Cuts de audio (0.3 s):** Adelanta el SFX o ambiente de la escena siguiente ~`9 frames` (`0.3 s`) antes del corte visual en separadores de fase o impactos clave para una transición cinematográfica.
 * **Alineación palabra por palabra real:** Ejecuta Whisper CLI o `@remotion/whisper-webgpu` sobre `public/audio/voiceover.mp3` (o acumula el offset real de cada segmento + pausa desde `edge-tts`) para escribir `src/data/transcript.json`. **No** repartas tiempos a ojo sobre frases largas.
 
@@ -83,11 +83,12 @@ Antigravity debe descargar recursos reales por CLI en `public/` en lugar de rell
 
 ## 4. Regla 75/25 (Mostrar > Leer) y rotación *Mixed Media*
 
-### Reglas anti-saturación de texto
+### Reglas anti-saturación de texto y balance visual
 
-* **Mínimo 75% visual / máximo 25% texto:** Prioriza siempre mostrar la acción (video B-roll real, escena vectorial 2D con personajes, gráfica en movimiento o meme real) antes que escribir la frase en gigante.
-* **Subtítulos solo en momentos puntuales (NO en todo el video):** Los subtítulos NO deben correr de principio a fin. Actívalos únicamente en momentos clave de alto impacto (hook, frases memorables, giros o remates) marcando explícitamente `showSubtitles: true` en ese bloque de `storyboard.json` (nunca durante `meme_cutaway` ni `kinetic_type`). Agrupa en frases naturales cortas (máx. 4 palabras) respetando puntuación.
-* **Cero duplicación subtítulo + titular:** Si un bloque puntual muestra subtítulos abajo, **no repitas la misma oración gigante en el centro**. El texto en pantalla solo sirve para **1 cifra o 1–4 palabras clave** que refuercen el golpe visual.
+* **Balance visual obligatorio (30/30/30 — cero abuso de B-roll):** En videos largos 16:9 distribuye el metraje aproximadamente en **~30–35% Motion Graphics en código** (gráficas, contadores, nodos, split-screen), **~30–35% Personajes Hand-Inked Cartoon + Props de mundo real** (`PhoneNotification`, `BreakingNews`, `ViralSocialPost`, `EditorialCutout`) y **~30–35% B-roll real máximo**. **PROHIBIDO poner 3 o más clips `broll_video` seguidos** sin intercalar un motion graphic, prop de mundo real o escena vectorial.
+* **Mínimo 75% visual / máximo 25% texto:** Prioriza siempre mostrar la acción (motion graphics, escena vectorial 2D con personajes, B-roll real o meme real) antes que escribir la frase en gigante.
+* **Subtítulos quemados DESACTIVADOS por defecto en videos largos 16:9:** Configura `enableSubtitles: false` en `project-brief.json`. `src/data/transcript.json` y `src/data/subtitles.vtt` se siguen generando para sincronizar cortes/SFX y para subir CC opcionales a YouTube. Si un episodio puntual activa `enableSubtitles: true` (ej. Shorts 9:16), úsalos solo en momentos clave (`showSubtitles: true`), sin cajas negras y nunca durante `meme_cutaway` ni `kinetic_type`.
+* **Cero duplicación subtítulo + titular:** El texto en pantalla solo sirve para **1 cifra o 1–4 palabras clave** que refuercen el golpe visual.
 * **Nunca dos pantallas de solo texto seguidas:** Después de un bloque de tipografía cinética, el siguiente corte debe ser obligatoriamente `broll_video`, `vector_character_scene`, `meme_cutaway`, `pet_meme_popup` o `motion_graphic_visual`.
 
 ### Catálogo de planos (rotación obligatoria)
@@ -176,7 +177,7 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
   2. **`parallax_25d`:** 3 capas SVG (pared con color de fase + haz diagonal de luz de ventana, mobiliario/objetos en plano medio, personaje en primer plano) con movimiento lento de cámara (`zoom 1.0 -> 1.06` o paneo) a distinta velocidad por capa.
   3. **`comic_burst`:** rayos radiales giratorios suaves o trama *halftone* en movimiento diagonal sobre color sólido vibrante (ocre `#D97706`, coral `#EA580C` o petróleo `#0F766E`) para reacciones, sorpresas y giros.
 * **`<CameraRig>` global:** respiración lenta (`1.0 -> 1.04`) en todo plano, `zoomPunch` rápido (`1.0 -> 1.12` en 6 frames con `spring`) en remates y `microShake` (`±4px`, `0.25s`) en impactos/alertas.
-* **Capa de Micro-SFX táctil (-18 dB):** 10 audios CC0/sintetizados en `public/sfx/` (`pop.wav`, `whoosh.wav`, `tick.wav`, `paper_rustle.wav`, `paper_tear.wav`, `impact.wav`, `glitch.wav`, `notify.wav`, `bell_phase.wav`, `stamp.wav`) disparados automáticamente por tipo de escena/acción.
+* **Capa de Micro-SFX táctil audible (-12 a -15 dB vs voz, `volume: 0.30–0.48`):** 14 audios sintetizados/CC0 en `public/sfx/` (`pop.wav`, `whoosh.wav`, `tick.wav`, `paper_rustle.wav`, `paper_tear.wav`, `impact.wav`, `glitch.wav`, `notify.wav`, `bell_phase.wav`, `stamp.wav`, `power_down.wav`, `swoosh_soft.wav`, `ding_counter.wav`, `keyboard_click.wav`) disparados automáticamente en transiciones, gráficos, contadores, golpes de cámara (`cameraPunch`/`cameraShake`), `vector_character_scene` y props de mundo real.
 * **Props de mundo real en código (`RealWorldProps.tsx`):** `PhoneNotificationProp` (push desde arriba + `notify.wav`), `BreakingNewsProp` (titular con `paper_rustle.wav` + sello rojo con `stamp.wav`) y `ViralSocialPostProp` (post/comentario viral con `pop.wav` + `tick.wav`).
 * **Separadores de fase (1.5 s / 45 frames):** placa de reset de dopamina entre fases temporales (`Minuto 1 → Hora 1 → Día 1 → Semana 1`) con barra de progreso y `bell_phase.wav` + `whoosh.wav`.
 * **Unificador de color en B-roll:** aplica `filter: 'contrast(1.06) saturate(0.92)'` + viñeta suave a todo clip B-roll.
@@ -195,9 +196,10 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 
 ## 7. Checklist antes de disparar el render
 
-* \[ \] ¿Se cumple la **regla 75/25** (mínimo 75% video/animación/memes reales, nunca 2 pantallas de solo texto seguidas ni frases largas duplicadas sobre el subtítulo)?
-* \[ \] ¿Los **subtítulos** aparecen solo en momentos puntuales (`showSubtitles: true` en el storyboard, nunca en todo el video ni sobre memes/texto cinético) y sin cajas negras?
-* \[ \] ¿La voz TTS suena natural (`rate` en `0%` a `-2%`, pausas reales insertadas con FFmpeg, calidez/compresión suave y normalización `-14 LUFS`)?
+* \[ \] ¿Se cumple la **regla 75/25** y el **balance 30/30/30** (nunca 3+ `broll_video` seguidos ni 2 pantallas de solo texto seguidas)?
+* \[ \] ¿Los **subtítulos quemados** están desactivados por defecto en 16:9 (`enableSubtitles: false`, con `subtitles.vtt` listo para CC opcional en YouTube)?
+* \[ \] ¿La voz TTS usa español mexicano natural (`es-MX-DaliaNeural` o `es-MX-JorgeNeural`, `rate` `+0%`, **sin `--pitch`**, párrafos de 2–3 oraciones, pausas reales solo en cambios de idea/acto, cadena cálida + `-14 LUFS`)?
+* \[ \] ¿Los **Micro-SFX** (14 WAVs en `public/sfx/`) se escuchan equilibrados (`volume: 0.30–0.48`) y sincronizados con gráficos, transiciones, golpes de cámara y props?
 * \[ \] ¿Se usaron videos MP4 reales de B-roll, memes en video con audio viral mostrados **íntegros** (`objectFit: 'contain'` sobre fondo difuminado oscuro, sin recortes destructivos) y `pet_meme_popup` (gatos/perros con sombreado negro en bordes y desliz suave hacia arriba)?
 * \[ \] ¿Se usan solo tipografías con carácter (cero *Montserrat/Poppins/Bebas/Inter*) y fondos creativos con textura viva?
 * \[ \] ¿Se eliminaron etiquetas HUD (`//`), cajas de subtítulos, barritas `|` y tarjetas SaaS con degradados?

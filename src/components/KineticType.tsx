@@ -27,7 +27,7 @@ export const KineticType: React.FC<KineticTypeProps> = ({
         padding: isVertical ? '0 76px 180px' : 96,
       }}
     >
-      <Audio src={staticFile('sfx/whoosh.wav')} volume={0.3} />
+      <Audio src={staticFile('sfx/whoosh.wav')} volume={0.38} />
       <div
         style={{
           display: 'flex',

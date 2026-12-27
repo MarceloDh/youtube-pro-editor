@@ -1,43 +1,43 @@
 {
   "episodeId": "ep04-sin-internet-7d",
-  "durationSec": 306.67,
+  "durationSec": 297.37,
   "actTransitions": [
-    50.98,
-    98.72,
-    167.58,
-    224.43,
-    289.34
+    46.56,
+    93.16,
+    157.42,
+    214.88,
+    279.43
   ],
   "musicSegments": [
     {
       "file": "music/ep04/01_hook.mp3",
       "startSec": 0.0,
-      "endSec": 50.98
+      "endSec": 46.56
     },
     {
       "file": "music/ep04/02_min1.mp3",
-      "startSec": 50.98,
-      "endSec": 98.72
+      "startSec": 46.56,
+      "endSec": 93.16
     },
     {
       "file": "music/ep04/03_hour1.mp3",
-      "startSec": 98.72,
-      "endSec": 167.58
+      "startSec": 93.16,
+      "endSec": 157.42
     },
     {
       "file": "music/ep04/04_day1.mp3",
-      "startSec": 167.58,
-      "endSec": 224.43
+      "startSec": 157.42,
+      "endSec": 214.88
     },
     {
       "file": "music/ep04/05_week1.mp3",
-      "startSec": 224.43,
-      "endSec": 289.34
+      "startSec": 214.88,
+      "endSec": 279.43
     },
     {
       "file": "music/ep04/06_outro.mp3",
-      "startSec": 289.34,
-      "endSec": 306.67
+      "startSec": 279.43,
+      "endSec": 297.37
     }
   ]
 }

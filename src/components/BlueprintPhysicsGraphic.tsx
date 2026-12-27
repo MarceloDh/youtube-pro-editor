@@ -16,7 +16,13 @@ export type BlueprintPreset =
   | 'car_vs_plane'
   | 'countdown_1159'
   | 'ocean_wave'
-  | 'civilization_timeline';
+  | 'civilization_timeline'
+  | 'network_collapse'
+  | 'router_reboot_counter'
+  | 'payment_cascade'
+  | 'cloud_vs_local'
+  | 'info_revival'
+  | 'brain_detox';
 
 interface BlueprintPhysicsGraphicProps {
   preset: BlueprintPreset;
@@ -340,6 +346,333 @@ export const BlueprintPhysicsGraphic: React.FC<BlueprintPhysicsGraphicProps> = (
             nivel normal vs ola simultánea de regreso
           </div>
         </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'network_collapse') {
+    const nodes = [
+      { label: 'BGP', x: 300, y: 200 },
+      { label: 'CABLES', x: 640, y: 120 },
+      { label: 'GPS', x: 1000, y: 165 },
+      { label: 'NUBE', x: 360, y: 400 },
+      { label: 'BANCOS', x: 740, y: 410 },
+      { label: '5G', x: 1080, y: 385 },
+    ];
+    const links = [
+      [0, 1], [1, 2], [0, 3], [1, 4], [2, 5], [3, 4], [4, 5], [0, 4], [1, 3],
+    ];
+    const users = Math.round(5400 * Math.max(0, 1 - Math.max(0, (frame - 16) / 110)));
+    return (
+      <AbsoluteFill>
+        <BlurredBrollBackdrop src={brollBg} />
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '52px 110px 72px' }}>
+          <Audio src={staticFile('sfx/glitch.wav')} volume={0.34} />
+          <Audio src={staticFile('sfx/power_down.wav')} volume={0.42} />
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 28, marginBottom: 14 }}>
+            <span style={{ fontFamily: FONTS.display, fontSize: 52, fontWeight: 800, color: '#FF6B4A' }}>
+              {accentText || 'APAGÓN GLOBAL DE RED'}
+            </span>
+            <span style={{ fontFamily: FONTS.display, fontSize: 82, fontWeight: 800, color: users === 0 ? '#EF4444' : YELLOW_MARK }}>
+              {users.toLocaleString('es-MX')}M → 0
+            </span>
+          </div>
+          <svg width="1380" height="530" viewBox="0 0 1380 530">
+            {links.map(([a, b], idx) => {
+              const dead = frame > 20 + idx * 10;
+              return (
+                <line
+                  key={idx}
+                  x1={nodes[a].x}
+                  y1={nodes[a].y}
+                  x2={nodes[b].x}
+                  y2={nodes[b].y}
+                  stroke={dead ? '#EF4444' : '#38BDF8'}
+                  strokeWidth={dead ? '5' : '8'}
+                  strokeDasharray={dead ? '14 14' : undefined}
+                  opacity={dead ? 0.35 : 0.9}
+                />
+              );
+            })}
+            {nodes.map((node, idx) => {
+              const offAt = 24 + idx * 14;
+              const isOff = frame >= offAt;
+              const hit = spring({ frame: Math.max(0, frame - idx * 3), fps, config: { damping: 12, stiffness: 220 } });
+              return (
+                <g key={node.label} transform={`translate(${node.x} ${node.y}) scale(${0.7 + hit * 0.3})`}>
+                  <rect
+                    x="-118"
+                    y="-50"
+                    width="236"
+                    height="100"
+                    fill={isOff ? '#271416' : '#0F766E'}
+                    stroke={isOff ? '#EF4444' : INK_LIGHT}
+                    strokeWidth="7"
+                  />
+                  <text
+                    x="0"
+                    y="13"
+                    textAnchor="middle"
+                    fill={isOff ? '#FCA5A5' : INK_LIGHT}
+                    fontSize="38"
+                    fontWeight="800"
+                    fontFamily={FONTS.display}
+                  >
+                    {node.label}
+                  </text>
+                  <circle cx="96" cy="-28" r="10" fill={isOff ? '#EF4444' : '#4ADE80'} />
+                </g>
+              );
+            })}
+          </svg>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'router_reboot_counter') {
+    const progress = Math.min(1, Math.max(0, (frame - 4) / 52));
+    const eased = 1 - (1 - progress) ** 3;
+    const count = Math.round(800_000_000 * eased);
+    const barsOn = frame < 16 ? 4 : frame < 28 ? 3 : frame < 40 ? 2 : frame < 52 ? 1 : 0;
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#18181B', justifyContent: 'center', alignItems: 'center', padding: '56px 110px 80px' }}>
+        <Audio src={staticFile('sfx/tick.wav')} volume={0.34} />
+        <Audio src={staticFile('sfx/ding_counter.wav')} volume={0.38} />
+        <div style={{ fontFamily: FONTS.handwritten, fontSize: 64, fontWeight: 700, color: YELLOW_MARK, marginBottom: 8 }}>
+          {accentText || 'MISMO GESTO AL MISMO TIEMPO'}
+        </div>
+        <div style={{ fontFamily: FONTS.display, fontSize: 158, fontWeight: 800, color: INK_LIGHT, lineHeight: 0.98, letterSpacing: '-0.03em' }}>
+          {count.toLocaleString('es-MX')}
+        </div>
+        <div style={{ fontFamily: FONTS.subtitle, fontSize: 44, fontWeight: 800, color: '#FF6B4A', marginTop: 14, marginBottom: 24 }}>
+          ROUTERS REINICIADOS EN EL MINUTO 1
+        </div>
+        <div
+          style={{
+            height: 60,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontFamily: FONTS.display,
+            fontSize: 52,
+            fontWeight: 800,
+            color: barsOn === 0 ? '#EF4444' : '#4ADE80',
+            marginBottom: 14,
+          }}
+        >
+          {barsOn === 0 ? 'SIN SEÑAL' : `SEÑAL: ${barsOn}/4`}
+        </div>
+        <svg width="460" height="190" viewBox="0 0 460 190">
+          {[0, 1, 2, 3].map((b) => {
+            const active = b < barsOn;
+            const h = 44 + b * 36;
+            return (
+              <rect
+                key={b}
+                x={60 + b * 95}
+                y={178 - h}
+                width="64"
+                height={h}
+                fill={active ? '#22C55E' : '#27272A'}
+                stroke={active ? INK_LIGHT : '#52525B'}
+                strokeWidth="6"
+              />
+            );
+          })}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'payment_cascade') {
+    const digProgress = Math.min(1, draw);
+    const strike = spring({ frame: Math.max(0, frame - 18), fps, config: { damping: 12, stiffness: 260 } });
+    const cashPop = spring({ frame: Math.max(0, frame - 24), fps, config: { damping: 13, stiffness: 210 } });
+    return (
+      <AbsoluteFill>
+        <BlurredBrollBackdrop src={brollBg} />
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '64px 130px 80px' }}>
+          <Audio src={staticFile('sfx/stamp.wav')} volume={0.4} />
+          <Audio src={staticFile('sfx/pop.wav')} volume={0.34} />
+          <Audio src={staticFile('sfx/ding_counter.wav')} volume={0.34} />
+          <div style={{ fontFamily: FONTS.display, fontSize: 78, fontWeight: 800, color: INK_LIGHT, marginBottom: 54 }}>
+            {accentText || 'ASÍ SE CONGELAN LOS PAGOS'}
+          </div>
+          <div style={{ width: '100%', maxWidth: 1480, display: 'flex', flexDirection: 'column', gap: 50 }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+                <span style={{ fontFamily: FONTS.display, fontSize: 54, fontWeight: 800, color: '#EF4444', textDecoration: strike > 0.5 ? 'line-through' : 'none' }}>
+                  82% PAGOS DIGITALES
+                </span>
+                <span style={{ fontFamily: FONTS.subtitle, fontSize: 40, fontWeight: 800, color: YELLOW_MARK }}>
+                  CAÍDOS
+                </span>
+              </div>
+              <div style={{ position: 'relative', width: '100%', height: 74, backgroundColor: '#18181B', border: '6px solid #FFFDF8' }}>
+                <div style={{ width: `${82 * digProgress}%`, height: '100%', backgroundColor: '#DC2626' }} />
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: 20,
+                    top: '50%',
+                    width: `${94 * strike}%`,
+                    height: 10,
+                    backgroundColor: YELLOW_MARK,
+                    transform: 'translateY(-50%) rotate(-1deg)',
+                  }}
+                />
+              </div>
+            </div>
+            <div style={{ transform: `scale(${0.92 + cashPop * 0.08})`, opacity: cashPop }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+                <span style={{ fontFamily: FONTS.display, fontSize: 54, fontWeight: 800, color: '#4ADE80' }}>
+                  18% EFECTIVO FÍSICO
+                </span>
+                <span style={{ fontFamily: FONTS.subtitle, fontSize: 40, fontWeight: 800, color: INK_LIGHT }}>
+                  ÚNICA OPCIÓN
+                </span>
+              </div>
+              <div style={{ width: '100%', height: 74, backgroundColor: '#18181B', border: '6px solid #FFFDF8' }}>
+                <div style={{ width: `${18 * cashPop}%`, height: '100%', backgroundColor: '#16A34A' }} />
+              </div>
+            </div>
+          </div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'cloud_vs_local') {
+    const cloudIn = spring({ frame, fps, config: { damping: 14, stiffness: 190 } });
+    const localIn = spring({ frame: Math.max(0, frame - 8), fps, config: { damping: 14, stiffness: 190 } });
+    return (
+      <AbsoluteFill style={{ flexDirection: 'row' }}>
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.34} />
+        <Audio src={staticFile('sfx/glitch.wav')} volume={0.32} />
+        <div
+          style={{
+            flex: 1,
+            backgroundColor: '#1E293B',
+            padding: '104px 72px 104px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            borderRight: '8px solid #18181B',
+          }}
+        >
+          <div style={{ fontFamily: FONTS.display, fontSize: 64, fontWeight: 800, color: '#38BDF8', opacity: cloudIn }}>
+            LA NUBE
+          </div>
+          <div style={{ fontFamily: FONTS.display, fontSize: 152, fontWeight: 800, color: '#EF4444', lineHeight: 0.96, transform: `scale(${0.8 + cloudIn * 0.2})` }}>
+            0%
+          </div>
+          <div style={{ fontFamily: FONTS.subtitle, fontSize: 44, fontWeight: 800, color: INK_LIGHT }}>
+            {accentText || 'Correos, archivos y proyectos inaccesibles'}
+          </div>
+        </div>
+        <div
+          style={{
+            flex: 1,
+            backgroundColor: '#7C2D12',
+            padding: '104px 72px 104px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ fontFamily: FONTS.display, fontSize: 64, fontWeight: 800, color: YELLOW_MARK, opacity: localIn }}>
+            DISCO LOCAL
+          </div>
+          <div style={{ fontFamily: FONTS.display, fontSize: 132, fontWeight: 800, color: INK_LIGHT, lineHeight: 0.96, transform: `scale(${0.8 + localIn * 0.2})` }}>
+            VACÍO
+          </div>
+          <div style={{ fontFamily: FONTS.subtitle, fontSize: 44, fontWeight: 800, color: INK_LIGHT }}>
+            Solo tu fondo de pantalla intacto
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'info_revival') {
+    const items = [
+      { label: 'RADIO FM', pct: '+940%', width: 94, color: '#FACC15' },
+      { label: 'MAPAS DE PAPEL', pct: '+880%', width: 88, color: '#38BDF8' },
+      { label: 'PRENSA IMPRESA', pct: '+610%', width: 61, color: '#4ADE80' },
+    ];
+    return (
+      <AbsoluteFill>
+        <BlurredBrollBackdrop src={brollBg} />
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '56px 130px 76px' }}>
+          <Audio src={staticFile('sfx/tick.wav')} volume={0.34} />
+          <Audio src={staticFile('sfx/ding_counter.wav')} volume={0.36} />
+          <div style={{ fontFamily: FONTS.display, fontSize: 78, fontWeight: 800, color: INK_LIGHT, marginBottom: 56 }}>
+            {accentText || 'LO ANALÓGICO VUELVE A GANAR'}
+          </div>
+          <div style={{ width: '100%', maxWidth: 1480, display: 'flex', flexDirection: 'column', gap: 44 }}>
+            {items.map((it, idx) => {
+              const bar = spring({ frame: Math.max(0, frame - idx * 10), fps, config: { damping: 14, stiffness: 150 } });
+              return (
+                <div key={it.label}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
+                    <span style={{ fontFamily: FONTS.display, fontSize: 48, fontWeight: 800, color: INK_LIGHT }}>
+                      {it.label}
+                    </span>
+                    <span style={{ fontFamily: FONTS.display, fontSize: 52, fontWeight: 800, color: it.color }}>
+                      {it.pct}
+                    </span>
+                  </div>
+                  <div style={{ width: '100%', height: 64, backgroundColor: '#18181B', border: '6px solid #FFFDF8' }}>
+                    <div style={{ width: `${it.width * bar}%`, height: '100%', backgroundColor: it.color }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'brain_detox') {
+    const calmMix = Math.min(1, frame / 55);
+    const wavePoints = Array.from({ length: 48 }, (_, i) => {
+      const x = i * 32;
+      const frac = i / 47;
+      const chaos = frac < 0.5 ? (1 - frac * 2) * 1.0 : 0;
+      const amp = 18 + chaos * 110 * (1 - calmMix * 0.35);
+      const freq = 0.25 + chaos * 0.85;
+      const y = 210 + Math.sin(i * freq + frame * 0.22) * amp;
+      return `${x},${y.toFixed(1)}`;
+    }).join(' ');
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#0F172A', justifyContent: 'center', alignItems: 'center', padding: '56px 110px 76px' }}>
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.32} />
+        <Audio src={staticFile('sfx/bell_phase.wav')} volume={0.34} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', maxWidth: 1500, marginBottom: 24 }}>
+          <span style={{ fontFamily: FONTS.display, fontSize: 48, fontWeight: 800, color: '#EF4444' }}>
+            NOTIFICACIONES 24/7
+          </span>
+          <span style={{ fontFamily: FONTS.display, fontSize: 48, fontWeight: 800, color: '#4ADE80' }}>
+            {accentText || 'SILENCIO DIGITAL'}
+          </span>
+        </div>
+        <svg width="1504" height="420" viewBox="0 0 1504 420">
+          <line x1="0" y1="210" x2="1504" y2="210" stroke="#334155" strokeWidth="4" strokeDasharray="16 12" />
+          <polyline
+            points={wavePoints}
+            fill="none"
+            stroke={calmMix > 0.55 ? '#4ADE80' : '#EF4444'}
+            strokeWidth="11"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <div style={{ fontFamily: FONTS.handwritten, fontSize: 64, fontWeight: 700, color: YELLOW_MARK, marginTop: 18 }}>
+          día 7: tu mente baja una marcha que llevaba años acelerada
+        </div>
       </AbsoluteFill>
     );
   }

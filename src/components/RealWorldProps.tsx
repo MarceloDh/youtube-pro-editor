@@ -32,7 +32,7 @@ export const PhoneNotificationProp: React.FC<PhoneNotificationProps> = ({
 
   return (
     <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 180px' }}>
-      <Audio src={staticFile('sfx/notify.wav')} volume={0.18} />
+      <Audio src={staticFile('sfx/notify.wav')} volume={0.40} />
       <div
         style={{
           width: '100%',
@@ -105,8 +105,8 @@ export const BreakingNewsProp: React.FC<BreakingNewsProps> = ({
 
   return (
     <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 160px' }}>
-      <Audio src={staticFile('sfx/paper_rustle.wav')} volume={0.22} />
-      <Audio src={staticFile('sfx/stamp.wav')} volume={0.18} startFrom={0} />
+      <Audio src={staticFile('sfx/paper_rustle.wav')} volume={0.38} />
+      <Audio src={staticFile('sfx/stamp.wav')} volume={0.38} startFrom={0} />
       <div
         style={{
           width: '100%',
@@ -198,8 +198,8 @@ export const ViralSocialPostProp: React.FC<ViralSocialPostProps> = ({
 
   return (
     <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 200px' }}>
-      <Audio src={staticFile('sfx/pop.wav')} volume={0.18} />
-      <Audio src={staticFile('sfx/tick.wav')} volume={0.12} />
+      <Audio src={staticFile('sfx/pop.wav')} volume={0.38} />
+      <Audio src={staticFile('sfx/tick.wav')} volume={0.32} />
       <div
         style={{
           width: '100%',

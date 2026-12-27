@@ -25,22 +25,22 @@ def main():
                 seen.add(b["id"])
                 return
 
-    pick_pred(lambda b: b["type"] == "broll_video" and b["scene"] == "Scene01_Hook", "Hook B-roll")
-    pick_pred(lambda b: b.get("propPreset") == "broken_router" and b.get("bgVariant") == "comic_burst", "Broken Router Burst")
-    pick_pred(lambda b: b.get("blueprintPreset") == "civilization_timeline", "ep04 Timeline (1x)")
+    pick_pred(lambda b: b.get("blueprintPreset") == "network_collapse", "MG: Network Collapse")
+    pick_pred(lambda b: b.get("blueprintPreset") == "router_reboot_counter", "MG: Router Counter")
+    pick_pred(lambda b: b.get("blueprintPreset") == "payment_cascade", "MG: Payment Cascade")
+    pick_pred(lambda b: b.get("blueprintPreset") == "cloud_vs_local", "MG: Cloud vs Local")
+    pick_pred(lambda b: b.get("blueprintPreset") == "info_revival", "MG: Info Revival")
+    pick_pred(lambda b: b.get("blueprintPreset") == "brain_detox", "MG: Brain Detox")
+    pick_pred(lambda b: b.get("blueprintPreset") == "civilization_timeline", "MG: Timeline (1x)")
     pick_pred(lambda b: b["type"] == "phase_separator", "Phase Separator")
-    pick_pred(lambda b: b["type"] == "phone_notification", "Offline WhatsApp")
-    pick_pred(lambda b: b["type"] == "meme_cutaway", "Meme ZeroBars")
-    pick_pred(lambda b: b.get("propPreset") == "card_declined", "Card Declined Prop")
-    pick_pred(lambda b: b["type"] == "breaking_news", "Breaking News Radio")
-    pick_pred(lambda b: b["type"] == "viral_post", "Viral Post Paper")
-    pick_pred(lambda b: b.get("propPreset") == "paper_map", "Paper Map Parallax")
-    pick_pred(lambda b: b.get("bgVariant") == "mixed_media", "Mixed-Media Sticker")
-    pick_pred(lambda b: b["scene"] == "Scene06_SportsAndEnding" and b["type"] == "broll_video", "Clean Outro NoMeme")
+    pick_pred(lambda b: b.get("propPreset") == "card_declined", "Hand-Inked Card")
+    pick_pred(lambda b: b.get("propPreset") == "megaphone_alert", "Hand-Inked Object")
+    pick_pred(lambda b: b["type"] == "breaking_news", "Breaking News")
+    pick_pred(lambda b: b["scene"] == "Scene06_SportsAndEnding" and b["type"] == "broll_video", "Clean Outro NoSubs")
 
     rendered = []
     for bid, label, sec, frame in picks[:12]:
-        out_png = os.path.join(OUT_DIR, f"qa_ep04_{bid}.png")
+        out_png = os.path.join(OUT_DIR, f"qa_ep04_v2_{bid}.png")
         subprocess.run(
             ["npx.cmd", "remotion", "still", "src/index.ts", "MainVideo", out_png, f"--frame={frame}"],
             cwd=ROOT,
@@ -64,9 +64,9 @@ def main():
         draw.rectangle([x0 + 8, y0 + 8, x0 + 8 + len(tag) * 12 + 16, y0 + 40], fill=(15, 15, 18))
         draw.text((x0 + 16, y0 + 13), tag, fill=(255, 225, 86), font=font)
 
-    out_sheet = os.path.join(OUT_DIR, "qa_contact_sheet_ep04.png")
+    out_sheet = os.path.join(OUT_DIR, "qa_contact_sheet_ep04_v2.png")
     sheet.save(out_sheet, "PNG")
-    print(f"[qa] Saved ep04 contact sheet -> {out_sheet}")
+    print(f"[qa] Saved ep04 v2 contact sheet -> {out_sheet}")
 
 
 if __name__ == "__main__":

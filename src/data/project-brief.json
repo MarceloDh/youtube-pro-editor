@@ -18,9 +18,10 @@
   },
   "allowMemes": true,
   "useVectorCharacters": true,
+  "enableSubtitles": false,
   "tts": {
     "engine": "edge-tts",
-    "voice": "es-ES-AlvaroNeural",
+    "voice": "es-MX-DaliaNeural",
     "rate": "+0%"
   },
   "musicMood": "divertido_gaming"

@@ -20,7 +20,7 @@ ensureDir(audioDir);
 ensureDir(segmentsDir);
 ensureDir(dataDir);
 
-const voice = brief?.tts?.voice || 'es-ES-AlvaroNeural';
+const voice = brief?.tts?.voice || 'es-MX-DaliaNeural';
 const baseRate = brief?.tts?.rate || '+0%';
 
 const finalMp3Path = path.join(audioDir, 'voiceover.mp3');
@@ -28,9 +28,9 @@ const vttPath = path.join(dataDir, 'subtitles.vtt');
 
 /**
  * Divide el guion soportando:
- * - `[pause:0.5s]` / `[pause:400ms]` (silencios reales FFmpeg)
- * - `[pace:fast]...[/pace]` (+6% velocidad para secuencias caóticas)
- * - `[pace:tense]...[/pace]` (-4% velocidad, -3Hz pitch para momentos tensos)
+ * - `[pause:0.5s]` / `[pause:450ms]` (silencios reales FFmpeg)
+ * - `[pace:fast]...[/pace]` (+5% velocidad para secuencias caóticas)
+ * - `[pace:tense]...[/pace]` (-3% velocidad, sin modificar pitch para evitar sonido metálico)
  */
 function parseScriptTokens(text) {
   const tokenRegex =
@@ -41,7 +41,7 @@ function parseScriptTokens(text) {
 
   while ((match = tokenRegex.exec(text)) !== null) {
     const plain = text.slice(lastIndex, match.index).trim();
-    if (plain) items.push({ kind: 'text', value: plain, rate: baseRate, pitch: null });
+    if (plain) items.push({ kind: 'text', value: plain, rate: baseRate });
 
     if (match[1] !== undefined) {
       const num = Number(match[1]);
@@ -57,8 +57,7 @@ function parseScriptTokens(text) {
         items.push({
           kind: 'text',
           value: chunk,
-          rate: pace === 'fast' ? '+6%' : '-4%',
-          pitch: pace === 'tense' ? '-3Hz' : null,
+          rate: pace === 'fast' ? '+5%' : '-3%',
         });
       }
     }
@@ -66,7 +65,7 @@ function parseScriptTokens(text) {
   }
 
   const tail = text.slice(lastIndex).trim();
-  if (tail) items.push({ kind: 'text', value: tail, rate: baseRate, pitch: null });
+  if (tail) items.push({ kind: 'text', value: tail, rate: baseRate });
   return items;
 }
 
@@ -171,13 +170,7 @@ try {
         segVttPath,
       ];
 
-      try {
-        const args = item.pitch ? [...baseArgs, `--pitch=${item.pitch}`] : baseArgs;
-        execFileSync('edge-tts', args, { stdio: 'inherit' });
-      } catch {
-        // Fallback automático sin --pitch si algún entorno rechaza el flag
-        execFileSync('edge-tts', baseArgs, { stdio: 'inherit' });
-      }
+      execFileSync('edge-tts', baseArgs, { stdio: 'inherit' });
 
       execFileSync(
         'ffmpeg',
@@ -239,7 +232,7 @@ try {
       '-i',
       mergedWav,
       '-af',
-      'highpass=f=75,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=180,loudnorm=I=-14:TP=-1.5:LRA=11',
+      'highpass=f=70,lowshelf=g=2.5:f=180,acompressor=threshold=-19dB:ratio=2:attack=20:release=200,loudnorm=I=-14:TP=-1.5:LRA=11',
       '-ar',
       '44100',
       '-b:a',

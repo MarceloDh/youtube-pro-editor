@@ -86,6 +86,34 @@ def main():
     snap = np.convolve(rng.normal(0, 1, len(t)), np.array([-0.5, 1.0, -0.5]), mode="same") * np.exp(-t * 48) * 0.45
     save_wav("stamp.wav", thud + snap)
 
+    # 11. Power down (apagón global de red / caída de nodos)
+    t = np.linspace(0, 0.85, int(SR * 0.85), False)
+    f_pd = 520 * np.exp(-t * 3.1) + 42
+    hum = np.sin(2 * np.pi * np.cumsum(f_pd) / SR) * 0.65 + np.sin(2 * np.pi * np.cumsum(f_pd * 0.5) / SR) * 0.30
+    env_pd = np.minimum(1.0, t / 0.02) * np.exp(-t * 2.2)
+    save_wav("power_down.wav", hum * env_pd * 0.88)
+
+    # 12. Swoosh suave (transición limpia a B-roll / cambios ligeros)
+    t = np.linspace(0, 0.24, int(SR * 0.24), False)
+    n_sw = rng.normal(0, 1, len(t))
+    env_sw = np.sin(np.pi * (t / 0.24)) ** 1.4
+    swoosh = np.convolve(n_sw, np.ones(28) / 28, mode="same") * env_sw * 0.82
+    save_wav("swoosh_soft.wav", swoosh)
+
+    # 13. Ding de contador (cierre de porcentaje o cifra clave)
+    t = np.linspace(0, 0.42, int(SR * 0.42), False)
+    ding = (
+        np.sin(2 * np.pi * 1046.5 * t) * 0.58
+        + np.sin(2 * np.pi * 2093.0 * t) * 0.24
+    ) * np.exp(-t * 7.8)
+    save_wav("ding_counter.wav", ding * 0.78)
+
+    # 14. Click de teclado / UI táctil
+    t = np.linspace(0, 0.06, int(SR * 0.06), False)
+    body = np.sin(2 * np.pi * 420 * t) * np.exp(-t * 75) * 0.55
+    clack = np.convolve(rng.normal(0, 1, len(t)), np.array([-0.4, 1.0, -0.4]), mode="same") * np.exp(-t * 110) * 0.52
+    save_wav("keyboard_click.wav", (body + clack) * 0.85)
+
 
 if __name__ == "__main__":
     main()

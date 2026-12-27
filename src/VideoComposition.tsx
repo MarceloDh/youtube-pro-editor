@@ -47,12 +47,14 @@ export const VideoComposition: React.FC = () => {
       <Scene05_Week1Society brief={brief} blocks={byScene('Scene05_Week1Society')} manifest={manifest} />
       <Scene06_SportsAndEnding brief={brief} blocks={byScene('Scene06_SportsAndEnding')} manifest={manifest} />
 
-      {/* Subtítulos limpios adaptativos únicamente en bloques puntuales (showSubtitles: true) */}
-      <CleanSubtitles
-        words={transcript.words}
-        accentColor={brief.palette.accent}
-        blocks={storyboard.blocks}
-      />
+      {/* Subtítulos limpios adaptativos únicamente si enableSubtitles === true */}
+      {brief.enableSubtitles === true ? (
+        <CleanSubtitles
+          words={transcript.words}
+          accentColor={brief.palette.accent}
+          blocks={storyboard.blocks}
+        />
+      ) : null}
 
       {/* Mezcla de locución + 6 pistas musicales con ducking automático y silencio en memes */}
       <AudioMix

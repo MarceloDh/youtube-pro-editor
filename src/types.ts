@@ -39,6 +39,8 @@ export interface ProjectBrief {
   };
   allowMemes: boolean;
   useVectorCharacters: boolean;
+  /** Subtítulos quemados (desactivados por defecto en 16:9 largos) */
+  enableSubtitles?: boolean;
   tts: {
     engine: 'edge-tts' | 'piper' | 'kokoro' | 'elevenlabs';
     voice: string;

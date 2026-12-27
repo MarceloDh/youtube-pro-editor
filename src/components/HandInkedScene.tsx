@@ -342,6 +342,31 @@ const DrawnProp: React.FC<{ prop: PropPreset; accentColor: string; frame: number
     );
   }
 
+  if (prop === 'megaphone_alert') {
+    const wave = 1 + Math.sin(frame * 0.35) * 0.14;
+    const tilt = -10 + Math.sin(frame * 0.25) * 4;
+    return (
+      <svg width={480 * scaleFactor} height={420 * scaleFactor} viewBox="0 0 480 420" style={{ transform: `rotate(${tilt}deg) scale(${0.9 + enter * 0.1})` }}>
+        {/* Ondas de sonido animadas */}
+        <g transform={`translate(348 188) scale(${wave})`}>
+          <path d="M 10 -48 Q 48 0 10 48" fill="none" stroke={accentColor} strokeWidth="11" strokeLinecap="round" />
+          <path d="M 38 -82 Q 92 0 38 82" fill="none" stroke="#FACC15" strokeWidth="11" strokeLinecap="round" />
+        </g>
+        {/* Mango del megáfono */}
+        <path d="M 145 250 L 122 355 L 172 365 L 195 262 Z" fill="#27272A" {...stroke} strokeWidth={7} />
+        {/* Cuerpo cónico (2 tonos cel-shading) */}
+        <polygon points="95,180 325,85 325,295 95,245" fill={accentColor} {...stroke} strokeWidth={7} />
+        <polygon points="95,222 325,220 325,295 95,245" fill="#9A3412" />
+        <polygon points="95,180 325,85 325,295 95,245" fill="none" {...stroke} strokeWidth={7} />
+        {/* Boca del megáfono */}
+        <ellipse cx="325" cy="190" rx="28" ry="105" fill="#FAF6EE" {...stroke} strokeWidth={7} />
+        <ellipse cx="322" cy="190" rx="14" ry="70" fill="#18181B" />
+        {/* Tapa trasera */}
+        <rect x="64" y="176" width="38" height="72" rx="10" fill="#27272A" {...stroke} strokeWidth={6} />
+      </svg>
+    );
+  }
+
   // globe_spin fallback
   return (
     <svg width={460 * scaleFactor} height={440 * scaleFactor} viewBox="0 0 460 440">
@@ -481,7 +506,7 @@ export const HandInkedScene: React.FC<HandInkedSceneProps> = ({
           alignItems: framing === 'closeup' ? 'flex-end' : 'center',
           justifyContent: 'center',
           gap: framing === 'object_only' ? 0 : 110,
-          padding: framing === 'closeup' ? '0 120px 150px' : '0 120px 110px',
+          padding: framing === 'closeup' ? '0 120px 150px' : framing === 'object_only' ? '40px 120px 60px' : '0 120px 110px',
           transform: `scale(${fgScale})`,
         }}
       >
@@ -510,7 +535,7 @@ export const HandInkedScene: React.FC<HandInkedSceneProps> = ({
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            maxWidth: framing === 'object_only' ? 980 : 680,
+            maxWidth: framing === 'object_only' ? 1240 : 680,
             filter: bgVariant === 'mixed_media' ? 'drop-shadow(0 12px 24px rgba(0,0,0,0.45))' : undefined,
           }}
         >
@@ -518,14 +543,14 @@ export const HandInkedScene: React.FC<HandInkedSceneProps> = ({
             <div
               style={{
                 fontFamily: FONTS.display,
-                fontSize: framing === 'object_only' ? 98 : 80,
+                fontSize: framing === 'object_only' ? 74 : 80,
                 fontWeight: 800,
                 color: headlineColor,
                 textShadow: headlineShadow,
                 textAlign: 'center',
-                lineHeight: 1.0,
+                lineHeight: 1.04,
                 letterSpacing: '-0.03em',
-                marginBottom: 16,
+                marginBottom: framing === 'object_only' ? 24 : 16,
                 transform: `scale(${0.86 + badgePop * 0.14}) rotate(-1.5deg)`,
                 opacity: badgePop,
               }}

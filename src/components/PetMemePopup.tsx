@@ -55,7 +55,7 @@ export const PetMemePopup: React.FC<PetMemePopupProps> = ({
 
   return (
     <AbsoluteFill style={{ pointerEvents: 'none', ...alignment }}>
-      <Audio src={staticFile('sfx/pop.wav')} volume={0.38} />
+      <Audio src={staticFile('sfx/pop.wav')} volume={0.42} />
       <div
         style={{
           transform: `translateY(${translateY}px)`,

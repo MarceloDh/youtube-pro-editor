@@ -165,16 +165,37 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
           <React.Fragment key={block.id}>
             {block.type === 'phase_separator' && from > 9 ? (
               <Sequence from={jCutStart} durationInFrames={14}>
-                <Audio src={staticFile('sfx/whoosh.wav')} volume={0.14} />
+                <Audio src={staticFile('sfx/whoosh.wav')} volume={0.30} />
               </Sequence>
             ) : null}
 
             <Sequence from={from} durationInFrames={durationInFrames}>
+              {/* Auto Micro-SFX por tipo de bloque y golpes de cámara */}
+              {block.type === 'broll_video' && (idx === 0 || blocks[idx - 1].type !== 'broll_video') ? (
+                <Audio src={staticFile('sfx/swoosh_soft.wav')} volume={0.28} />
+              ) : null}
+              {block.type === 'vector_character_scene' ? (
+                <Audio src={staticFile('sfx/pop.wav')} volume={0.32} />
+              ) : null}
+              {block.cameraShake === true ? (
+                <Audio src={staticFile('sfx/impact.wav')} volume={0.36} />
+              ) : null}
+              {block.cameraPunch === true ? (
+                <Audio src={staticFile('sfx/whoosh.wav')} volume={0.32} />
+              ) : null}
+
               {skipCamera ? (
                 inner
               ) : (
                 <CameraRig
-                  mode={block.cameraMode ?? (idx % 3 === 0 ? 'pan' : 'breathe')}
+                  mode={
+                    block.cameraMode ??
+                    (block.blueprintPreset === 'cloud_vs_local' || block.blueprintPreset === 'car_vs_plane'
+                      ? 'breathe'
+                      : idx % 3 === 0
+                        ? 'pan'
+                        : 'breathe')
+                  }
                   zoomPunch={Boolean(block.cameraPunch)}
                   microShake={Boolean(block.cameraShake)}
                 >

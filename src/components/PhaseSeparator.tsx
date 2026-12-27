@@ -50,8 +50,8 @@ export const PhaseSeparator: React.FC<PhaseSeparatorProps> = ({
         overflow: 'hidden',
       }}
     >
-      <Audio src={staticFile('sfx/bell_phase.wav')} volume={0.22} />
-      <Audio src={staticFile('sfx/whoosh.wav')} volume={0.18} />
+      <Audio src={staticFile('sfx/bell_phase.wav')} volume={0.42} />
+      <Audio src={staticFile('sfx/whoosh.wav')} volume={0.36} />
 
       {/* Rayos cómic suaves giratorios */}
       <svg
