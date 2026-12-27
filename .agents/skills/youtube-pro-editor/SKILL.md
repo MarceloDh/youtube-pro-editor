@@ -78,9 +78,10 @@ Antigravity debe descargar recursos reales por CLI en `public/` en lugar de rell
 * **Fotos meme de gatos y perros (Pinterest):** Mantén una subcarpeta `public/memes/pets/` alimentada por script/CLI desde búsquedas de Pinterest (`cat meme reaction`, `funny dog staring meme`, `confused cat meme`) y etiquetada por emoción en `src/data/memes-library.json` (`mirada_juzgadora`, `confusion`, `panico`, `indiferencia`, `orgullo`).
 * **Audios virales y SFX:** Descarga sonidos reconocibles y efectos táctiles (Freesound CC0 y carpetas curadas en `public/sfx/`: `whoosh/`, `pop/`, `tick/`, `snap/`, `riser/`, `impact/`, `paper_tear/`, `viral_sfx/`). Para sincronizar cortes al ritmo musical, genera `src/data/beats.json` con `librosa` o FFmpeg.
 
-### C. Música de fondo sin copyright (royalty-free / CC0)
+### C. Música de fondo 100% libre de Content ID (royalty-free / CC0)
 
-* `scripts/fetch-music.mjs` descarga pistas por `musicMood` desde **Pixabay Music API**, **Freesound (CC0)**, **Incompetech** o **Wikimedia Commons** hacia `public/music/<mood>/` y anota cualquier crédito `CC-BY` en `out/credits.txt`.
+* **PROHIBIDO usar OST de videojuegos o películas** (nada de *Undertale*, *Minecraft*, *Poppy Playtime*, *Nintendo/Yoshi*, *FNAF*, *DOOM*, *Club Penguin*, *Bully*, *PvZ*, *Seinfeld*, *Better Call Saul*, *Halloween*, *The Caretaker*). `validate-storyboard.mjs` bloquea automáticamente cualquier pista riesgosa.
+* Usa exclusivamente **YouTube Audio Library**, **NCS (con crédito)**, **Dominio Público clásico** (Grieg, Mozart, Satie, Chopin) o **CC0/CC-BY verificados** (`scripts/fetch-music.mjs` o pistas de riesgo **Bajo** en `Recursos/Canciones/CATALOGO.md`), guardando atribución exacta en `out/credits.txt`.
 * **Mezcla y *ducking*:** Con voz activa, música en `0.09 - 0.15` (`-18` a `-22 dB`). En pausas dramáticas sube a `0.32 - 0.42`. Durante un meme en video con audio propio, silencia la música a `0` (`volume: 0`) y vuelve con *hard cut*. Cambia de pista cada **60–90 segundos**.
 
 ---
@@ -186,6 +187,19 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 * **Separadores de fase (1.5 s / 45 frames):** placa de reset de dopamina entre fases temporales (`Minuto 1 → Hora 1 → Día 1 → Semana 1`) con barra de progreso y `bell_phase.wav` + `whoosh.wav`.
 * **Unificador de color en B-roll:** aplica `filter: 'contrast(1.06) saturate(0.92)'` + viñeta suave a todo clip B-roll.
 
+### 5D. Animaciones Narrativas Tipo Serie y Reglas Duras de Ritmo (Action-Sync Storytelling)
+
+* **Animaciones literales sincronizadas a la voz (`narrative_animation`):** Las escenas 2D/SVG deben **actuar literalmente lo que narra la locución** en ese instante (ej. si dice *"toma una botella y la suelta"*, la mano alcanza la botella, la levanta, tiembla bajo tensión y la deja caer con arco y rebote físico), estructuradas en fases (`start → mid → climax`) con cortes de plano cinematográficos (`wide → medium → closeup`).
+* **Coherencia estricta de props:** **PROHIBIDO** reutilizar el mismo SVG/prop para objetos distintos del guion (ej. no usar un florero para representar un carrito de avión). Si no existe el SVG exacto, créalo a medida o usa un clip `broll_video` real verificado.
+* **Reglas duras de ritmo y edición (validadas automáticamente por `scripts/validate-storyboard.mjs`):**
+  1. **Placas de texto, tweets, notificaciones, titulares y certificados** (`kinetic_type`, `viral_post`, `phone_notification`, `breaking_news`, `editorial_cutout`): **MÁXIMO 4.0 s**.
+  2. **B-roll real (`broll_video`):** **MÁXIMO 5.0 s** por clip (si una idea dura 12 s, divídela en 3 clips distintos o intercala animación/gráfico). Máximo 2 clips consecutivos.
+  3. **Personaje 2D (`vector_character_scene`, `narrative_animation`) o gráficos (`motion_graphic_visual`):** **MÁXIMO 6.0 s** por encuadre (corta a zoom-in, cambio de plano o B-roll).
+  4. **Fallo duro del build:** `validate-storyboard.mjs` falla (`exit 1`) si cualquier bloque supera **6.5 s**.
+  5. **Densidad mínima obligatoria:** `bloques >= Math.floor(duracion_total_segundos / 4.2)` (un video de 7–8 min DEBE tener **≥100 cortes** en el timeline).
+  6. **Separadores obligatorios:** en Canal B incluir siempre las **4 placas de fase (`1/4` a `4/4`)**; en Canal A usar separadores editoriales de capítulo.
+  7. **Subtítulos:** desactivados por defecto en 16:9 (`enableSubtitles: false` + `.vtt` para CC opcional en YouTube); si un episodio los activa (`true`), mantenerlos consistentes y ocultarlos solo en tarjetas con texto largo.
+
 ---
 
 ## 6. Arquitectura $0 en GitHub Actions (render paralelo y almacenamiento)
@@ -209,5 +223,8 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 * [ ] ¿Se usan solo tipografías con carácter (cero *Montserrat/Poppins/Bebas/Inter*) y fondos creativos con textura viva?
 * [ ] ¿Se eliminaron etiquetas HUD (`//`), cajas de subtítulos, barritas `|` y tarjetas SaaS con degradados?
 * [ ] ¿Los personajes 2D usan el estilo **Hand-Inked Cartoon** (`stroke="#18181B"`, `strokeWidth="3.5"`, *cel-shading* plano de 2 tonos, filtro *Boiling Line* 8 fps, rig SVG con pivotes reales y movimiento vivo constante)?
+* [ ] ¿Las **animaciones tipo serie (`narrative_animation`)** ejecutan literalmente la acción que narra la voz (`start → mid → climax`), con cambios de plano y sin reutilizar props incorrectos?
+* [ ] ¿Se cumplen las **reglas duras de ritmo y densidad** (`<= 4 s` placas/texto, `<= 5 s` B-roll, `<= 6 s` personaje/gráfico, **0 bloques > 6.5 s**, `bloques >= duracion / 4.2`)?
+* [ ] ¿La música es **100% libre de Content ID** (solo YouTube Audio Library, NCS, Dominio Público o CC0 — **CERO OST de videojuegos**)?
 * [ ] ¿Se generó el **contact sheet de QA** sin texto cortado ni solapamientos y se dejó listo `.github/workflows/render-video.yml`?
 * [ ] ¿La locución y música sin copyright tienen *ducking* (y silencio en memes) más `out/credits.txt` generado?

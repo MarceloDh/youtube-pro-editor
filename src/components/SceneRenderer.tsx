@@ -8,6 +8,7 @@ import { EditorialCutout } from './EditorialCutout';
 import { HandInkedScene } from './HandInkedScene';
 import { KineticType } from './KineticType';
 import { MemeCutaway } from './MemeCutaway';
+import { NarrativeAnimationScene } from './NarrativeAnimationScene';
 import { PetMemePopup } from './PetMemePopup';
 import { PhaseSeparator } from './PhaseSeparator';
 import {
@@ -50,6 +51,7 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
           block.type !== 'broll_video' &&
           block.type !== 'meme_cutaway' &&
           block.type !== 'vector_character_scene' &&
+          block.type !== 'narrative_animation' &&
           block.type !== 'phase_separator';
 
         // J-Cut: whoosh sutil 0.3s (9 frames) antes de cada separador de fase
@@ -91,6 +93,16 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                 accentText={block.accentText}
                 inkColor={brief.palette.ink}
                 accentColor={brief.palette.accent}
+              />
+            ) : null}
+
+            {block.type === 'narrative_animation' && block.narrativeScene ? (
+              <NarrativeAnimationScene
+                sceneId={block.narrativeScene}
+                cameraShot={block.cameraShot}
+                beatPhase={block.beatPhase}
+                accentText={block.accentText}
+                sfxTrigger={block.sfxTrigger}
               />
             ) : null}
 
@@ -192,7 +204,8 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                     block.cameraMode ??
                     (block.blueprintPreset === 'cloud_vs_local' ||
                     block.blueprintPreset === 'car_vs_plane' ||
-                    block.blueprintPreset === 'ad_honesty_split'
+                    block.blueprintPreset === 'ad_honesty_split' ||
+                    block.blueprintPreset === 'time_vs_pain_split'
                       ? 'breathe'
                       : idx % 3 === 0
                         ? 'pan'

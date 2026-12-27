@@ -1,43 +1,43 @@
 {
-  "episodeId": "ep02-sin-gravedad-5s",
-  "durationSec": 469.96,
+  "episodeId": "pm01-el-peso-de-la-botella",
+  "durationSec": 554.72,
   "actTransitions": [
-    46.13,
-    147.21,
-    254.11,
-    340.18,
-    434.99
+    81.62,
+    171.16,
+    256.61,
+    371.64,
+    486.72
   ],
   "musicSegments": [
     {
-      "file": "music/ep02/01_hook_chill.mp3",
+      "file": "music/pm01/01_prologue_bluedream.mp3",
       "startSec": 0.0,
-      "endSec": 46.13
+      "endSec": 81.62
     },
     {
-      "file": "music/ep02/02_min1_quirky.mp3",
-      "startSec": 46.13,
-      "endSec": 147.21
+      "file": "music/pm01/02_ch1_morning.mp3",
+      "startSec": 81.62,
+      "endSec": 171.16
     },
     {
-      "file": "music/ep02/03_hour1_morning.mp3",
-      "startSec": 147.21,
-      "endSec": 254.11
+      "file": "music/pm01/03_ch2_musette.mp3",
+      "startSec": 171.16,
+      "endSec": 256.61
     },
     {
-      "file": "music/ep02/04_day1_days.mp3",
-      "startSec": 254.11,
-      "endSec": 340.18
+      "file": "music/pm01/04_ch3_lacrimosa.mp3",
+      "startSec": 256.61,
+      "endSec": 371.64
     },
     {
-      "file": "music/ep02/05_week1_energy.mp3",
-      "startSec": 340.18,
-      "endSec": 434.99
+      "file": "music/pm01/05_ch4_betterdays.mp3",
+      "startSec": 371.64,
+      "endSec": 486.72
     },
     {
-      "file": "music/ep02/06_outro_drama.mp3",
-      "startSec": 434.99,
-      "endSec": 469.96
+      "file": "music/pm01/06_epilogue_bluedream.mp3",
+      "startSec": 486.72,
+      "endSec": 554.72
     }
   ]
 }

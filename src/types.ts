@@ -1,6 +1,7 @@
 import type { CharacterAction } from './components/HandInkedCharacter';
 import type { BlueprintPreset } from './components/BlueprintPhysicsGraphic';
 import type { HandInkedBgVariant, PropPreset, SceneFraming } from './components/HandInkedScene';
+import type { NarrativeSceneId } from './components/NarrativeAnimationScene';
 
 export type VideoFormat = '16:9' | '9:16';
 
@@ -17,7 +18,8 @@ export type ShotType =
   | 'phase_separator'
   | 'phone_notification'
   | 'breaking_news'
-  | 'viral_post';
+  | 'viral_post'
+  | 'narrative_animation';
 
 export interface ProjectBrief {
   episodeId: string;
@@ -111,6 +113,11 @@ export interface StoryboardBlock {
   stampText?: string;
   handle?: string;
   note?: string;
+  /** Animación narrativa literal tipo serie (Canal A: Parábolas Modernas) */
+  narrativeScene?: NarrativeSceneId;
+  cameraShot?: 'wide' | 'medium' | 'closeup';
+  beatPhase?: 'start' | 'mid' | 'climax';
+  sfxTrigger?: string;
 }
 
 export interface StoryboardData {

@@ -1,22 +1,22 @@
 {
-  "episodeId": "ep02-sin-gravedad-5s",
-  "title": "¿Qué pasaría si la gravedad se apagara 5 segundos todos los días al mediodía?",
-  "channel": "experimentos_mentales",
+  "episodeId": "pm01-el-peso-de-la-botella",
+  "title": "El Peso de la Botella — La parábola del carpintero sobre la ansiedad",
+  "channel": "parabolas_modernas",
   "format": "16:9",
   "fps": 30,
-  "tone": "narrativo",
+  "tone": "reflexivo",
   "palette": {
-    "bg": "#F4EFE6",
-    "ink": "#18181B",
-    "accent": "#E04F26"
+    "bg": "#F5EFE4",
+    "ink": "#1C1917",
+    "accent": "#B45309"
   },
-  "backgroundTheme": ["boiling_paper", "blueprint", "halftone"],
+  "backgroundTheme": ["boiling_paper", "halftone"],
   "fontPairing": {
-    "display": "Bricolage Grotesque",
+    "display": "Fraunces",
     "handwritten": "Caveat",
-    "subtitle": "Plus Jakarta Sans"
+    "subtitle": "Newsreader"
   },
-  "allowMemes": true,
+  "allowMemes": false,
   "useVectorCharacters": true,
   "enableSubtitles": false,
   "tts": {
@@ -24,5 +24,5 @@
     "voice": "es-MX-DaliaNeural",
     "rate": "+0%"
   },
-  "musicMood": "divertido_gaming"
+  "musicMood": "parabolas_modernas"
 }

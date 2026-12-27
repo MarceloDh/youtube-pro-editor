@@ -27,7 +27,11 @@ export type BlueprintPreset =
   | 'meeting_timer'
   | 'ad_honesty_split'
   | 'market_crash_chart'
-  | 'zero_g_impact';
+  | 'zero_g_impact'
+  | 'bottle_weight_curve'
+  | 'mental_load_meter'
+  | 'time_vs_pain_split'
+  | 'parable_chapter_card';
 
 interface BlueprintPhysicsGraphicProps {
   preset: BlueprintPreset;
@@ -916,6 +920,145 @@ export const BlueprintPhysicsGraphic: React.FC<BlueprintPhysicsGraphicProps> = (
             })}
           </div>
         </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'bottle_weight_curve') {
+    const curveDraw = spring({ frame, fps, config: { damping: 18, stiffness: 80 } });
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#F5EFE4', justifyContent: 'center', alignItems: 'center', padding: '56px 120px 76px' }}>
+        <Audio src={staticFile('sfx/tick.wav')} volume={0.32} />
+        <div style={{ fontFamily: FONTS.serifDisplay, fontSize: 68, fontWeight: 800, color: '#1C1917', marginBottom: 14 }}>
+          {accentText || 'La botella sigue pesando 500 g'}
+        </div>
+        <div style={{ fontFamily: FONTS.serifBody, fontSize: 38, fontWeight: 500, color: '#78350F', marginBottom: 24 }}>
+          Lo que se dispara no es el peso físico: es el tiempo que no la sueltas
+        </div>
+        <svg width="1420" height="470" viewBox="0 0 1420 470">
+          <line x1="110" y1="390" x2="1320" y2="390" stroke="#1C1917" strokeWidth="6" />
+          <line x1="110" y1="40" x2="110" y2="390" stroke="#1C1917" strokeWidth="6" />
+          {/* Línea plana: peso real */}
+          <line x1="110" y1="315" x2="1300" y2="315" stroke="#0F766E" strokeWidth="8" strokeDasharray="18 12" />
+          <text x="1300" y="295" textAnchor="end" fill="#0F766E" fontSize="34" fontWeight="700" fontFamily={FONTS.display}>
+            PESO REAL: 500 g
+          </text>
+          {/* Curva exponencial: dolor percibido */}
+          <path
+            d="M 110 315 Q 580 305, 860 225 T 1300 58"
+            fill="none"
+            stroke="#B91C1C"
+            strokeWidth="14"
+            strokeLinecap="round"
+            strokeDasharray="1500"
+            strokeDashoffset={1500 * (1 - curveDraw)}
+          />
+          <text x="170" y="445" fill="#1C1917" fontSize="34" fontWeight="700" fontFamily={FONTS.subtitle}>1 min</text>
+          <text x="690" y="445" textAnchor="middle" fill="#D97706" fontSize="36" fontWeight="800" fontFamily={FONTS.subtitle}>1 hora</text>
+          <text x="1280" y="445" textAnchor="end" fill="#B91C1C" fontSize="36" fontWeight="800" fontFamily={FONTS.subtitle}>1 día</text>
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'mental_load_meter') {
+    const fill = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 14, stiffness: 120 } });
+    const pct = Math.min(96, Math.round(96 * fill));
+    return (
+      <AbsoluteFill>
+        <BlurredBrollBackdrop src={brollBg} />
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '56px 130px 76px' }}>
+          <Audio src={staticFile('sfx/tick.wav')} volume={0.34} />
+          <div style={{ fontFamily: FONTS.serifDisplay, fontSize: 72, fontWeight: 800, color: INK_LIGHT, marginBottom: 42 }}>
+            {accentText || 'Carga mental acumulada'}
+          </div>
+          <div style={{ fontFamily: FONTS.display, fontSize: 132, fontWeight: 800, color: pct > 75 ? '#EF4444' : YELLOW_MARK, marginBottom: 26 }}>
+            {pct}%
+          </div>
+          <div style={{ width: '100%', maxWidth: 1340, height: 82, backgroundColor: '#18181B', border: '7px solid #FFFDF8' }}>
+            <div style={{ width: `${pct}%`, height: '100%', backgroundColor: pct > 75 ? '#DC2626' : '#D97706' }} />
+          </div>
+          <div style={{ fontFamily: FONTS.serifBody, fontSize: 40, color: '#FDE68A', marginTop: 30 }}>
+            no te agota el problema: te agota cargarlo todo el día
+          </div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'time_vs_pain_split') {
+    const lIn = spring({ frame, fps, config: { damping: 14, stiffness: 180 } });
+    const rIn = spring({ frame: Math.max(0, frame - 8), fps, config: { damping: 14, stiffness: 180 } });
+    return (
+      <AbsoluteFill style={{ flexDirection: 'row' }}>
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.34} />
+        <div
+          style={{
+            flex: 1,
+            backgroundColor: '#7C2D12',
+            padding: '104px 72px 104px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            borderRight: '8px solid #18181B',
+          }}
+        >
+          <div style={{ fontFamily: FONTS.serifDisplay, fontSize: 58, fontWeight: 800, color: YELLOW_MARK, opacity: lIn }}>
+            Si la sostienes hoy
+          </div>
+          <div style={{ fontFamily: FONTS.display, fontSize: 108, fontWeight: 800, color: INK_LIGHT, lineHeight: 1.0, transform: `scale(${0.86 + lIn * 0.14})` }}>
+            Te paraliza
+          </div>
+          <div style={{ fontFamily: FONTS.serifBody, fontSize: 42, color: '#FDE68A' }}>
+            El brazo arde y la mente no descansa
+          </div>
+        </div>
+        <div
+          style={{
+            flex: 1,
+            backgroundColor: '#0F766E',
+            padding: '104px 72px 104px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ fontFamily: FONTS.serifDisplay, fontSize: 58, fontWeight: 800, color: INK_LIGHT, opacity: rIn }}>
+            Si la dejas en la mesa
+          </div>
+          <div style={{ fontFamily: FONTS.display, fontSize: 108, fontWeight: 800, color: YELLOW_MARK, lineHeight: 1.0, transform: `scale(${0.86 + rIn * 0.14})` }}>
+            Respiras
+          </div>
+          <div style={{ fontFamily: FONTS.serifBody, fontSize: 42, color: INK_LIGHT }}>
+            {accentText || 'Mañana la resuelves con calma'}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'parable_chapter_card') {
+    const enter = spring({ frame, fps, config: { damping: 16, stiffness: 130 } });
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#1C1917', justifyContent: 'center', alignItems: 'center', padding: '0 140px' }}>
+        <Audio src={staticFile('sfx/bell_phase.wav')} volume={0.34} />
+        <div style={{ width: 120, height: 6, backgroundColor: '#D97706', marginBottom: 34, transform: `scaleX(${enter})` }} />
+        <div
+          style={{
+            fontFamily: FONTS.serifDisplay,
+            fontSize: 104,
+            fontWeight: 800,
+            color: '#FAF6EE',
+            textAlign: 'center',
+            lineHeight: 1.04,
+            letterSpacing: '-0.02em',
+            opacity: enter,
+            transform: `translateY(${(1 - enter) * 28}px)`,
+          }}
+        >
+          {accentText || 'Capítulo I'}
+        </div>
+        <div style={{ width: 120, height: 6, backgroundColor: '#D97706', marginTop: 34, transform: `scaleX(${enter})` }} />
       </AbsoluteFill>
     );
   }
