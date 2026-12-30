@@ -1,51 +1,36 @@
 {
-  "generatedAt": "2026-12-30T05:44:26.095Z",
+  "generatedAt": "2026-12-30T15:11:01.360Z",
   "voiceover": "audio/voiceover.mp3",
   "broll": {
-    "pm02_night_woods": "broll/pm02_night_woods.mp4",
-    "pm02_moon_sky": "broll/pm02_moon_sky.mp4",
-    "pm02_dark_stars": "broll/pm02_dark_stars.mp4",
-    "pm02_dark_stars_2": "broll/pm02_dark_stars_2.mp4",
-    "pm02_dark_shadow": "broll/pm02_dark_shadow.mp4",
-    "pm02_dark_sparks": "broll/pm02_dark_sparks.mp4",
-    "pm02_candle_dark": "broll/pm02_candle_dark.mp4",
-    "pm02_match_flame": "broll/pm02_match_flame.mp4",
-    "pm02_dark_campfire_3": "broll/pm02_dark_campfire_3.mp4",
-    "pm02_candle_dark_2": "broll/pm02_candle_dark_2.mp4",
-    "pm02_sunrise_woods_2": "broll/pm02_sunrise_woods_2.mp4",
-    "pm02_sunlight_trees_3": "broll/pm02_sunlight_trees_3.mp4",
-    "pm02_sunrise_woods_3": "broll/pm02_sunrise_woods_3.mp4",
-    "pm02_sunrise_woods": "broll/pm02_sunrise_woods.mp4"
+    "pm03_broll_pocket_watch": "broll/pm03_broll_pocket_watch.mp4",
+    "pm03_broll_fog_street": "broll/pm03_broll_fog_street.mp4",
+    "pm03_broll_clock_gears": "broll/pm03_broll_clock_gears.mp4",
+    "pm03_broll_rain_window": "broll/pm03_broll_rain_window.mp4",
+    "pm03_broll_dark_lantern": "broll/pm03_broll_dark_lantern.mp4",
+    "pm03_broll_mist_night": "broll/pm03_broll_mist_night.mp4",
+    "pm03_broll_ticking_gold": "broll/pm03_broll_ticking_gold.mp4",
+    "pm03_broll_warm_sunset": "broll/pm03_broll_warm_sunset.mp4",
+    "pm03_broll_sunrise_town": "broll/pm03_broll_sunrise_town.mp4"
   },
   "music": [
     {
-      "file": "music/pm02/01_prologue_bluedream.mp3",
-      "mood": "prologue_mystery",
-      "credit": "Cheel - Blue Dream (YouTube Audio Library)"
+      "file": "music/pm03/01_pm03_night_piano.mp3",
+      "mood": "nocturnal_piano",
+      "credit": "Original Minimalist Nocturnal Piano (CC0 / Sintetizado local)"
     },
     {
-      "file": "music/pm02/02_ch1_morning.mp3",
-      "mood": "forest_journey",
-      "credit": "Edvard Grieg - Morning Mood (Public Domain)"
+      "file": "music/pm03/02_pm03_melancholy_strings.mp3",
+      "mood": "melancholy_strings",
+      "credit": "Original Melancholic Strings & Sparse Piano (CC0 / Sintetizado local)"
     },
     {
-      "file": "music/pm02/03_ch2_dark_suspense.mp3",
-      "mood": "night_tension",
-      "credit": "Original Dark Cello & Low Piano Suspense (CC0 / Sintetizado local)"
+      "file": "music/pm03/03_pm03_tense_morning_piano.mp3",
+      "mood": "tense_minimal_piano",
+      "credit": "Original Hushed Minimal Piano (CC0 / Sintetizado local)"
     },
     {
-      "file": "music/pm02/04_ch3_lacrimosa.mp3",
-      "mood": "inner_conflict",
-      "credit": "W.A. Mozart - Lacrimosa (Public Domain)"
-    },
-    {
-      "file": "music/pm02/05_ch4_betterdays.mp3",
-      "mood": "lantern_hope",
-      "credit": "LAKEY INSPIRED - Better Days (CC)"
-    },
-    {
-      "file": "music/pm02/06_epilogue_bluedream.mp3",
-      "mood": "dawn_peace",
+      "file": "music/pm03/04_pm03_epilogue_warm.mp3",
+      "mood": "warm_epilogue",
       "credit": "Cheel - Blue Dream (YouTube Audio Library)"
     }
   ],

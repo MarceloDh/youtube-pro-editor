@@ -10,6 +10,8 @@ import { KineticType } from './KineticType';
 import { MemeCutaway } from './MemeCutaway';
 import { NarrativeAnimationScene } from './NarrativeAnimationScene';
 import { DarkForestScene, type DarkForestSceneId } from './DarkForestScene';
+import { TimeGiverScene, type TimeGiverSceneId } from './TimeGiverScene';
+import { TimeGiverMotionGraphic, type TimeGiverMgPreset } from './TimeGiverMotionGraphics';
 import { PetMemePopup } from './PetMemePopup';
 import { PhaseSeparator } from './PhaseSeparator';
 import {
@@ -106,9 +108,17 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                   accentText={block.accentText}
                   sfxTrigger={block.sfxTrigger}
                 />
+              ) : block.narrativeScene.startsWith('tg_') ? (
+                <TimeGiverScene
+                  sceneId={block.narrativeScene as TimeGiverSceneId}
+                  cameraShot={block.cameraShot}
+                  beatPhase={block.beatPhase}
+                  accentText={block.accentText}
+                  sfxTrigger={block.sfxTrigger}
+                />
               ) : (
                 <NarrativeAnimationScene
-                  sceneId={block.narrativeScene as Exclude<typeof block.narrativeScene, DarkForestSceneId>}
+                  sceneId={block.narrativeScene as Exclude<typeof block.narrativeScene, DarkForestSceneId | TimeGiverSceneId>}
                   cameraShot={block.cameraShot}
                   beatPhase={block.beatPhase}
                   accentText={block.accentText}
@@ -118,13 +128,20 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
             ) : null}
 
             {block.type === 'motion_graphic_visual' ? (
-              <BlueprintPhysicsGraphic
-                preset={block.blueprintPreset ?? 'gravity_drop'}
-                accentColor={brief.palette.accent}
-                accentText={block.accentText}
-                brollBg={brollBgSrc}
-                timelineStages={block.timelineStages}
-              />
+              String(block.blueprintPreset || '').startsWith('tg_') ? (
+                <TimeGiverMotionGraphic
+                  preset={block.blueprintPreset as TimeGiverMgPreset}
+                  title={block.accentText}
+                />
+              ) : (
+                <BlueprintPhysicsGraphic
+                  preset={(block.blueprintPreset ?? 'gravity_drop') as Exclude<NonNullable<typeof block.blueprintPreset>, TimeGiverMgPreset>}
+                  accentColor={brief.palette.accent}
+                  accentText={block.accentText}
+                  brollBg={brollBgSrc}
+                  timelineStages={block.timelineStages}
+                />
+              )
             ) : null}
 
             {block.type === 'editorial_cutout' && block.headline ? (

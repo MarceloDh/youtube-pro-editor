@@ -124,10 +124,74 @@ if (brief.useVectorCharacters === false || vectorBlocks.length === 0) {
   const hasDarkForest = blocks.some(
     (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('df_')
   );
+  const hasTimeGiver = blocks.some(
+    (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('tg_')
+  );
   const hasNarrative = blocks.some(
-    (b) => b.type === 'narrative_animation' && !String(b.narrativeScene || '').startsWith('df_')
+    (b) =>
+      b.type === 'narrative_animation' &&
+      !String(b.narrativeScene || '').startsWith('df_') &&
+      !String(b.narrativeScene || '').startsWith('tg_')
   );
   const hasHandInked = blocks.some((b) => b.type === 'vector_character_scene');
+
+  if (hasTimeGiver) {
+    const sheetOut = path.join(charsDir, 'pm03_characters_sheet.jpg');
+    renderStill('TimeGiverCharacterPreview', 24, sheetOut);
+    const martinScenes = blocks
+      .filter((b) => String(b.narrativeScene || '').startsWith('tg_'))
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+    const aurelioScenes = blocks
+      .filter((b) =>
+        [
+          'tg_ch1_aurelio_knock',
+          'tg_ch1_aurelio_smile_macro',
+          'tg_ch1_martin_swallow_coin',
+          'tg_ch2_queue_demands',
+          'tg_ch3_crack_in_door',
+          'tg_ch4_aurelio_papers',
+          'tg_ch4_eye_to_eye_firm',
+          'tg_ch4_three_sec_silence',
+          'tg_ch4_aurelio_walks_away',
+        ].includes(b.narrativeScene)
+      )
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+    const sofiaScenes = blocks
+      .filter((b) =>
+        [
+          'tg_ch3_sofia_arrives',
+          'tg_ch3_two_warm_mugs',
+          'tg_ch3_sofia_looks_watch',
+          'tg_ch3_sofia_truth_closeup',
+          'tg_epi_sofia_window',
+          'tg_epi_fixing_together',
+          'tg_epi_walk_dawn_peace',
+        ].includes(b.narrativeScene)
+      )
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+
+    characterRows.push({
+      img: './preview/characters/pm03_characters_sheet.jpg',
+      name: 'Martín (Protagonista) — TimeGiverCharacter (role="martin")',
+      style: '100% código SVG compacto · tinta granulada 8fps · ojos R&M · opacidad animable + reloj de latón',
+      poses: 'kind, smile, tired, guilty, empty (semitransparente), firm · caminata, moneda, mano vacía',
+      scenes: martinScenes.slice(0, 10).join(', ') + (martinScenes.length > 10 ? ` (+${martinScenes.length - 10} más)` : ''),
+    });
+    characterRows.push({
+      img: './preview/characters/pm03_characters_sheet.jpg',
+      name: 'Don Aurelio (Vecino exigente) — TimeGiverCharacter (role="aurelio")',
+      style: '100% código SVG compacto · bombín, monóculo dorado, nariz aguileña, bigote canoso',
+      poses: 'demanding · golpeando puerta, sonriendo apurado, pila de papeles, alejándose',
+      scenes: aurelioScenes.join(', '),
+    });
+    characterRows.push({
+      img: './preview/characters/pm03_characters_sheet.jpg',
+      name: 'Sofía (Vecina sincera) — TimeGiverCharacter (role="sofia")',
+      style: '100% código SVG compacto · boina y bufanda azul petróleo, pecas, nariz fina, taza tibia',
+      poses: 'concerned, smile · caminando serena, entregando taza, reparando ventana',
+      scenes: sofiaScenes.join(', '),
+    });
+  }
 
   if (hasDarkForest) {
     const sheetOut = path.join(charsDir, 'pm02_characters_sheet.jpg');
@@ -302,7 +366,7 @@ for (let i = 0; i < blocks.length; i++) {
   if (b.type === 'broll_video' && dur > 5.5) {
     alerts.push(`B-roll > 5.5s (${dur}s)`);
   }
-  if (dur > 6.5) {
+  if (b.blueprintPreset !== 'tg_outro_endscreen' && dur > 6.5) {
     alerts.push(`Duración > 6.5s (${dur}s)`);
   }
   if (b.type === 'broll_video' && (b.accentText || b.headline)) {

@@ -1,52 +1,40 @@
 {
-  "episodeId": "pm02-el-bosque-oscuro",
+  "episodeId": "pm03-el-hombre-que-regalaba-sus-horas",
   "channel": "parabolas_modernas",
-  "durationSec": 599.34,
-  "defaultOutfitColor": "#233F3D",
+  "channelName": "Brrumario",
+  "durationSec": 359.45,
+  "defaultOutfitColor": "#2E3642",
   "actTransitions": [
-    56.94,
-    146.82,
-    228.07,
-    330.59,
-    446.74,
-    519.05
+    39.27,
+    99.71,
+    170.9,
+    242.15,
+    309.8
   ],
   "musicSegments": [
     {
-      "file": "music/pm02/01_prologue_bluedream.mp3",
+      "file": "music/pm03/01_pm03_night_piano.mp3",
       "startSec": 0.0,
-      "endSec": 56.94,
+      "endSec": 99.71,
+      "volume": 0.13
+    },
+    {
+      "file": "music/pm03/02_pm03_melancholy_strings.mp3",
+      "startSec": 99.71,
+      "endSec": 242.15,
+      "volume": 0.13
+    },
+    {
+      "file": "music/pm03/03_pm03_tense_morning_piano.mp3",
+      "startSec": 242.15,
+      "endSec": 286.4,
       "volume": 0.12
     },
     {
-      "file": "music/pm02/02_ch1_morning.mp3",
-      "startSec": 56.94,
-      "endSec": 146.82,
-      "volume": 0.11
-    },
-    {
-      "file": "music/pm02/03_ch2_dark_suspense.mp3",
-      "startSec": 146.82,
-      "endSec": 271.49,
-      "volume": 0.15
-    },
-    {
-      "file": "music/pm02/04_ch3_lacrimosa.mp3",
-      "startSec": 271.49,
-      "endSec": 378.4,
-      "volume": 0.12
-    },
-    {
-      "file": "music/pm02/05_ch4_betterdays.mp3",
-      "startSec": 378.4,
-      "endSec": 519.05,
-      "volume": 0.12
-    },
-    {
-      "file": "music/pm02/06_epilogue_bluedream.mp3",
-      "startSec": 519.05,
-      "endSec": 599.34,
-      "volume": 0.12
+      "file": "music/pm03/04_pm03_epilogue_warm.mp3",
+      "startSec": 309.8,
+      "endSec": 359.45,
+      "volume": 0.14
     }
   ]
 }

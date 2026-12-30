@@ -1,32 +1,26 @@
 {
-  "episodeId": "pm02-el-bosque-oscuro",
+  "episodeId": "pm03-el-hombre-que-regalaba-sus-horas",
+  "title": "La Parábola del Hombre que Regalaba sus Horas — Brrumario",
   "channel": "parabolas_modernas",
-  "title": "La Parábola del Bosque Oscuro: Por qué nos da tanto miedo mostrarnos tal como somos",
+  "channelName": "Brrumario",
+  "exactBlockCount": 83,
   "format": "16:9",
   "fps": 30,
-  "targetDurationSec": 480,
-  "allowMemes": false,
-  "enableSubtitles": false,
-  "useVectorCharacters": true,
-  "tone": "reflexivo, cinematográfico, fábula moderna de tensión y alivio",
-  "backgroundTheme": ["boiling_paper", "halftone"],
+  "tone": "reflexivo",
+  "palette": {
+    "bg": "#0C1018",
+    "ink": "#FAF6EE",
+    "accent": "#F59E0B"
+  },
+  "backgroundTheme": ["boiling_paper"],
   "fontPairing": {
     "display": "Fraunces",
     "handwritten": "Caveat",
-    "subtitle": "Newsreader"
+    "subtitle": "Plus Jakarta Sans"
   },
-  "musicMood": "cinematic atmospheric piano and strings, warm melancholic to hopeful",
-  "palette": {
-    "bg": "#0F1724",
-    "ink": "#FAF6EE",
-    "accent": "#F59E0B",
-    "muted": "#94A3B8"
-  },
-  "fonts": {
-    "display": "Fraunces",
-    "body": "Newsreader",
-    "accent": "Caveat"
-  },
+  "allowMemes": false,
+  "useVectorCharacters": true,
+  "enableSubtitles": false,
   "tts": {
     "engine": "gemini-tts",
     "provider": "gemini",
@@ -34,6 +28,7 @@
     "geminiVoice": "Charon",
     "voice": "es-CL-LorenzoNeural",
     "rate": "+0%",
-    "style": "Warm, deep, natural Chilean Spanish male narrator from Santiago, Chile. Authentic subtle Chilean cadence and pronunciation, calm cinematic documentary storytelling tone, intimate and thoughtful, never exaggerated slang, clear articulation, studio condenser microphone warmth."
-  }
+    "style": "Warm, authentic Chilean Spanish male narrator. Calm, cinematic, slightly melancholic storytelling tone with clear articulation, subtle emotional depth, and studio condenser microphone warmth."
+  },
+  "musicMood": "nocturnal_melancholic_minimalist_piano_to_warm_epilogue"
 }

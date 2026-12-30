@@ -3,6 +3,8 @@ import type { BlueprintPreset } from './components/BlueprintPhysicsGraphic';
 import type { HandInkedBgVariant, PropPreset, SceneFraming } from './components/HandInkedScene';
 import type { NarrativeSceneId } from './components/NarrativeAnimationScene';
 import type { DarkForestSceneId } from './components/DarkForestScene';
+import type { TimeGiverSceneId } from './components/TimeGiverScene';
+import type { TimeGiverMgPreset } from './components/TimeGiverMotionGraphics';
 
 export type VideoFormat = '16:9' | '9:16';
 
@@ -96,7 +98,7 @@ export interface StoryboardBlock {
   phaseColor?: string;
   comicColor?: string;
   outfitColor?: string;
-  blueprintPreset?: BlueprintPreset;
+  blueprintPreset?: BlueprintPreset | TimeGiverMgPreset;
   brollBgId?: string;
   timelineStages?: Array<{ label: string; desc: string; color: string }>;
   editorialVariant?: 'forum' | 'report' | 'comment';
@@ -114,8 +116,8 @@ export interface StoryboardBlock {
   stampText?: string;
   handle?: string;
   note?: string;
-  /** Animación narrativa literal tipo serie (Canal A: Parábolas Modernas) */
-  narrativeScene?: NarrativeSceneId | DarkForestSceneId;
+  /** Animación narrativa literal tipo serie (Canal A: Brrumario / Parábolas Modernas) */
+  narrativeScene?: NarrativeSceneId | DarkForestSceneId | TimeGiverSceneId;
   cameraShot?: 'wide' | 'medium' | 'closeup';
   beatPhase?: 'start' | 'mid' | 'climax';
   sfxTrigger?: string;

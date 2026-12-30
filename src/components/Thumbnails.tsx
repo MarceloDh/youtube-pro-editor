@@ -2,6 +2,8 @@ import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { HandInkedCharacter } from './HandInkedCharacter';
 import { DarkForestCharacter, DarkForestLantern } from './DarkForestCharacters';
+import { PocketWatchProp, TimeCoinProp, TimeGiverCharacter } from './TimeGiverCharacters';
+import { ClockTownBackdrop } from './TimeGiverShared';
 import { FilmGrain } from './FilmGrain';
 import { FONTS } from '../fonts';
 
@@ -916,6 +918,172 @@ export const ThumbPm02C: React.FC = () => (
         }}
       >
         DEL MIEDO
+      </div>
+    </AbsoluteFill>
+    <FilmGrain opacity={0.06} />
+  </AbsoluteFill>
+);
+
+/** pm03 Miniatura A (Brrumario): Martín agotado entregando su última moneda a Don Aurelio — "SIEMPRE DICES SÍ" */
+export const ThumbPm03A: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#070B13', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp3a-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed={11} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g transform="scale(0.667)">
+        <ClockTownBackdrop frame={18} mood="fog" towerHour={11} mistOpacity={0.28} warmGlow={0.28} showLampX={[240, 1680]} />
+      </g>
+      {/* Halo dorado alrededor del reloj y la moneda */}
+      <circle cx="585" cy="435" r="240" fill="#F59E0B" opacity="0.24" />
+      <circle cx="585" cy="435" r="120" fill="#FEF08A" opacity="0.2" />
+
+      <g filter="url(#tp3a-ink)">
+        {/* Martín agotado a la izquierda entregando su última hora */}
+        <TimeGiverCharacter
+          role="martin"
+          x={315}
+          y={750}
+          scale={2.48}
+          facing={1}
+          expression="empty"
+          frame={18}
+          lean={6}
+          fadeOpacity={0.88}
+          holdCoin
+          rightArm={{ shoulder: -56, elbow: -22 }}
+          noFloorShadow
+        />
+        {/* Don Aurelio a la derecha con su reloj lleno y sonrisa exigente */}
+        <TimeGiverCharacter
+          role="aurelio"
+          x={970}
+          y={745}
+          scale={2.48}
+          facing={-1}
+          expression="demanding"
+          frame={18}
+          holdWatch
+          watchHours={12}
+          rightArm={{ shoulder: -54, elbow: -20 }}
+          noFloorShadow
+        />
+        <TimeCoinProp x={575} y={445} scale={3.6} frame={18} />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background: 'linear-gradient(180deg, rgba(4,7,13,0.92) 0%, rgba(4,7,13,0.34) 34%, rgba(0,0,0,0) 64%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <div
+      style={{
+        position: 'absolute',
+        top: 34,
+        left: 44,
+        right: 44,
+        textAlign: 'center',
+        fontFamily: FONTS.serifDisplay,
+        fontSize: 104,
+        fontWeight: 800,
+        color: '#FAF6EE',
+        lineHeight: 0.94,
+        letterSpacing: '-0.03em',
+        textShadow: '0 8px 34px rgba(0,0,0,0.95)',
+      }}
+    >
+      SIEMPRE DICES <span style={{ color: '#FBBF24', fontStyle: 'italic' }}>«SÍ»</span>
+    </div>
+    <FilmGrain opacity={0.06} />
+  </AbsoluteFill>
+);
+
+/** pm03 Miniatura B (Brrumario): Martín frente al escaparate viendo su reflejo casi transparente — "TE VAS BORRANDO" */
+export const ThumbPm03B: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#070B13', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp3b-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed={23} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <rect x="0" y="0" width="1280" height="720" fill="#0A101B" />
+      {/* Ventana / escaparate a la derecha */}
+      <rect x="650" y="40" width="590" height="640" rx="10" fill="#182436" stroke="#0D0E12" strokeWidth="8" />
+      <polygon points="730,40 840,40 690,680 650,680" fill="#E2E8F0" opacity="0.1" />
+      <polygon points="940,40 995,40 845,680 790,680" fill="#E2E8F0" opacity="0.07" />
+
+      <g filter="url(#tp3b-ink)">
+        {/* Reflejo casi fantasma de Martín dentro del vidrio */}
+        <TimeGiverCharacter
+          role="martin"
+          x={960}
+          y={765}
+          scale={2.65}
+          facing={-1}
+          expression="empty"
+          frame={14}
+          fadeOpacity={0.34}
+          noFloorShadow
+        />
+        {/* Reloj casi detenido (15 min) flotando al frente con halo rojizo-frío */}
+        <circle cx="725" cy="485" r="140" fill="#F59E0B" opacity="0.16" />
+        <PocketWatchProp x={725} y={485} scale={5.2} hoursLeft={0.5} frame={14} />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background: 'linear-gradient(90deg, rgba(5,8,15,0.95) 0%, rgba(5,8,15,0.74) 44%, rgba(0,0,0,0) 72%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 64px', maxWidth: 660 }}>
+      <div
+        style={{
+          fontFamily: FONTS.subtitle,
+          fontSize: 24,
+          fontWeight: 700,
+          letterSpacing: '0.2em',
+          color: '#94A3B8',
+          textTransform: 'uppercase',
+          marginBottom: 14,
+        }}
+      >
+        BRRUMARIO · PARÁBOLA
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 108,
+          fontWeight: 800,
+          color: '#FAF6EE',
+          lineHeight: 0.94,
+          letterSpacing: '-0.03em',
+          textShadow: '0 8px 34px rgba(0,0,0,0.95)',
+        }}
+      >
+        TE VAS
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 104,
+          fontWeight: 800,
+          fontStyle: 'italic',
+          color: '#FDE68A',
+          lineHeight: 0.98,
+          letterSpacing: '-0.03em',
+          textShadow: '0 8px 34px rgba(0,0,0,0.95)',
+        }}
+      >
+        BORRANDO
       </div>
     </AbsoluteFill>
     <FilmGrain opacity={0.06} />

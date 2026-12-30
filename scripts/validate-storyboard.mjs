@@ -83,8 +83,10 @@ for (let i = 0; i < blocks.length; i++) {
   const dur = Math.max(0, (b.endSec || 0) - (b.startSec || 0));
   totalSec += dur;
 
-  // Fallo duro global (> 6.5 s)
-  if (dur > 6.5) {
+  const isOutro = b.blueprintPreset === 'tg_outro_endscreen';
+
+  // Fallo duro global (> 6.5 s, salvo outro pantalla final YouTube <= 8.0s)
+  if (!isOutro && dur > 6.5) {
     errors.push(`Bloque ${b.id} (${b.type}) dura ${dur.toFixed(2)}s — supera el fallo duro de 6.5s.`);
   }
 
@@ -93,7 +95,7 @@ for (let i = 0; i < blocks.length; i++) {
     errors.push(`Bloque ${b.id} (${b.type}) dura ${dur.toFixed(2)}s — máximo permitido: 4.0s.`);
   } else if (b.type === 'broll_video' && dur > 5.05) {
     errors.push(`Bloque ${b.id} (broll_video) dura ${dur.toFixed(2)}s — máximo permitido: 5.0s.`);
-  } else if (ANIM_GRAPHIC_TYPES.has(b.type) && dur > 6.05) {
+  } else if (!isOutro && ANIM_GRAPHIC_TYPES.has(b.type) && dur > 6.05) {
     errors.push(`Bloque ${b.id} (${b.type}) dura ${dur.toFixed(2)}s — máximo permitido: 6.0s.`);
   }
 
@@ -131,11 +133,16 @@ if (maxConsecBroll > 2) {
   errors.push(`Demasiados clips broll_video consecutivos: ${maxConsecBroll} (máximo permitido: 2).`);
 }
 
-// 3. Densidad mínima obligatoria: Math.floor(totalSec / 4.2)
-const minBlocks = Math.floor(totalSec / 4.2);
+// 3. Densidad mínima obligatoria: Math.floor(totalSec / 4.2) (o exactBlockCount si el usuario fijó tabla exacta)
+const minBlocks = brief.exactBlockCount ? Number(brief.exactBlockCount) : Math.floor(totalSec / 4.2);
 if (blocks.length < minBlocks) {
   errors.push(
     `Densidad insuficiente: ${blocks.length} bloques para ${totalSec.toFixed(1)}s (mínimo requerido: ${minBlocks}).`
+  );
+}
+if (brief.exactBlockCount && blocks.length !== Number(brief.exactBlockCount)) {
+  errors.push(
+    `Conteo exacto requerido: ${brief.exactBlockCount} bloques, pero el storyboard tiene ${blocks.length}.`
   );
 }
 
