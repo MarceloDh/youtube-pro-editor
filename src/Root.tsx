@@ -16,13 +16,17 @@ import {
   ThumbPm03B,
   ThumbPm04A,
   ThumbPm04B,
+  ThumbPm05A,
+  ThumbPm05B,
 } from './components/Thumbnails';
 import { DarkForestCharacterPreview } from './components/DarkForestCharacters';
 import { TimeGiverCharacterPreview } from './components/TimeGiverCharacters';
 import { HotelCharacterPreview } from './components/HotelCharacters';
+import { TrainCharacterPreview } from './components/TrainCharacters';
 import { DarkForestReel } from './components/DarkForestReel';
 import { TimeGiverReel } from './components/TimeGiverReel';
 import { HotelReel } from './components/HotelReel';
+import { TrainReel } from './components/TrainReel';
 import briefJson from './data/project-brief.json';
 import storyboardJson from './data/storyboard.json';
 import transcriptJson from './data/transcript.json';
@@ -65,6 +69,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="DarkForestCharacterPreview" component={DarkForestCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="TimeGiverCharacterPreview" component={TimeGiverCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="HotelCharacterPreview" component={HotelCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="TrainCharacterPreview" component={TrainCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="ThumbPm02A" component={ThumbPm02A} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm02B" component={ThumbPm02B} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm02C" component={ThumbPm02C} durationInFrames={1} fps={30} width={1280} height={720} />
@@ -75,6 +80,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ThumbPm04A" component={ThumbPm04A} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm04B" component={ThumbPm04B} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="HotelReel" component={HotelReel} durationInFrames={1779} fps={30} width={1080} height={1920} />
+      <Composition id="ThumbPm05A" component={ThumbPm05A} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="ThumbPm05B" component={ThumbPm05B} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="TrainReel" component={TrainReel} durationInFrames={1701} fps={30} width={1080} height={1920} />
     </>
   );
 };

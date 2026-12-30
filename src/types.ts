@@ -7,6 +7,8 @@ import type { TimeGiverSceneId } from './components/TimeGiverScene';
 import type { TimeGiverMgPreset } from './components/TimeGiverMotionGraphics';
 import type { HotelSceneId } from './components/HotelScene';
 import type { HotelMgPreset } from './components/HotelMotionGraphics';
+import type { TrainSceneId } from './components/TrainScene';
+import type { TrainMgPreset } from './components/TrainMotionGraphics';
 
 export type VideoFormat = '16:9' | '9:16';
 
@@ -100,7 +102,7 @@ export interface StoryboardBlock {
   phaseColor?: string;
   comicColor?: string;
   outfitColor?: string;
-  blueprintPreset?: BlueprintPreset | TimeGiverMgPreset | HotelMgPreset;
+  blueprintPreset?: BlueprintPreset | TimeGiverMgPreset | HotelMgPreset | TrainMgPreset;
   brollBgId?: string;
   timelineStages?: Array<{ label: string; desc: string; color: string }>;
   editorialVariant?: 'forum' | 'report' | 'comment';
@@ -119,7 +121,7 @@ export interface StoryboardBlock {
   handle?: string;
   note?: string;
   /** Animación narrativa literal tipo serie (Canal A: Brrumario / Parábolas Modernas) */
-  narrativeScene?: NarrativeSceneId | DarkForestSceneId | TimeGiverSceneId | HotelSceneId;
+  narrativeScene?: NarrativeSceneId | DarkForestSceneId | TimeGiverSceneId | HotelSceneId | TrainSceneId;
   cameraShot?: 'wide' | 'medium' | 'closeup';
   beatPhase?: 'start' | 'mid' | 'climax';
   sfxTrigger?: string;

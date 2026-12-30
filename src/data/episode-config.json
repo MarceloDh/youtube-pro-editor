@@ -1,40 +1,47 @@
 {
-  "episodeId": "pm04-el-hotel-de-las-mil-puertas",
+  "episodeId": "pm05-el-vagon-de-adelante",
   "channel": "parabolas_modernas",
   "channelName": "Brrumario",
-  "durationSec": 318.39,
-  "defaultOutfitColor": "#233142",
+  "durationSec": 326.72,
+  "defaultOutfitColor": "#1E3A34",
   "actTransitions": [
-    47.2,
-    111.76,
-    180.4,
-    240.44,
-    283.71
+    41.48,
+    109.02,
+    166.65,
+    221.25,
+    276.59
   ],
   "musicSegments": [
     {
-      "file": "music/pm04/01_pm04_rainy_lobby_piano.mp3",
+      "file": "music/pm05/01_pm05_winter_express_piano.mp3",
       "startSec": 0.0,
-      "endSec": 111.76,
-      "volume": 0.13
-    },
-    {
-      "file": "music/pm04/02_pm04_infinite_corridor.mp3",
-      "startSec": 111.76,
-      "endSec": 224.31,
-      "volume": 0.13
-    },
-    {
-      "file": "music/pm04/03_pm04_dawn_aftermath.mp3",
-      "startSec": 232.2,
-      "endSec": 283.71,
-      "volume": 0.12
-    },
-    {
-      "file": "music/pm04/04_pm04_epilogue_warm.mp3",
-      "startSec": 283.71,
-      "endSec": 318.39,
+      "endSec": 109.02,
       "volume": 0.14
+    },
+    {
+      "file": "music/pm05/02_pm05_hurried_corridor.mp3",
+      "startSec": 109.02,
+      "endSec": 214.0,
+      "volume": 0.14
+    },
+    {
+      "file": "music/pm05/03_pm05_terminal_dawn.mp3",
+      "startSec": 221.4,
+      "endSec": 276.59,
+      "volume": 0.13
+    },
+    {
+      "file": "music/pm05/04_pm05_warm_window.mp3",
+      "startSec": 276.59,
+      "endSec": 326.72,
+      "volume": 0.15
     }
+  ],
+  "credits": [
+    "Narración: Gemini 3.8 Flash Lite TTS (Charon · es-CL)",
+    "B-roll invernal/nocturno: Mixkit Free Stock Video License (CC0)",
+    "Música Prólogo–Cap IV: Brrumario Original Procedural Score (CC0, 100% libre de Content ID)",
+    "Música Epílogo + Outro: Blue Dream — Cheel (YouTube Audio Library)",
+    "SFX ferroviarios: Brrumario Procedural SFX (CC0)"
   ]
 }

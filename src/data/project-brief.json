@@ -1,20 +1,18 @@
 {
-  "episodeId": "pm04-el-hotel-de-las-mil-puertas",
-  "title": "La Parábola del Hotel de las Mil Puertas — Brrumario",
+  "episodeId": "pm05-el-vagon-de-adelante",
+  "title": "La Parábola del Vagón de Adelante",
   "channel": "parabolas_modernas",
-  "channelName": "Brrumario",
-  "exactBlockCount": 81,
   "format": "16:9",
   "fps": 30,
   "tone": "reflexivo",
   "palette": {
-    "bg": "#0A0D15",
+    "bg": "#080E1B",
     "ink": "#FAF6EE",
-    "accent": "#F59E0B"
+    "accent": "#D99B26"
   },
   "backgroundTheme": ["boiling_paper"],
   "fontPairing": {
-    "display": "Fraunces",
+    "display": "Playfair Display",
     "handwritten": "Caveat",
     "subtitle": "Plus Jakarta Sans"
   },
@@ -24,11 +22,11 @@
   "tts": {
     "engine": "gemini-tts",
     "provider": "gemini",
-    "geminiModel": "gemini-3.8-flash-tts",
+    "geminiModel": "gemini-3.8-flash-lite-tts",
     "geminiVoice": "Charon",
-    "voice": "es-CL-LorenzoNeural",
+    "voice": "Charon",
     "rate": "+0%",
-    "style": "Warm, authentic Chilean Spanish male narrator. Calm, cinematic, intimate storytelling tone with clear articulation, subtle emotional tension, and studio condenser microphone warmth."
+    "style": "Warm, authentic Chilean Spanish male narrator. Calm, cinematic storytelling tone with clear articulation, subtle emotional depth, intimate winter noir mood, and studio condenser microphone warmth."
   },
-  "musicMood": "art_deco_noir_minimalist_piano_to_warm_epilogue"
+  "musicMood": "winter_express_piano"
 }

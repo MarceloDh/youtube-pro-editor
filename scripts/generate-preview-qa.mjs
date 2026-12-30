@@ -130,14 +130,54 @@ if (brief.useVectorCharacters === false || vectorBlocks.length === 0) {
   const hasHotel = blocks.some(
     (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('h_')
   );
+  const hasTrain = blocks.some(
+    (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('t_')
+  );
   const hasNarrative = blocks.some(
     (b) =>
       b.type === 'narrative_animation' &&
       !String(b.narrativeScene || '').startsWith('df_') &&
       !String(b.narrativeScene || '').startsWith('tg_') &&
-      !String(b.narrativeScene || '').startsWith('h_')
+      !String(b.narrativeScene || '').startsWith('h_') &&
+      !String(b.narrativeScene || '').startsWith('t_')
   );
   const hasHandInked = blocks.some((b) => b.type === 'vector_character_scene');
+
+  if (hasTrain) {
+    const sheetOut = path.join(charsDir, 'pm05_characters_sheet.jpg');
+    renderStill('TrainCharacterPreview', 15, sheetOut);
+    const brunoScenes = blocks
+      .filter((b) => String(b.narrativeScene || '').startsWith('t_'))
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+    characterRows.push({
+      img: './preview/characters/pm05_characters_sheet.jpg',
+      name: 'Bruno (Protagonista) — TrainCharacter (role="bruno")',
+      style: 'Expreso Nocturno Invernal SVG · abrigo verde pino, bufanda mostaza, boleto, brazos 100% articulados',
+      poses: 'hurried, curious, anxious, tired, shock, peaceful',
+      scenes: brunoScenes.slice(0, 10).join(', ') + (brunoScenes.length > 10 ? ` (+${brunoScenes.length - 10} más)` : ''),
+    });
+    characterRows.push({
+      img: './preview/characters/pm05_characters_sheet.jpg',
+      name: 'El Revisor — TrainCharacter (role="inspector")',
+      style: 'Uniforme azul marino doble botonadura dorada · gorra visera · bigote blanco · linterna ferroviaria',
+      poses: 'stern · pasillo Vagón 2, perforando boleto, advertencia de la misma hora',
+      scenes: 't_ch2_inspector_appears, t_ch2_ticket_punch_macro, t_ch2_inspector_wisdom',
+    });
+    characterRows.push({
+      img: './preview/characters/pm05_characters_sheet.jpg',
+      name: 'Clara (Vagón 4) — TrainCharacter (role="clara")',
+      style: 'Suéter burdeos · boina mostaza · trenza lateral · taza humeante vertical',
+      poses: 'warm, peaceful · Vagón 4 junto a ventana, invitación, regreso en el Epílogo',
+      scenes: 't_ch1_enter_car4_warmth, t_ch1_clara_at_window, t_ch1_clara_invites, t_epi_return_car4_clara, t_epi_bruno_sits_peace',
+    });
+    characterRows.push({
+      img: './preview/characters/pm05_characters_sheet.jpg',
+      name: 'El Fogonero (Locomotora) — TrainCharacter (role="fogonero")',
+      style: 'Overol oscuro · camisa gris tiznada · gorra plana · pañuelo rojo · pala de carbón',
+      poses: 'peaceful · locomotora junto a la caldera ardiente',
+      scenes: 't_ch4_locomotive_furnace, t_ch4_fogonero_smiles, t_ch4_fogonero_question',
+    });
+  }
 
   if (hasHotel) {
     const sheetOut = path.join(charsDir, 'pm04_characters_sheet.jpg');
@@ -424,7 +464,7 @@ for (let i = 0; i < blocks.length; i++) {
   if (b.type === 'broll_video' && dur > 5.5) {
     alerts.push(`B-roll > 5.5s (${dur}s)`);
   }
-  if (b.blueprintPreset !== 'tg_outro_endscreen' && b.blueprintPreset !== 'h_outro_endscreen' && dur > 6.5) {
+  if (b.blueprintPreset !== 'tg_outro_endscreen' && b.blueprintPreset !== 'h_outro_endscreen' && b.blueprintPreset !== 't_outro_endscreen' && dur > 6.5) {
     alerts.push(`Duración > 6.5s (${dur}s)`);
   }
   if (b.type === 'broll_video' && (b.accentText || b.headline)) {

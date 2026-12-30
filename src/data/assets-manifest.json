@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-12-30T16:25:44.614Z",
+  "generatedAt": "2026-12-30T15:15:00-03:00",
   "voiceover": "audio/voiceover.mp3",
   "broll": {
-    "pm04_broll_rain": "broll/pm04_broll_rain.mp4",
-    "pm04_broll_fireplace": "broll/pm04_broll_fireplace.mp4",
-    "pm04_broll_hotel_corridor": "broll/pm04_broll_hotel_corridor.mp4",
-    "pm04_broll_golden_bokeh": "broll/pm04_broll_golden_bokeh.mp4",
-    "pm04_broll_candle_lonely": "broll/pm04_broll_candle_lonely.mp4",
-    "pm04_broll_hearth_flames": "broll/pm04_broll_hearth_flames.mp4",
-    "pm04_broll_many_lights": "broll/pm04_broll_many_lights.mp4",
-    "pm04_broll_dawn_clouds": "broll/pm04_broll_dawn_clouds.mp4",
-    "pm04_broll_sunrise_horizon": "broll/pm04_broll_sunrise_horizon.mp4"
+    "pm05_broll_snow_night": "broll/pm05_broll_snow_night.mp4",
+    "pm05_broll_warm_bokeh": "broll/pm05_broll_warm_bokeh.mp4",
+    "pm05_broll_winter_pass": "broll/pm05_broll_winter_pass.mp4",
+    "pm05_broll_rail_night": "broll/pm05_broll_rail_night.mp4",
+    "pm05_broll_steam_dark": "broll/pm05_broll_steam_dark.mp4",
+    "pm05_broll_furnace_fire": "broll/pm05_broll_furnace_fire.mp4",
+    "pm05_broll_dawn_cold": "broll/pm05_broll_dawn_cold.mp4",
+    "pm05_broll_golden_winter": "broll/pm05_broll_golden_winter.mp4",
+    "pm05_broll_sunrise_open": "broll/pm05_broll_sunrise_open.mp4"
   },
   "music": [
     {
-      "file": "music/pm04/01_pm04_rainy_lobby_piano.mp3",
-      "mood": "art_deco_noir_piano",
-      "credit": "Original Art-Deco Noir Piano (CC0 / Sintetizado local)"
+      "file": "music/pm05/01_pm05_winter_express_piano.mp3",
+      "mood": "winter_express",
+      "credit": "Brrumario Original Synth Piano (CC0)"
     },
     {
-      "file": "music/pm04/02_pm04_infinite_corridor.mp3",
-      "mood": "corridor_suspense",
-      "credit": "Original Minimalist Minor Piano & Strings (CC0 / Sintetizado local)"
+      "file": "music/pm05/02_pm05_hurried_corridor.mp3",
+      "mood": "hurried_corridor",
+      "credit": "Brrumario Original Synth Strings (CC0)"
     },
     {
-      "file": "music/pm04/03_pm04_dawn_aftermath.mp3",
-      "mood": "dawn_aftermath",
-      "credit": "Original Reflective Dawn Piano (CC0 / Sintetizado local)"
+      "file": "music/pm05/03_pm05_terminal_dawn.mp3",
+      "mood": "terminal_dawn",
+      "credit": "Brrumario Original Minimal Piano (CC0)"
     },
     {
-      "file": "music/pm04/04_pm04_epilogue_warm.mp3",
+      "file": "music/pm05/04_pm05_warm_window.mp3",
       "mood": "warm_epilogue",
-      "credit": "Cheel - Blue Dream (YouTube Audio Library)"
+      "credit": "Blue Dream — Cheel (YouTube Audio Library, CC0)"
     }
   ],
   "memes": {},

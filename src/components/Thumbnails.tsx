@@ -6,6 +6,8 @@ import { PocketWatchProp, TimeCoinProp, TimeGiverCharacter } from './TimeGiverCh
 import { ClockTownBackdrop } from './TimeGiverShared';
 import { HotelCharacter, OrnateMasterKey } from './HotelCharacters';
 import { HotelCorridorBackdrop, HotelLobbyBackdrop } from './HotelBackdrops';
+import { TrainCharacter, TrainTicketProp } from './TrainCharacters';
+import { MovingExpressTrainBackdrop, TrainCorridorBackdrop } from './TrainBackdrops';
 import { FilmGrain } from './FilmGrain';
 import { FONTS } from '../fonts';
 
@@ -1259,6 +1261,156 @@ export const ThumbPm04B: React.FC = () => (
         }}
       >
         SUFICIENTE
+      </div>
+    </AbsoluteFill>
+    <FilmGrain opacity={0.055} />
+  </AbsoluteFill>
+);
+
+// ============================================================
+// MINIATURAS A/B PARA PM05 — EL VAGÓN DE ADELANTE (BRRUMARIO)
+// (100% código SVG Expreso Nocturno Invernal, CERO imágenes IA)
+// ============================================================
+
+/** pm05 Miniatura A (Brrumario): Expreso Nocturno sobre el viaducto nevado + Bruno mirando adelante — "¿QUÉ HAY ADELANTE?" */
+export const ThumbPm05A: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#060B16', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp5a-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.048" numOctaves="3" seed={17} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g transform="scale(0.667)">
+        <MovingExpressTrainBackdrop frame={28} mood="bridge" trainOffsetX={85} trainScale={1.08} speed={1.0} />
+      </g>
+      <g filter="url(#tp5a-ink)">
+        {/* Bruno en primer plano a la izquierda sosteniendo su boleto */}
+        <circle cx="290" cy="495" r="210" fill="#F59E0B" opacity="0.16" />
+        <TrainCharacter
+          role="bruno"
+          x={255}
+          y={775}
+          scale={2.55}
+          facing={1}
+          expression="anxious"
+          frame={28}
+          lean={4}
+          holdSatchel
+          rightArm={{ shoulder: -54, elbow: -22 }}
+          noFloorShadow
+        />
+        <TrainTicketProp x={468} y={562} scale={1.95} rotation={-12} />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background: 'linear-gradient(180deg, rgba(5,9,18,0.92) 0%, rgba(5,9,18,0.34) 34%, rgba(0,0,0,0) 64%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <div
+      style={{
+        position: 'absolute',
+        top: 28,
+        left: 38,
+        right: 38,
+        textAlign: 'center',
+        fontFamily: FONTS.serifDisplay,
+        fontSize: 96,
+        fontWeight: 800,
+        color: '#FAF6EE',
+        lineHeight: 0.94,
+        letterSpacing: '-0.03em',
+        textShadow: '0 10px 36px rgba(0,0,0,0.96)',
+      }}
+    >
+      ¿QUÉ HAY <span style={{ color: '#FBBF24', fontStyle: 'italic' }}>ADELANTE?</span>
+    </div>
+    <FilmGrain opacity={0.055} />
+  </AbsoluteFill>
+);
+
+/** pm05 Miniatura B (Brrumario): La puerta de hierro de la locomotora entreabierta con fuego + Bruno en shock — "NUNCA TE SENTASTE" */
+export const ThumbPm05B: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#070B14', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp5b-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.048" numOctaves="3" seed={23} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g transform="translate(240 0) scale(0.667)">
+        <TrainCorridorBackdrop frame={20} carLabel="" ironDoorEnd warmth={0.35} />
+      </g>
+      {/* Destello naranja de caldera saliendo por la ranura de la puerta de hierro */}
+      <rect x="845" y="215" width="90" height="310" fill="#EA580C" opacity="0.88" />
+      <circle cx="890" cy="370" r="245" fill="#F97316" opacity="0.28" />
+
+      <g filter="url(#tp5b-ink)">
+        <TrainCharacter
+          role="bruno"
+          x={900}
+          y={755}
+          scale={2.48}
+          facing={-1}
+          expression="shock"
+          frame={20}
+          holdSatchel
+          noFloorShadow
+        />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background: 'linear-gradient(90deg, rgba(5,9,16,0.96) 0%, rgba(5,9,16,0.82) 46%, rgba(5,9,16,0.12) 74%, rgba(0,0,0,0) 100%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 60px', maxWidth: 690 }}>
+      <div
+        style={{
+          fontFamily: FONTS.subtitle,
+          fontSize: 24,
+          fontWeight: 700,
+          letterSpacing: '0.2em',
+          color: '#D99B26',
+          textTransform: 'uppercase',
+          marginBottom: 16,
+        }}
+      >
+        BRRUMARIO · PARÁBOLA
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 104,
+          fontWeight: 800,
+          color: '#FAF6EE',
+          lineHeight: 0.94,
+          letterSpacing: '-0.03em',
+          textShadow: '0 10px 36px rgba(0,0,0,0.95)',
+        }}
+      >
+        NUNCA TE
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 100,
+          fontWeight: 800,
+          fontStyle: 'italic',
+          color: '#FDE68A',
+          lineHeight: 1.0,
+          letterSpacing: '-0.03em',
+          textShadow: '0 10px 36px rgba(0,0,0,0.95)',
+        }}
+      >
+        SENTASTE
       </div>
     </AbsoluteFill>
     <FilmGrain opacity={0.055} />
