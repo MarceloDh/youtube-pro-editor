@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { FONTS } from '../fonts';
+import { DarkForestLantern } from './DarkForestCharacters';
 
 export type BlueprintPreset =
   | 'gravity_drop'
@@ -31,7 +32,11 @@ export type BlueprintPreset =
   | 'bottle_weight_curve'
   | 'mental_load_meter'
   | 'time_vs_pain_split'
-  | 'parable_chapter_card';
+  | 'parable_chapter_card'
+  | 'dark_forest_matrix'
+  | 'silence_vs_trust_curve'
+  | 'armor_cost_split'
+  | 'dark_forest_chapter_card';
 
 interface BlueprintPhysicsGraphicProps {
   preset: BlueprintPreset;
@@ -1059,6 +1064,393 @@ export const BlueprintPhysicsGraphic: React.FC<BlueprintPhysicsGraphicProps> = (
           {accentText || 'Capítulo I'}
         </div>
         <div style={{ width: 120, height: 6, backgroundColor: '#D97706', marginTop: 34, transform: `scaleX(${enter})` }} />
+      </AbsoluteFill>
+    );
+  }
+
+  // ===== PRESETS CINEMATOGRÁFICOS CANAL A: EL BOSQUE OSCURO (pm02) =====
+  const DarkForestBlurredBg = ({ warmRight = 0 }: { warmRight?: number }) => (
+    <svg
+      width="1920"
+      height="1080"
+      viewBox="0 0 1920 1080"
+      style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+    >
+      <defs>
+        <filter id="df-mg-blur" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="11" />
+        </filter>
+        <radialGradient id="df-mg-vig" cx="50%" cy="50%" r="68%">
+          <stop offset="40%" stopColor="#05080F" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="#030509" stopOpacity="0.88" />
+        </radialGradient>
+      </defs>
+      <g filter="url(#df-mg-blur)">
+        <rect x="-40" y="-40" width="2000" height="1160" fill="#070C15" />
+        <rect x="-40" y="420" width="2000" height="700" fill="#0E1726" />
+        <circle cx="1520" cy="180" r="95" fill="#FEF3C7" opacity="0.14" />
+        {[90, 290, 520, 790, 1140, 1410, 1680, 1860].map((tx, i) => (
+          <path
+            key={i}
+            d={`M ${tx} 1120 Q ${tx + (i % 2 ? 14 : -14)} 520, ${tx + 6} -40 L ${tx + 54 + (i % 3) * 18} -40 Q ${tx + 62} 520, ${tx + 72} 1120 Z`}
+            fill="#04070D"
+            opacity={i % 2 === 0 ? 0.85 : 0.55}
+          />
+        ))}
+        <ellipse cx="520" cy="820" rx="680" ry="120" fill="#94A3B8" opacity="0.12" />
+        <ellipse cx="1420" cy="840" rx="680" ry="120" fill="#94A3B8" opacity="0.1" />
+        {warmRight > 0 ? (
+          <circle cx="1440" cy="540" r={460} fill="#F59E0B" opacity={0.28 * warmRight} />
+        ) : null}
+      </g>
+      <rect x="0" y="0" width="1920" height="1080" fill="url(#df-mg-vig)" />
+    </svg>
+  );
+
+  if (preset === 'dark_forest_matrix') {
+    const cells = [
+      { title: 'SILENCIO + SILENCIO', res: 'Soledad eterna', lit: false, glow: 'rgba(15,23,42,0.72)', border: 'rgba(148,163,184,0.28)', text: '#CBD5E1' },
+      { title: 'SILENCIO + LUZ', res: 'Ves sin arriesgar', lit: false, glow: 'rgba(15,23,42,0.72)', border: 'rgba(148,163,184,0.28)', text: '#94A3B8' },
+      { title: 'LUZ + MIEDO', res: 'Vulnerabilidad real', lit: true, glow: 'rgba(124,45,18,0.52)', border: 'rgba(251,146,60,0.45)', text: '#FED7AA' },
+      { title: 'LUZ + RESPUESTA', res: 'Fin del bosque oscuro', lit: true, glow: 'rgba(180,83,9,0.58)', border: 'rgba(253,230,138,0.75)', text: '#FEF3C7' },
+    ];
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#070B13', justifyContent: 'center', alignItems: 'center', padding: '96px 120px' }}>
+        <DarkForestBlurredBg warmRight={0.65} />
+        <Audio src={staticFile('sfx/pop.wav')} volume={0.3} />
+        <div
+          style={{
+            position: 'relative',
+            fontFamily: FONTS.serifDisplay,
+            fontSize: 64,
+            fontWeight: 700,
+            color: '#FAF6EE',
+            marginBottom: 42,
+            textShadow: '0 6px 24px rgba(0,0,0,0.85)',
+          }}
+        >
+          {accentText || 'La paradoja del Bosque Oscuro'}
+        </div>
+        <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, width: '100%', maxWidth: 1480 }}>
+          {cells.map((c, i) => {
+            const p = spring({ frame: Math.max(0, frame - i * 8), fps, config: { damping: 14, stiffness: 170 } });
+            return (
+              <div
+                key={i}
+                style={{
+                  backgroundColor: c.glow,
+                  border: `2px solid ${c.border}`,
+                  padding: '34px 40px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  transform: `scale(${0.9 + p * 0.1})`,
+                  opacity: p,
+                }}
+              >
+                <div>
+                  <div style={{ fontFamily: FONTS.subtitle, fontSize: 28, fontWeight: 700, letterSpacing: '0.1em', color: '#FDE68A' }}>
+                    {c.title}
+                  </div>
+                  <div style={{ fontFamily: FONTS.serifDisplay, fontSize: 48, fontWeight: 700, color: c.text, marginTop: 12 }}>
+                    {c.res}
+                  </div>
+                </div>
+                <svg width="74" height="92" viewBox="-40 -10 80 86" style={{ flexShrink: 0, opacity: 0.9, overflow: 'visible' }}>
+                  <DarkForestLantern lit={c.lit} frame={frame} scale={1.05} />
+                </svg>
+              </div>
+            );
+          })}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'silence_vs_trust_curve') {
+    // Trazado vivo de la curva cúbica en tiempo real (0 -> 1 en ~55 frames)
+    const rawT = Math.min(1, frame / 54);
+    const u = 1 - Math.pow(1 - rawT, 2.2);
+    // Puntos de la curva cúbica M 160 440 C 520 434, 880 338, 1340 132
+    const p0 = { x: 160, y: 440 };
+    const p1 = { x: 520, y: 434 };
+    const p2 = { x: 880, y: 338 };
+    const p3 = { x: 1340, y: 132 };
+    const inv = 1 - u;
+    const tipX = inv * inv * inv * p0.x + 3 * inv * inv * u * p1.x + 3 * inv * u * u * p2.x + u * u * u * p3.x;
+    const tipY = inv * inv * inv * p0.y + 3 * inv * inv * u * p1.y + 3 * inv * u * u * p2.y + u * u * u * p3.y;
+    const labelFade = spring({ frame: Math.max(0, frame - 34), fps, config: { damping: 16, stiffness: 120 } });
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#070B13', justifyContent: 'center', alignItems: 'center', padding: '92px 110px' }}>
+        <DarkForestBlurredBg warmRight={0.4 * u} />
+        <Audio src={staticFile('sfx/swoosh_soft.wav')} volume={0.28} />
+        <div
+          style={{
+            position: 'relative',
+            fontFamily: FONTS.serifDisplay,
+            fontSize: 64,
+            fontWeight: 700,
+            color: '#FAF6EE',
+            marginBottom: 24,
+            textShadow: '0 6px 26px rgba(0,0,0,0.85)',
+          }}
+        >
+          {accentText || 'Silencio vs Soledad'}
+        </div>
+        <svg width="1540" height="590" viewBox="0 0 1540 590" style={{ position: 'relative', overflow: 'visible' }}>
+          <defs>
+            <linearGradient id="df-amber-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.0" />
+            </linearGradient>
+            <clipPath id="df-curve-reveal">
+              <rect x="160" y="0" width={Math.max(0, tipX - 160)} height="500" />
+            </clipPath>
+          </defs>
+
+          {/* Ejes limpios */}
+          <line x1="160" y1="490" x2="1380" y2="490" stroke="#64748B" strokeWidth="4" opacity="0.7" />
+          <line x1="160" y1="68" x2="160" y2="490" stroke="#64748B" strokeWidth="4" opacity="0.7" />
+
+          {/* Relleno degradado ámbar suave bajo la curva revelándose con la punta */}
+          <path
+            d="M 160 440 C 520 434, 880 338, 1340 132 L 1340 490 L 160 490 Z"
+            fill="url(#df-amber-area)"
+            clipPath="url(#df-curve-reveal)"
+          />
+
+          {/* Línea de Seguridad aparente (plana, sin colisión con texto) */}
+          <path
+            d="M 160 378 L 1340 378"
+            fill="none"
+            stroke="#38BDF8"
+            strokeWidth="4.5"
+            strokeDasharray="14 12"
+            opacity="0.78"
+          />
+          <text
+            x="1336"
+            y="422"
+            textAnchor="end"
+            fontFamily={FONTS.subtitle}
+            fontSize="30"
+            fontWeight="700"
+            fill="#7DD3FC"
+          >
+            SEGURIDAD APARENTE
+          </text>
+
+          {/* Curva dorada viva (stroke-dashoffset) */}
+          <path
+            d="M 160 440 C 520 434, 880 338, 1340 132"
+            fill="none"
+            stroke="#F59E0B"
+            strokeWidth="9"
+            strokeLinecap="round"
+            pathLength="1000"
+            strokeDasharray="1000"
+            strokeDashoffset={(1000 * (1 - u)).toFixed(1)}
+          />
+
+          {/* Punto focal / chispa luminosa en la punta activa */}
+          <circle cx={tipX.toFixed(1)} cy={tipY.toFixed(1)} r="30" fill="#F59E0B" opacity="0.28" />
+          <circle cx={tipX.toFixed(1)} cy={tipY.toFixed(1)} r="15" fill="#FBBF24" opacity="0.65" />
+          <circle cx={tipX.toFixed(1)} cy={tipY.toFixed(1)} r="7.5" fill="#FEF9C3" />
+
+          {/* Etiqueta Soledad acumulada con margen limpio POR ENCIMA del punto final (CERO colisión) */}
+          <text
+            x="1340"
+            y="84"
+            textAnchor="end"
+            fontFamily={FONTS.serifDisplay}
+            fontSize="38"
+            fontWeight="700"
+            fill="#FDE68A"
+            opacity={labelFade}
+          >
+            Soledad acumulada
+          </text>
+
+          {/* 3 hitos legibles en móvil (>= 32px) */}
+          <text x="190" y="546" fontFamily={FONTS.subtitle} fontSize="34" fontWeight="700" fill="#CBD5E1">
+            Hora 1
+          </text>
+          <text x="740" y="546" textAnchor="middle" fontFamily={FONTS.subtitle} fontSize="34" fontWeight="700" fill="#FDE68A">
+            Meses
+          </text>
+          <text x="1330" y="546" textAnchor="end" fontFamily={FONTS.subtitle} fontSize="34" fontWeight="700" fill="#FB923C">
+            Años
+          </text>
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'armor_cost_split') {
+    // Reveal cinematográfico en 2 tiempos:
+    // Tiempo 1 (frame 0+): mitad izquierda ("FAROL APAGADO" / "Intacto, pero vacío")
+    // Tiempo 2 (frame 40+ ~1.35s): se desliza/revela la mitad derecha ("FAROL ENCENDIDO" / "Visible, pero libre")
+    const leftIn = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
+    const rightIn = spring({ frame: Math.max(0, frame - 40), fps, config: { damping: 16, stiffness: 115 } });
+    const bob = Math.sin(frame * 0.08) * 8;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#060A12', overflow: 'hidden' }}>
+        <DarkForestBlurredBg warmRight={rightIn} />
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.28} />
+
+        {/* MITAD IZQUIERDA: FAROL APAGADO (azul noche profundo + farol apagado ilustrado) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: '50%',
+            padding: '108px 84px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            background:
+              'linear-gradient(180deg, rgba(8,14,26,0.72) 0%, rgba(10,18,34,0.48) 50%, rgba(6,10,18,0.82) 100%)',
+            opacity: leftIn,
+            transform: `translateY(${(1 - leftIn) * 20}px)`,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONTS.subtitle,
+              fontSize: 28,
+              fontWeight: 800,
+              letterSpacing: '0.18em',
+              color: '#94A3B8',
+            }}
+          >
+            FAROL APAGADO
+          </div>
+
+          {/* Elemento visual dominante (regla 75/25): farol apagado frío en grande */}
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', margin: '-12px 0' }}>
+            <svg width="260" height="270" viewBox="-70 -20 140 130" style={{ transform: `translateY(${bob.toFixed(1)}px)` }}>
+              <circle cx="0" cy="38" r="56" fill="#1E293B" opacity="0.35" />
+              <DarkForestLantern lit={false} frame={frame} scale={1.75} />
+            </svg>
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONTS.serifDisplay,
+              fontSize: 72,
+              fontWeight: 800,
+              color: '#E2E8F0',
+              lineHeight: 1.04,
+              letterSpacing: '-0.02em',
+              textShadow: '0 6px 26px rgba(0,0,0,0.85)',
+            }}
+          >
+            Intacto,<br />pero vacío
+          </div>
+        </div>
+
+        {/* MITAD DERECHA: FAROL ENCENDIDO (entra en 2do tiempo con resplandor ámbar real del bosque) */}
+        <div
+          style={{
+            position: 'absolute',
+            right: 0,
+            top: 0,
+            bottom: 0,
+            width: '50%',
+            padding: '108px 84px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            background:
+              'radial-gradient(circle at 50% 48%, rgba(245,158,11,0.34) 0%, rgba(120,53,15,0.42) 48%, rgba(12,10,14,0.84) 100%)',
+            opacity: rightIn,
+            transform: `translateX(${(1 - rightIn) * 64}px)`,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONTS.subtitle,
+              fontSize: 28,
+              fontWeight: 800,
+              letterSpacing: '0.18em',
+              color: '#FDE68A',
+            }}
+          >
+            FAROL ENCENDIDO
+          </div>
+
+          {/* Elemento visual dominante: farol encendido irradiando calor */}
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', margin: '-12px 0' }}>
+            <svg width="320" height="290" viewBox="-110 -25 220 155" style={{ transform: `translateY(${(-bob).toFixed(1)}px)`, overflow: 'visible' }}>
+              <DarkForestLantern lit={true} frame={frame} scale={1.75} />
+            </svg>
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONTS.serifDisplay,
+              fontSize: 72,
+              fontWeight: 800,
+              color: '#FEF3C7',
+              lineHeight: 1.04,
+              letterSpacing: '-0.02em',
+              textShadow: '0 6px 26px rgba(0,0,0,0.85)',
+            }}
+          >
+            Visible,<br />pero libre
+          </div>
+        </div>
+
+        {/* Línea divisoria luminosa sutil que nace con la segunda mitad */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: 96,
+            bottom: 96,
+            width: 3,
+            backgroundColor: '#FDE68A',
+            boxShadow: '0 0 22px rgba(251,191,36,0.75)',
+            opacity: rightIn * 0.85,
+            transform: `scaleY(${rightIn})`,
+            transformOrigin: 'center center',
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
+
+  if (preset === 'dark_forest_chapter_card') {
+    const enter = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#070B13', justifyContent: 'center', alignItems: 'center', padding: '100px 140px' }}>
+        <DarkForestBlurredBg warmRight={0.25} />
+        <Audio src={staticFile('sfx/bell_phase.wav')} volume={0.32} />
+        <svg width="90" height="106" viewBox="-45 -12 90 96" style={{ position: 'relative', marginBottom: 18, opacity: enter }}>
+          <DarkForestLantern lit={true} frame={frame} scale={1.1} />
+        </svg>
+        <div
+          style={{
+            position: 'relative',
+            fontFamily: FONTS.serifDisplay,
+            fontSize: 88,
+            fontWeight: 700,
+            color: '#FAF6EE',
+            textAlign: 'center',
+            lineHeight: 1.06,
+            letterSpacing: '-0.02em',
+            textShadow: '0 6px 28px rgba(0,0,0,0.85)',
+            opacity: enter,
+            transform: `translateY(${(1 - enter) * 24}px)`,
+          }}
+        >
+          {accentText || 'La Regla del Bosque'}
+        </div>
+        <div style={{ position: 'relative', width: 130, height: 4, backgroundColor: '#F59E0B', marginTop: 32, transform: `scaleX(${enter})` }} />
       </AbsoluteFill>
     );
   }

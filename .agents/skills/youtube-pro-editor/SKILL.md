@@ -133,6 +133,8 @@ Elige 2 o 3 texturas en `project-brief.json` y altérnalas (evita depender solo 
 ### Lista Negra estricta (anti-IA)
 
 * **PROHIBIDO** poner etiquetas HUD en esquinas (`PARÁBOLA 01 //`, `ESCENA 02 //`, `00:07 //`) ni barritas verticales decorativas (`|`).
+* **PROHIBIDO** poner textos o badges flotantes en la esquina superior derecha (o inferior izquierda) sobre los videos de fondo B-roll: el B-roll debe verse limpio.
+* **PROHIBIDO** reciclar en bucle las mismas escenas, clips, imágenes o tarjetas de texto dentro del mismo video.
 * **PROHIBIDO** poner subtítulos dentro de cajas negras rectangulares o píldoras con borde de color: usa **subtítulos limpios sin caja** (bold blanco/crema, contorno oscuro fino y palabra activa en color acento).
 * **PROHIBIDO** usar tarjetas con `border-radius` grande, *glassmorphism*, degradados morado/azul/cian tipo SaaS, listas tipo PowerPoint o `interpolate()` lineal.
 * **OBLIGATORIO:** Física real con `spring({ damping: 12, stiffness: 240 })` para golpes rápidos y `damping: 20` para deslizamientos suaves, más capa global de grano de película (5–7%).
@@ -201,6 +203,47 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
   6. **Separadores obligatorios:** en Canal B incluir siempre las **4 placas de fase (`1/4` a `4/4`)**; en Canal A usar separadores editoriales de capítulo.
   7. **Subtítulos:** desactivados por defecto en 16:9 (`enableSubtitles: false` + `.vtt` para CC opcional en YouTube); si un episodio los activa (`true`), mantenerlos consistentes y ocultarlos solo en tarjetas con texto largo.
 
+### 5E. Preview Visual Obligatorio Pre-Render (`out/preview-qa.html`) y Aprobación Previa de Personajes
+
+**REGLA BLOQUEANTE #1 (Personajes primero):** Al iniciar **cada video nuevo**, **ANTES** de generar la voz, descargar B-roll o montar el storyboard completo, Antigravity **DEBE** diseñar primero los personajes SVG del episodio, renderizar un preview limpio de sus poses y expresiones en `out/preview/characters/` y **mostrárselo al usuario para recibir su aprobación**. No avances al resto de la producción hasta que el usuario apruebe el diseño de los personajes.
+
+**REGLA BLOQUEANTE #2 (Preview completo pre-render):** Antes de renderizar el MP4 final o disparar GitHub Actions, Antigravity **DEBE** generar un archivo de preview visual autocontenido en `out/preview-qa.html` (ejecutando `npm run preview:qa`, con capturas en `out/preview/`) para auditar el video completo antes de renderizar.
+
+El preview debe incluir obligatoriamente **3 tablas con imágenes reales incrustadas**:
+
+1. **Tabla 1: Personajes creados para el video**
+   * Renderiza vía `npx remotion still` una captura limpia de cada personaje creado para el episodio (incluyendo sus poses y expresiones principales) en `out/preview/characters/`.
+   * Columnas: **Imagen del personaje** | **Nombre / ID** | **Estilo y acabado** | **Poses/expresiones incluidas** | **Escenas donde aparece**.
+   * Si el episodio no usa personajes vectoriales (`useVectorCharacters: false`), indícalo explícitamente en esta tabla.
+2. **Tabla 2: Screenshots juntas de las escenas montadas en el video**
+   * Captura vía `npx remotion still` el punto medio de **cada escena/bloque ya montado** en Remotion (`out/preview/scenes/`) y muéstralas juntas en una tabla/grilla cronológica.
+   * Columnas: **Screenshot real** | **Timestamp y duración (s)** | **Tipo de plano (`sceneType`)** | **Texto/prop en pantalla** | **Semáforo QA**.
+   * **Alertas automáticas en rojo:** Marca en rojo cualquier fila que supere el límite de duración (`>5.5s` en B-roll o `>6.5s` en cualquier plano), repita un clip/escena/tarjeta ya usada, muestre texto cortado o tenga etiquetas flotantes arriba a la derecha sobre B-roll.
+3. **Tabla 3: Inventario visual de imágenes, memes y clips descargados (`public/`)**
+   * Muestra una miniatura real de **todos los recursos descargados** para usar en el video: imágenes para motion graphics y `editorial_cutout`, memes (`public/memes/` y `public/memes/pets/`), texturas y el primer frame de cada clip de B-roll (`ffmpeg -i clip.mp4 -vframes 1 out/preview/assets/<id>.jpg`).
+   * Columnas: **Miniatura real** | **Archivo local** | **Uso (B-roll / Imagen Motion Graphic / Meme / Pet Popup / Textura)** | **Búsqueda / Fuente y licencia** | **Escena(s) donde se usa**.
+   * **Control de coherencia y cero reciclaje:** Marca en rojo cualquier asset descargado que no coincida con lo que narra la escena, que se use más de 1 vez o que haya quedado sin usar.
+
+**Freno de seguridad:** No renderices el MP4 final ni empujes el tag `render/<episodeId>` mientras `out/preview-qa.html` tenga alertas rojas o falte la aprobación visual del usuario.
+
+### 5F. Reglas de Motion Graphics Cinematográficos (Gráficos, Curvas y Split-Screens)
+
+**PROHIBIDO** generar Motion Graphics que parezcan diapositivas de PowerPoint, Excel o Canva pegadas encima del video. Toda placa gráfica debe heredar el mismo ADN visual del episodio (paleta, iluminación, grano/viñeta y ritmo) y mantenerse en movimiento continuo (máximo 4 segundos estáticos).
+
+#### A. Gráficos y Curvas Animadas
+1. **Integración de fondo:** Prohibido usar fondos planos corporativos. Montar el gráfico sobre el escenario del episodio oscurecido y desenfocado (*blur* + viñeta) o sobre textura/grano acorde a la paleta del canal.
+2. **Trazado vivo obligatorio:** La curva o línea DEBE dibujarse progresivamente en sincronía con la voz (`stroke-dashoffset`), con un punto focal/chispa en el extremo activo y un relleno degradado suave bajo la curva.
+3. **Legibilidad móvil (1080p):**
+   * Título principal: mínimo `52–64px`, sin subtítulos explicativos largos debajo (lo que dice la voz no se duplica en texto chico).
+   * Ejes y etiquetas: mínimo `28–32px`, máximo 3 hitos claros en el eje X.
+4. **Cero colisiones:** Ninguna etiqueta puede cruzar, tocar o quedar atravesada por una curva o eje. Ubicar las etiquetas con margen mínimo de `24px` respecto a la línea o ancladas limpiamente sobre el punto final.
+
+#### B. Split-Screens y Comparativas
+1. **Regla visual 75/25 (prohibido 100% texto):** Nunca dividir la pantalla en dos rectángulos de color sólido con puro texto. Cada mitad debe contener un elemento visual dominante (silueta, objeto simbólico, ícono ilustrado o iluminación radial coherente con la historia).
+2. **Reveal en 2 tiempos:** No mostrar ambas mitades completas desde el frame 0. Primero aparece la mitad izquierda (contraste A) y, al entrar la segunda idea en el audio, se revela/desliza la mitad derecha (contraste B) con transición suave y divisor limpio.
+3. **Economía de texto:** Máximo 2 niveles de texto por lado: etiqueta corta superior (2–3 palabras, `24–28px`) + titular de impacto (máximo 2 líneas, `56–72px`). **PROHIBIDO** incluir párrafos o frases explicativas pequeñas en el pie de cada columna.
+4. **Zonas seguras:** Mantener un padding mínimo de `90px` en los bordes superior e inferior para evitar cortes o choques con subtítulos/UI.
+
 ---
 
 ## 6. Arquitectura $0 en GitHub Actions (render paralelo y almacenamiento)
@@ -218,7 +261,7 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 * [ ] ¿Se cumple la **regla 75/25** y el **balance 30/30/30** (nunca 3+ `broll_video` seguidos ni 2 pantallas de solo texto seguidas)?
 * [ ] ¿Cada clip **`broll_video`** tiene sentido literal/directo con la frase narrada en ese instante (`transcript.json`) y fue verificado visualmente (al menos 1 frame por clip, cero relleno genérico)?
 * [ ] ¿Los **subtítulos quemados** están desactivados por defecto en 16:9 (`enableSubtitles: false`, con `subtitles.vtt` listo para CC opcional en YouTube)?
-* [ ] ¿La voz TTS usa español mexicano natural varonil por defecto (**`es-MX-JorgeNeural`**, `rate` `+0%`, **sin `--pitch`**, párrafos de 2–3 oraciones, pausas reales solo en cambios de idea/acto, cadena cálida + `-14 LUFS`)?
+* [ ] ¿La voz TTS usa **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, voz masculina `Charon`, español mexicano natural con `speech_metadata`, Free Tier via `GEMINI_API_KEY` en `.env`)** — o fallback `es-MX-JorgeNeural` sin `--pitch` si no hay API key — más cadena cálida `-14 LUFS`?
 * [ ] ¿Los **Micro-SFX** (14 WAVs en `public/sfx/`) se escuchan equilibrados (`volume: 0.30–0.48`) y sincronizados con gráficos, transiciones, golpes de cámara y props?
 * [ ] ¿Se usaron videos MP4 reales de B-roll, memes en video con audio viral mostrados **íntegros** (`objectFit: 'contain'` sobre fondo difuminado oscuro, sin recortes destructivos) y `pet_meme_popup` (gatos/perros con sombreado negro en bordes y desliz suave hacia arriba)?
 * [ ] ¿Se usan solo tipografías con carácter (cero *Montserrat/Poppins/Bebas/Inter*) y fondos creativos con textura viva?
@@ -228,4 +271,5 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 * [ ] ¿Se cumplen las **reglas duras de ritmo y densidad** (`<= 4 s` placas/texto, `<= 5 s` B-roll, `<= 6 s` personaje/gráfico, **0 bloques > 6.5 s**, `bloques >= duracion / 4.2`)?
 * [ ] ¿La música es **100% libre de Content ID** (solo YouTube Audio Library, NCS, Dominio Público o CC0 — **CERO OST de videojuegos**)?
 * [ ] ¿Se generó el **contact sheet de QA** sin texto cortado ni solapamientos y se dejó listo `.github/workflows/render-video.yml`?
+* [ ] ¿Se generó y aprobó el **Preview Visual Obligatorio (`out/preview-qa.html`)** con las 3 tablas (personajes, screenshots juntas de escenas montadas e inventario de imágenes/clips descargados) sin alertas rojas?
 * [ ] ¿La locución y música sin copyright tienen *ducking* (y silencio en memes) más `out/credits.txt` generado?

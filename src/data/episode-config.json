@@ -1,43 +1,52 @@
 {
-  "episodeId": "pm01-el-peso-de-la-botella",
-  "durationSec": 566.29,
+  "episodeId": "pm02-el-bosque-oscuro",
+  "channel": "parabolas_modernas",
+  "durationSec": 599.34,
+  "defaultOutfitColor": "#233F3D",
   "actTransitions": [
-    84.46,
-    176.42,
-    262.57,
-    378.24,
-    496.54
+    68.92,
+    170.81,
+    281.69,
+    389.57,
+    491.46,
+    557.39
   ],
   "musicSegments": [
     {
-      "file": "music/pm01/01_prologue_bluedream.mp3",
+      "file": "music/pm02/01_prologue_bluedream.mp3",
       "startSec": 0.0,
-      "endSec": 84.46
+      "endSec": 99.89,
+      "volume": 0.12
     },
     {
-      "file": "music/pm01/02_ch1_morning.mp3",
-      "startSec": 84.46,
-      "endSec": 176.42
+      "file": "music/pm02/02_ch1_morning.mp3",
+      "startSec": 99.89,
+      "endSec": 199.78,
+      "volume": 0.12
     },
     {
-      "file": "music/pm01/03_ch2_musette.mp3",
-      "startSec": 176.42,
-      "endSec": 262.57
+      "file": "music/pm02/03_ch2_musette.mp3",
+      "startSec": 199.78,
+      "endSec": 299.67,
+      "volume": 0.12
     },
     {
-      "file": "music/pm01/04_ch3_lacrimosa.mp3",
-      "startSec": 262.57,
-      "endSec": 378.24
+      "file": "music/pm02/04_ch3_lacrimosa.mp3",
+      "startSec": 299.67,
+      "endSec": 399.56,
+      "volume": 0.12
     },
     {
-      "file": "music/pm01/05_ch4_betterdays.mp3",
-      "startSec": 378.24,
-      "endSec": 496.54
+      "file": "music/pm02/05_ch4_betterdays.mp3",
+      "startSec": 399.56,
+      "endSec": 499.45,
+      "volume": 0.12
     },
     {
-      "file": "music/pm01/06_epilogue_bluedream.mp3",
-      "startSec": 496.54,
-      "endSec": 566.29
+      "file": "music/pm02/06_epilogue_bluedream.mp3",
+      "startSec": 499.45,
+      "endSec": 599.34,
+      "volume": 0.12
     }
   ]
 }

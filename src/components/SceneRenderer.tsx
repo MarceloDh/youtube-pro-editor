@@ -9,6 +9,7 @@ import { HandInkedScene } from './HandInkedScene';
 import { KineticType } from './KineticType';
 import { MemeCutaway } from './MemeCutaway';
 import { NarrativeAnimationScene } from './NarrativeAnimationScene';
+import { DarkForestScene, type DarkForestSceneId } from './DarkForestScene';
 import { PetMemePopup } from './PetMemePopup';
 import { PhaseSeparator } from './PhaseSeparator';
 import {
@@ -97,13 +98,23 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
             ) : null}
 
             {block.type === 'narrative_animation' && block.narrativeScene ? (
-              <NarrativeAnimationScene
-                sceneId={block.narrativeScene}
-                cameraShot={block.cameraShot}
-                beatPhase={block.beatPhase}
-                accentText={block.accentText}
-                sfxTrigger={block.sfxTrigger}
-              />
+              block.narrativeScene.startsWith('df_') ? (
+                <DarkForestScene
+                  sceneId={block.narrativeScene as DarkForestSceneId}
+                  cameraShot={block.cameraShot}
+                  beatPhase={block.beatPhase}
+                  accentText={block.accentText}
+                  sfxTrigger={block.sfxTrigger}
+                />
+              ) : (
+                <NarrativeAnimationScene
+                  sceneId={block.narrativeScene as Exclude<typeof block.narrativeScene, DarkForestSceneId>}
+                  cameraShot={block.cameraShot}
+                  beatPhase={block.beatPhase}
+                  accentText={block.accentText}
+                  sfxTrigger={block.sfxTrigger}
+                />
+              )
             ) : null}
 
             {block.type === 'motion_graphic_visual' ? (
@@ -205,7 +216,8 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                     (block.blueprintPreset === 'cloud_vs_local' ||
                     block.blueprintPreset === 'car_vs_plane' ||
                     block.blueprintPreset === 'ad_honesty_split' ||
-                    block.blueprintPreset === 'time_vs_pain_split'
+                    block.blueprintPreset === 'time_vs_pain_split' ||
+                    block.blueprintPreset === 'armor_cost_split'
                       ? 'breathe'
                       : idx % 3 === 0
                         ? 'pan'

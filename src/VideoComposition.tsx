@@ -3,6 +3,7 @@ import { AbsoluteFill, useVideoConfig } from 'remotion';
 import { AudioMix, type MusicSegment } from './components/AudioMix';
 import { CleanSubtitles } from './components/CleanSubtitles';
 import { FilmGrain } from './components/FilmGrain';
+import { SceneRenderer } from './components/SceneRenderer';
 import { Scene01_Hook } from './scenes/Scene01_Hook';
 import { Scene02_Minute1 } from './scenes/Scene02_Minute1';
 import { Scene03_Hour1Physics } from './scenes/Scene03_Hour1Physics';
@@ -34,9 +35,19 @@ const transcript = transcriptJson as TranscriptData;
 const manifest = assetsManifestJson as AssetsManifest;
 const episodeConfig = episodeConfigJson as EpisodeConfig;
 
+const LEGACY_SCENES = new Set([
+  'Scene01_Hook',
+  'Scene02_Minute1',
+  'Scene03_Hour1Physics',
+  'Scene04_Day1Alarm',
+  'Scene05_Week1Society',
+  'Scene06_SportsAndEnding',
+]);
+
 export const VideoComposition: React.FC = () => {
   useVideoConfig();
   const byScene = (name: string) => storyboard.blocks.filter((b) => b.scene === name);
+  const customBlocks = storyboard.blocks.filter((b) => !LEGACY_SCENES.has(b.scene));
 
   return (
     <AbsoluteFill style={{ backgroundColor: brief.palette.bg }}>
@@ -46,6 +57,9 @@ export const VideoComposition: React.FC = () => {
       <Scene04_Day1Alarm brief={brief} blocks={byScene('Scene04_Day1Alarm')} manifest={manifest} />
       <Scene05_Week1Society brief={brief} blocks={byScene('Scene05_Week1Society')} manifest={manifest} />
       <Scene06_SportsAndEnding brief={brief} blocks={byScene('Scene06_SportsAndEnding')} manifest={manifest} />
+      {customBlocks.length > 0 ? (
+        <SceneRenderer brief={brief} blocks={customBlocks} manifest={manifest} />
+      ) : null}
 
       {/* Subtítulos limpios adaptativos únicamente si enableSubtitles === true */}
       {brief.enableSubtitles === true ? (

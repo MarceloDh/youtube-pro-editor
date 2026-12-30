@@ -2,6 +2,7 @@ import type { CharacterAction } from './components/HandInkedCharacter';
 import type { BlueprintPreset } from './components/BlueprintPhysicsGraphic';
 import type { HandInkedBgVariant, PropPreset, SceneFraming } from './components/HandInkedScene';
 import type { NarrativeSceneId } from './components/NarrativeAnimationScene';
+import type { DarkForestSceneId } from './components/DarkForestScene';
 
 export type VideoFormat = '16:9' | '9:16';
 
@@ -44,7 +45,7 @@ export interface ProjectBrief {
   /** Subtítulos quemados (desactivados por defecto en 16:9 largos) */
   enableSubtitles?: boolean;
   tts: {
-    engine: 'edge-tts' | 'piper' | 'kokoro' | 'elevenlabs';
+    engine: 'edge-tts' | 'piper' | 'kokoro' | 'elevenlabs' | 'gemini-tts';
     voice: string;
     rate: string;
   };
@@ -114,7 +115,7 @@ export interface StoryboardBlock {
   handle?: string;
   note?: string;
   /** Animación narrativa literal tipo serie (Canal A: Parábolas Modernas) */
-  narrativeScene?: NarrativeSceneId;
+  narrativeScene?: NarrativeSceneId | DarkForestSceneId;
   cameraShot?: 'wide' | 'medium' | 'closeup';
   beatPhase?: 'start' | 'mid' | 'climax';
   sfxTrigger?: string;

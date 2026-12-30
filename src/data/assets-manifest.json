@@ -1,67 +1,56 @@
 {
-  "generatedAt": "2026-12-27T02:22:55.393Z",
+  "generatedAt": "2026-12-30T05:44:26.095Z",
   "voiceover": "audio/voiceover.mp3",
   "broll": {
-    "pm01_tired_man": "broll/pm01_tired_man.mp4",
-    "pm01_rain_window": "broll/pm01_rain_window.mp4",
-    "pm01_wood_workshop": "broll/pm01_wood_workshop.mp4",
-    "pm01_wood_hands": "broll/pm01_wood_hands.mp4",
-    "pm01_elder_artisan": "broll/pm01_elder_artisan.mp4",
-    "pm01_water_pour": "broll/pm01_water_pour.mp4",
-    "pm01_clock_tick": "broll/pm01_clock_tick.mp4",
-    "pm01_hourglass_time": "broll/pm01_hourglass_time.mp4",
-    "pm01_hands_rest": "broll/pm01_hands_rest.mp4",
-    "pm01_tea_warm": "broll/pm01_tea_warm.mp4",
-    "pm01_notebook_pen": "broll/pm01_notebook_pen.mp4",
-    "pm01_window_light": "broll/pm01_window_light.mp4",
-    "pm01_dawn_sky": "broll/pm01_dawn_sky.mp4",
-    "pm01_breathe_peace": "broll/pm01_breathe_peace.mp4",
-    "pm01_water_drop": "broll/pm01_water_drop.mp4",
-    "pm01_walking_calm": "broll/pm01_walking_calm.mp4",
-    "pm01_forest_peace": "broll/pm01_forest_peace.mp4",
-    "pm01_laptop_work": "broll/pm01_laptop_work.mp4",
-    "pm01_window_rain": "broll/pm01_window_rain.mp4",
-    "pm01_storm_sky": "broll/pm01_storm_sky.mp4",
-    "pm01_city_night": "broll/pm01_city_night.mp4",
-    "pm01_coffee_steam": "broll/pm01_coffee_steam.mp4",
-    "pm01_book_pages": "broll/pm01_book_pages.mp4",
-    "pm01_candle_warm": "broll/pm01_candle_warm.mp4",
-    "pm01_sunset_calm": "broll/pm01_sunset_calm.mp4",
-    "pm01_ocean_calm": "broll/pm01_ocean_calm.mp4",
-    "pm01_traffic_night": "broll/pm01_traffic_night.mp4",
-    "pm01_street_walk": "broll/pm01_street_walk.mp4",
-    "pm01_rain_extra": "broll/pm01_rain_extra.mp4",
-    "pm01_wood_extra": "broll/pm01_wood_extra.mp4"
+    "pm02_night_woods": "broll/pm02_night_woods.mp4",
+    "pm02_moon_sky": "broll/pm02_moon_sky.mp4",
+    "pm02_alone_bench": "broll/pm02_alone_bench.mp4",
+    "pm02_footprints_walk": "broll/pm02_footprints_walk.mp4",
+    "pm02_rain_leaves": "broll/pm02_rain_leaves.mp4",
+    "pm02_mist_trees": "broll/pm02_mist_trees.mp4",
+    "pm02_footprints_walk_2": "broll/pm02_footprints_walk_2.mp4",
+    "pm02_rain_leaves_2": "broll/pm02_rain_leaves_2.mp4",
+    "pm02_phone_night": "broll/pm02_phone_night.mp4",
+    "pm02_alone_bench_2": "broll/pm02_alone_bench_2.mp4",
+    "pm02_candle_dark": "broll/pm02_candle_dark.mp4",
+    "pm02_match_flame": "broll/pm02_match_flame.mp4",
+    "pm02_candle_dark_2": "broll/pm02_candle_dark_2.mp4",
+    "pm02_sunlight_trees": "broll/pm02_sunlight_trees.mp4",
+    "pm02_sunlight_trees_2": "broll/pm02_sunlight_trees_2.mp4",
+    "pm02_sunlight_trees_3": "broll/pm02_sunlight_trees_3.mp4",
+    "pm02_sunrise_woods": "broll/pm02_sunrise_woods.mp4",
+    "pm02_sunrise_woods_2": "broll/pm02_sunrise_woods_2.mp4",
+    "pm02_sunrise_woods_3": "broll/pm02_sunrise_woods_3.mp4"
   },
   "music": [
     {
-      "file": "music/pm01/01_prologue_bluedream.mp3",
-      "mood": "parabolas_modernas",
+      "file": "music/pm02/01_prologue_bluedream.mp3",
+      "mood": "prologue_mystery",
       "credit": "Cheel - Blue Dream (YouTube Audio Library)"
     },
     {
-      "file": "music/pm01/02_ch1_morning.mp3",
-      "mood": "parabolas_modernas",
-      "credit": "Edvard Grieg - Morning Mood (Dominio público)"
+      "file": "music/pm02/02_ch1_morning.mp3",
+      "mood": "forest_journey",
+      "credit": "Edvard Grieg - Morning Mood (Public Domain)"
     },
     {
-      "file": "music/pm01/03_ch2_musette.mp3",
-      "mood": "parabolas_modernas",
-      "credit": "Traditionnel musette (Dominio público)"
+      "file": "music/pm02/03_ch2_musette.mp3",
+      "mood": "night_tension",
+      "credit": "Traditionnel Musette (Public Domain)"
     },
     {
-      "file": "music/pm01/04_ch3_lacrimosa.mp3",
-      "mood": "parabolas_modernas",
-      "credit": "W. A. Mozart - Lacrimosa (Dominio público)"
+      "file": "music/pm02/04_ch3_lacrimosa.mp3",
+      "mood": "inner_conflict",
+      "credit": "W.A. Mozart - Lacrimosa (Public Domain)"
     },
     {
-      "file": "music/pm01/05_ch4_betterdays.mp3",
-      "mood": "parabolas_modernas",
-      "credit": "LAKEY INSPIRED - Better Days (CC / crédito requerido)"
+      "file": "music/pm02/05_ch4_betterdays.mp3",
+      "mood": "lantern_hope",
+      "credit": "LAKEY INSPIRED - Better Days (CC)"
     },
     {
-      "file": "music/pm01/06_epilogue_bluedream.mp3",
-      "mood": "parabolas_modernas",
+      "file": "music/pm02/06_epilogue_bluedream.mp3",
+      "mood": "dawn_peace",
       "credit": "Cheel - Blue Dream (YouTube Audio Library)"
     }
   ],

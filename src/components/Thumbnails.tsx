@@ -1,7 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { HandInkedCharacter } from './HandInkedCharacter';
-import { StudioHeroHand, StudioWaterBottle } from './StudioSvgRig';
 import { FilmGrain } from './FilmGrain';
 import { FONTS } from '../fonts';
 
@@ -317,102 +316,325 @@ export const ThumbEp02: React.FC = () => (
   </AbsoluteFill>
 );
 
-export const ThumbPm01: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: '#1C1917', overflow: 'hidden' }}>
-    {/* Foto real de taller de carpintería Mixkit (CERO imágenes generadas por IA) */}
+export const ThumbPm01A: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#0E0C0A', overflow: 'hidden' }}>
     <Img
-      src={staticFile('thumbs/pm01_workshop.jpg')}
+      src={staticFile('thumbs/pm01_tired_man.jpg')}
       style={{
         width: '100%',
         height: '100%',
         objectFit: 'cover',
-        filter: 'brightness(0.54) contrast(1.16) saturate(0.92)',
-        transform: 'scale(1.06)',
+        objectPosition: 'center center',
+        filter: 'brightness(0.76) contrast(1.2) saturate(0.78)',
+        transform: 'scale(1.1) translateX(76px)',
+      }}
+    />
+    {/* Viñeta cinematográfica suave (lado izquierdo oscuro para lectura perfecta en móvil) */}
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(90deg, rgba(12,10,8,0.95) 0%, rgba(12,10,8,0.78) 40%, rgba(12,10,8,0.22) 72%, rgba(180,83,9,0.16) 100%)',
       }}
     />
     <AbsoluteFill
       style={{
         background:
-          'linear-gradient(90deg, rgba(20,16,13,0.92) 0%, rgba(20,16,13,0.72) 52%, rgba(180,83,9,0.28) 100%)',
+          'radial-gradient(circle at 82% 28%, rgba(251,191,36,0.22) 0%, rgba(0,0,0,0) 52%)',
       }}
     />
-    {/* Mano + botella 100% en código SVG estilo sticker editorial (entra desde la derecha, texto despejado) */}
-    <svg
-      width="1280"
-      height="720"
-      viewBox="0 0 1280 720"
-      style={{ position: 'absolute', inset: 0, filter: STICKER }}
-    >
-      <g transform="translate(952 404) rotate(8) scale(-1.18 1.18)">
-        <StudioHeroHand
-          x={0}
-          y={0}
-          scale={1}
-          grip={0.92}
-          role="elder"
-          mode="hold"
-          betweenProp={
-            <g transform="scale(-1 1)">
-              <StudioWaterBottle
-                x={-8}
-                y={-82}
-                scale={1.82}
-                rotation={-5}
-                sloshPhase={0.9}
-                sloshAmp={9}
-                labelOffsetY={-22}
-              />
-            </g>
-          }
-        />
-      </g>
-    </svg>
-    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 68px', maxWidth: 800 }}>
-      <div
-        style={{
-          display: 'inline-block',
-          alignSelf: 'flex-start',
-          backgroundColor: '#D97706',
-          border: '6px solid #18181B',
-          boxShadow: '7px 7px 0 #18181B',
-          color: '#FFFDF8',
-          fontFamily: FONTS.display,
-          fontSize: 38,
-          fontWeight: 800,
-          padding: '8px 24px',
-          marginBottom: 20,
-          transform: 'rotate(-2deg)',
-        }}
-      >
-        PARÁBOLA • ANSIEDAD
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 74px', maxWidth: 740 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 22 }}>
+        <div style={{ width: 42, height: 4, backgroundColor: '#F59E0B' }} />
+        <div
+          style={{
+            fontFamily: FONTS.subtitle,
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: '0.2em',
+            color: '#FCD34D',
+            textTransform: 'uppercase',
+          }}
+        >
+          Parábola sobre la ansiedad
+        </div>
       </div>
       <div
         style={{
           fontFamily: FONTS.serifDisplay,
-          fontSize: 112,
+          fontSize: 122,
           fontWeight: 800,
           color: '#FAF6EE',
           lineHeight: 0.94,
           letterSpacing: '-0.03em',
-          ...TEXT_STROKE,
+          textShadow: '0 8px 34px rgba(0,0,0,0.75)',
         }}
       >
-        SUÉLTALA
+        ¿Por qué
       </div>
       <div
         style={{
           fontFamily: FONTS.serifDisplay,
-          fontSize: 102,
+          fontSize: 122,
           fontWeight: 800,
-          color: '#FACC15',
-          lineHeight: 0.98,
+          fontStyle: 'italic',
+          color: '#FBBF24',
+          lineHeight: 1.0,
           letterSpacing: '-0.03em',
-          ...TEXT_STROKE,
+          textShadow: '0 8px 34px rgba(0,0,0,0.78)',
         }}
       >
-        ESTA NOCHE
+        pesa tanto?
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifBody,
+          fontSize: 34,
+          fontWeight: 500,
+          color: 'rgba(250,246,238,0.82)',
+          marginTop: 26,
+          letterSpacing: '-0.01em',
+          textShadow: '0 4px 18px rgba(0,0,0,0.8)',
+        }}
+      >
+        500 gramos que no puedes soltar
       </div>
     </AbsoluteFill>
     <FilmGrain opacity={0.05} />
   </AbsoluteFill>
 );
+
+export const ThumbPm01B: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#0E0C0A', overflow: 'hidden' }}>
+    {/* Lado izquierdo: agotamiento frío (1 DÍA) */}
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        clipPath: 'polygon(0 0, 54% 0, 46% 100%, 0 100%)',
+        overflow: 'hidden',
+      }}
+    >
+      <Img
+        src={staticFile('thumbs/pm01_tired_man.jpg')}
+        style={{
+          position: 'absolute',
+          left: -300,
+          top: 0,
+          width: 1180,
+          height: 720,
+          objectFit: 'cover',
+          objectPosition: 'right center',
+          filter: 'brightness(0.76) contrast(1.22) saturate(0.28)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(180deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.18) 45%, rgba(12,10,8,0.86) 100%)',
+        }}
+      />
+    </div>
+
+    {/* Lado derecho: paz cálida (1 MIN) */}
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        clipPath: 'polygon(54% 0, 100% 0, 100% 100%, 46% 100%)',
+        overflow: 'hidden',
+      }}
+    >
+      <Img
+        src={staticFile('thumbs/pm01_hands_rest.jpg')}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'center center',
+          filter: 'brightness(0.84) contrast(1.18) saturate(1.18)',
+          transform: 'scale(1.14) translateX(130px)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(180deg, rgba(120,53,15,0.28) 0%, rgba(0,0,0,0.06) 45%, rgba(28,18,8,0.82) 100%)',
+        }}
+      />
+    </div>
+
+    {/* Línea divisoria diagonal editorial fina */}
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ position: 'absolute', inset: 0 }}>
+      <line x1="691" y1="0" x2="589" y2="720" stroke="#FAF6EE" strokeWidth="5" opacity="0.92" />
+    </svg>
+
+    {/* Etiqueta y texto izquierdo */}
+    <div style={{ position: 'absolute', left: 56, bottom: 64, maxWidth: 480 }}>
+      <div
+        style={{
+          fontFamily: FONTS.subtitle,
+          fontSize: 28,
+          fontWeight: 800,
+          letterSpacing: '0.16em',
+          color: '#FCA5A5',
+          marginBottom: 8,
+          textShadow: '0 3px 16px rgba(0,0,0,0.85)',
+        }}
+      >
+        1 DÍA
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 96,
+          fontWeight: 800,
+          color: '#FAF6EE',
+          lineHeight: 0.94,
+          letterSpacing: '-0.03em',
+          textShadow: '0 6px 26px rgba(0,0,0,0.85)',
+        }}
+      >
+        Te rompe
+      </div>
+    </div>
+
+    {/* Etiqueta y texto derecho */}
+    <div style={{ position: 'absolute', right: 56, bottom: 64, textAlign: 'right', maxWidth: 480 }}>
+      <div
+        style={{
+          fontFamily: FONTS.subtitle,
+          fontSize: 28,
+          fontWeight: 800,
+          letterSpacing: '0.16em',
+          color: '#FDE68A',
+          marginBottom: 8,
+          textShadow: '0 3px 16px rgba(0,0,0,0.85)',
+        }}
+      >
+        1 MINUTO
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 96,
+          fontWeight: 800,
+          color: '#FEF3C7',
+          lineHeight: 0.94,
+          letterSpacing: '-0.03em',
+          textShadow: '0 6px 26px rgba(0,0,0,0.85)',
+        }}
+      >
+        No pesa
+      </div>
+    </div>
+
+    {/* Pequeño sello central superior minimalista */}
+    <div
+      style={{
+        position: 'absolute',
+        top: 44,
+        left: '50%',
+        transform: 'translateX(-50%)',
+        padding: '10px 26px',
+        backgroundColor: 'rgba(12,10,8,0.82)',
+        border: '1.5px solid rgba(250,246,238,0.45)',
+        borderRadius: 999,
+        fontFamily: FONTS.subtitle,
+        fontSize: 22,
+        fontWeight: 700,
+        letterSpacing: '0.18em',
+        color: '#FAF6EE',
+      }}
+    >
+      MISMA BOTELLA • 500 g
+    </div>
+    <FilmGrain opacity={0.05} />
+  </AbsoluteFill>
+);
+
+export const ThumbPm01C: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#090807', overflow: 'hidden' }}>
+    {/* Reloj de arena real con tinte ámbar cálido sutil a la derecha */}
+    <div
+      style={{
+        position: 'absolute',
+        right: -120,
+        top: 0,
+        width: 1080,
+        height: 720,
+        overflow: 'hidden',
+      }}
+    >
+      <Img
+        src={staticFile('thumbs/pm01_hourglass_time.jpg')}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          filter: 'brightness(1.06) contrast(1.26) sepia(0.32) saturate(1.32)',
+        }}
+      />
+    </div>
+    {/* Resplandor ámbar suave detrás del reloj */}
+    <AbsoluteFill
+      style={{
+        background:
+          'radial-gradient(circle at 75% 50%, rgba(217,119,6,0.22) 0%, rgba(0,0,0,0) 48%)',
+      }}
+    />
+    {/* Difusión editorial limpia a negro mate a la izquierda */}
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(90deg, #090807 0%, #090807 34%, rgba(9,8,7,0.85) 52%, rgba(9,8,7,0.0) 76%)',
+      }}
+    />
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 82px', maxWidth: 760 }}>
+      <div
+        style={{
+          fontFamily: FONTS.subtitle,
+          fontSize: 22,
+          fontWeight: 700,
+          letterSpacing: '0.26em',
+          color: '#D6B588',
+          marginBottom: 24,
+        }}
+      >
+        500 GRAMOS • PARÁBOLA
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 118,
+          fontWeight: 800,
+          color: '#FAF6EE',
+          lineHeight: 0.96,
+          letterSpacing: '-0.03em',
+        }}
+      >
+        Suéltala
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 112,
+          fontWeight: 700,
+          fontStyle: 'italic',
+          color: '#F59E0B',
+          lineHeight: 1.0,
+          letterSpacing: '-0.03em',
+        }}
+      >
+        esta noche.
+      </div>
+      <div style={{ width: 92, height: 3, backgroundColor: '#F59E0B', marginTop: 30, opacity: 0.9 }} />
+    </AbsoluteFill>
+    <FilmGrain opacity={0.04} />
+  </AbsoluteFill>
+);
+
+export const ThumbPm01: React.FC = ThumbPm01A;

@@ -1,28 +1,39 @@
 {
-  "episodeId": "pm01-el-peso-de-la-botella",
-  "title": "El Peso de la Botella — La parábola del carpintero sobre la ansiedad",
+  "episodeId": "pm02-el-bosque-oscuro",
   "channel": "parabolas_modernas",
+  "title": "La Parábola del Bosque Oscuro: Por qué nos da tanto miedo mostrarnos tal como somos",
   "format": "16:9",
   "fps": 30,
-  "tone": "reflexivo",
-  "palette": {
-    "bg": "#F5EFE4",
-    "ink": "#1C1917",
-    "accent": "#B45309"
-  },
+  "targetDurationSec": 480,
+  "allowMemes": false,
+  "enableSubtitles": false,
+  "useVectorCharacters": true,
+  "tone": "reflexivo, cinematográfico, fábula moderna de tensión y alivio",
   "backgroundTheme": ["boiling_paper", "halftone"],
   "fontPairing": {
     "display": "Fraunces",
     "handwritten": "Caveat",
     "subtitle": "Newsreader"
   },
-  "allowMemes": false,
-  "useVectorCharacters": true,
-  "enableSubtitles": false,
-  "tts": {
-    "engine": "edge-tts",
-    "voice": "es-MX-JorgeNeural",
-    "rate": "+0%"
+  "musicMood": "cinematic atmospheric piano and strings, warm melancholic to hopeful",
+  "palette": {
+    "bg": "#0F1724",
+    "ink": "#FAF6EE",
+    "accent": "#F59E0B",
+    "muted": "#94A3B8"
   },
-  "musicMood": "parabolas_modernas"
+  "fonts": {
+    "display": "Fraunces",
+    "body": "Newsreader",
+    "accent": "Caveat"
+  },
+  "tts": {
+    "engine": "gemini-tts",
+    "provider": "gemini",
+    "geminiModel": "gemini-3.8-flash-tts",
+    "geminiVoice": "Charon",
+    "voice": "es-CL-LorenzoNeural",
+    "rate": "+0%",
+    "style": "Warm, deep, natural Chilean Spanish male narrator from Santiago, Chile. Authentic subtle Chilean cadence and pronunciation, calm cinematic documentary storytelling tone, intimate and thoughtful, never exaggerated slang, clear articulation, studio condenser microphone warmth."
+  }
 }

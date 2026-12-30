@@ -13,7 +13,8 @@
     "fetch:music": "node scripts/fetch-music.mjs",
     "fetch:memes": "node scripts/fetch-memes.mjs",
     "assets:all": "npm run voice && npm run fetch:broll && npm run fetch:music && npm run fetch:memes",
-    "validate:storyboard": "node scripts/validate-storyboard.mjs"
+    "validate:storyboard": "node scripts/validate-storyboard.mjs",
+    "preview:qa": "node scripts/generate-preview-qa.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.290",

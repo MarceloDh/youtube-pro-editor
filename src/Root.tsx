@@ -1,7 +1,8 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { VideoComposition } from './VideoComposition';
-import { ThumbEp02, ThumbEp03, ThumbEp04, ThumbPm01 } from './components/Thumbnails';
+import { ThumbEp02, ThumbEp03, ThumbEp04, ThumbPm01, ThumbPm01A, ThumbPm01B, ThumbPm01C } from './components/Thumbnails';
+import { DarkForestCharacterPreview } from './components/DarkForestCharacters';
 import briefJson from './data/project-brief.json';
 import storyboardJson from './data/storyboard.json';
 import transcriptJson from './data/transcript.json';
@@ -38,6 +39,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ThumbEp03" component={ThumbEp03} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbEp02" component={ThumbEp02} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm01" component={ThumbPm01} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="ThumbPm01A" component={ThumbPm01A} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="ThumbPm01B" component={ThumbPm01B} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="ThumbPm01C" component={ThumbPm01C} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="DarkForestCharacterPreview" component={DarkForestCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
     </>
   );
 };
