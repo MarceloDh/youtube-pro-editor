@@ -127,13 +127,71 @@ if (brief.useVectorCharacters === false || vectorBlocks.length === 0) {
   const hasTimeGiver = blocks.some(
     (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('tg_')
   );
+  const hasHotel = blocks.some(
+    (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('h_')
+  );
   const hasNarrative = blocks.some(
     (b) =>
       b.type === 'narrative_animation' &&
       !String(b.narrativeScene || '').startsWith('df_') &&
-      !String(b.narrativeScene || '').startsWith('tg_')
+      !String(b.narrativeScene || '').startsWith('tg_') &&
+      !String(b.narrativeScene || '').startsWith('h_')
   );
   const hasHandInked = blocks.some((b) => b.type === 'vector_character_scene');
+
+  if (hasHotel) {
+    const sheetOut = path.join(charsDir, 'pm04_characters_sheet.jpg');
+    renderStill('HotelCharacterPreview', 24, sheetOut);
+    const julianScenes = blocks
+      .filter((b) => String(b.narrativeScene || '').startsWith('h_'))
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+    const conciergeScenes = blocks
+      .filter((b) =>
+        [
+          'h_pro_lobby_two_keys',
+          'h_ch1_concierge_presents_101',
+          'h_ch1_concierge_whisper',
+          'h_ch4_concierge_threshold',
+          'h_ch4_concierge_hangs_key',
+        ].includes(b.narrativeScene)
+      )
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+    const elenaScenes = blocks
+      .filter((b) =>
+        [
+          'h_ch1_elena_fireplace',
+          'h_ch1_elena_peace_closeup',
+          'h_ch2_one_foot_outside',
+          'h_ch4_elena_exits_101',
+          'h_ch4_elena_rested_smile',
+          'h_epi_imperfect_warm_room',
+          'h_epi_dawn_hotel_peace',
+        ].includes(b.narrativeScene)
+      )
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+
+    characterRows.push({
+      img: './preview/characters/pm04_characters_sheet.jpg',
+      name: 'Julián (Protagonista) — HotelCharacter (role="julian")',
+      style: 'Art-Deco Noir SVG · brazos articulados sin huecos · manos anatómicas orgánicas · gabardina + maletín',
+      poses: 'tired, curious, greedy, anxious, empty, peaceful, smile',
+      scenes: julianScenes.slice(0, 10).join(', ') + (julianScenes.length > 10 ? ` (+${julianScenes.length - 10} más)` : ''),
+    });
+    characterRows.push({
+      img: './preview/characters/pm04_characters_sheet.jpg',
+      name: 'El Recepcionista — HotelCharacter (role="concierge")',
+      style: 'Uniforme burdeos doble botonadura dorada · gorro pillbox · guantes blancos · llave maestra',
+      poses: 'sly, smile · ofreciendo llave 101, soltando llave maestra, umbral del piso 100',
+      scenes: conciergeScenes.join(', '),
+    });
+    characterRows.push({
+      img: './preview/characters/pm04_characters_sheet.jpg',
+      name: 'Elena (Habitación 101) — HotelCharacter (role="elena")',
+      style: 'Chal verde petróleo · suéter crema · moño bajo · expresión serena',
+      poses: 'peaceful, smile, tired · chimenea cálida, saliendo descansada del piso 1',
+      scenes: elenaScenes.join(', '),
+    });
+  }
 
   if (hasTimeGiver) {
     const sheetOut = path.join(charsDir, 'pm03_characters_sheet.jpg');
@@ -366,7 +424,7 @@ for (let i = 0; i < blocks.length; i++) {
   if (b.type === 'broll_video' && dur > 5.5) {
     alerts.push(`B-roll > 5.5s (${dur}s)`);
   }
-  if (b.blueprintPreset !== 'tg_outro_endscreen' && dur > 6.5) {
+  if (b.blueprintPreset !== 'tg_outro_endscreen' && b.blueprintPreset !== 'h_outro_endscreen' && dur > 6.5) {
     alerts.push(`Duración > 6.5s (${dur}s)`);
   }
   if (b.type === 'broll_video' && (b.accentText || b.headline)) {

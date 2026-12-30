@@ -4,6 +4,8 @@ import { HandInkedCharacter } from './HandInkedCharacter';
 import { DarkForestCharacter, DarkForestLantern } from './DarkForestCharacters';
 import { PocketWatchProp, TimeCoinProp, TimeGiverCharacter } from './TimeGiverCharacters';
 import { ClockTownBackdrop } from './TimeGiverShared';
+import { HotelCharacter, OrnateMasterKey } from './HotelCharacters';
+import { HotelCorridorBackdrop, HotelLobbyBackdrop } from './HotelBackdrops';
 import { FilmGrain } from './FilmGrain';
 import { FONTS } from '../fonts';
 
@@ -971,7 +973,6 @@ export const ThumbPm03A: React.FC = () => (
           rightArm={{ shoulder: -54, elbow: -20 }}
           noFloorShadow
         />
-        <TimeCoinProp x={575} y={445} scale={3.6} frame={18} />
       </g>
     </svg>
 
@@ -1087,5 +1088,179 @@ export const ThumbPm03B: React.FC = () => (
       </div>
     </AbsoluteFill>
     <FilmGrain opacity={0.06} />
+  </AbsoluteFill>
+);
+
+// ============================================================
+// MINIATURAS A/B PARA PM04 — EL HOTEL DE LAS MIL PUERTAS (BRRUMARIO)
+// (100% código SVG Art-Deco Noir, CERO imágenes IA)
+// ============================================================
+
+/** pm04 Miniatura A (Brrumario): El Recepcionista ofrece la Llave Maestra brillante a Julián — "¿CUÁL ELIGES?" */
+export const ThumbPm04A: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#0A0D16', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp4a-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="3" seed={17} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <radialGradient id="tp4a-glow" cx="50%" cy="54%" r="36%">
+          <stop offset="0%" stopColor="#FBBF24" stopOpacity="0.48" />
+          <stop offset="55%" stopColor="#D97706" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#0A0D16" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g transform="scale(0.667)">
+        <HotelLobbyBackdrop frame={18} warmGlow={0.85} showReceptionDesk={false} />
+      </g>
+      <rect x="0" y="0" width="1280" height="720" fill="url(#tp4a-glow)" />
+
+      <g filter="url(#tp4a-ink)">
+        {/* Julián tentado a la izquierda mirando la llave maestra */}
+        <HotelCharacter
+          role="julian"
+          x={280}
+          y={790}
+          scale={2.6}
+          facing={1}
+          expression="greedy"
+          frame={18}
+          lean={5}
+          lookX={0.7}
+          holdSatchel
+          rightArm={{ shoulder: -54, elbow: -26 }}
+          noFloorShadow
+        />
+        {/* El Recepcionista a la derecha con sonrisa sutil ofreciendo la llave */}
+        <HotelCharacter
+          role="concierge"
+          x={1010}
+          y={786}
+          scale={2.56}
+          facing={-1}
+          expression="sly"
+          frame={18}
+          lean={-3}
+          lookX={-0.6}
+          rightArm={{ shoulder: -62, elbow: -18 }}
+          noFloorShadow
+        />
+        {/* Llave Maestra Dorada enorme brillando en el centro entre ambos */}
+        <OrnateMasterKey x={645} y={470} scale={4.6} rotation={-18} frame={18} />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background: 'linear-gradient(180deg, rgba(6,8,14,0.92) 0%, rgba(6,8,14,0.38) 32%, rgba(0,0,0,0) 62%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <div
+      style={{
+        position: 'absolute',
+        top: 30,
+        left: 44,
+        right: 44,
+        textAlign: 'center',
+        fontFamily: FONTS.serifDisplay,
+        fontSize: 108,
+        fontWeight: 800,
+        color: '#FAF6EE',
+        lineHeight: 0.94,
+        letterSpacing: '-0.03em',
+        textShadow: '0 10px 36px rgba(0,0,0,0.96)',
+      }}
+    >
+      ¿CUÁL <span style={{ color: '#FBBF24', fontStyle: 'italic' }}>ELIGES?</span>
+    </div>
+    <FilmGrain opacity={0.055} />
+  </AbsoluteFill>
+);
+
+/** pm04 Miniatura B (Brrumario): Julián agotado en el pasillo infinito de mil puertas — "NUNCA ES SUFICIENTE" */
+export const ThumbPm04B: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#090C14', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp4b-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="3" seed={29} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g transform="translate(220 0) scale(0.667)">
+        <HotelCorridorBackdrop frame={20} floorLabel="" warmth={0.95} />
+      </g>
+      <circle cx="860" cy="360" r="240" fill="#F59E0B" opacity="0.22" />
+
+      <g filter="url(#tp4b-ink)">
+        {/* Julián exhausto de espaldas/tres cuartos en el pasillo infinito con la llave dorada */}
+        <HotelCharacter
+          role="julian"
+          x={905}
+          y={738}
+          scale={2.28}
+          facing={-1}
+          expression="empty"
+          frame={20}
+          lean={6}
+          holdSatchel
+          rightArm={{ shoulder: -52, elbow: -20 }}
+          noFloorShadow
+        />
+        <OrnateMasterKey x={755} y={495} scale={3.1} rotation={12} frame={20} />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background: 'linear-gradient(90deg, rgba(6,9,16,0.96) 0%, rgba(6,9,16,0.82) 45%, rgba(6,9,16,0.12) 74%, rgba(0,0,0,0) 100%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 62px', maxWidth: 690 }}>
+      <div
+        style={{
+          fontFamily: FONTS.subtitle,
+          fontSize: 24,
+          fontWeight: 700,
+          letterSpacing: '0.2em',
+          color: '#D99B26',
+          textTransform: 'uppercase',
+          marginBottom: 16,
+        }}
+      >
+        MIL PUERTAS · BRRUMARIO
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 102,
+          fontWeight: 800,
+          color: '#FAF6EE',
+          lineHeight: 0.94,
+          letterSpacing: '-0.03em',
+          textShadow: '0 10px 36px rgba(0,0,0,0.95)',
+        }}
+      >
+        NUNCA ES
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 96,
+          fontWeight: 800,
+          fontStyle: 'italic',
+          color: '#FDE68A',
+          lineHeight: 1.0,
+          letterSpacing: '-0.03em',
+          textShadow: '0 10px 36px rgba(0,0,0,0.95)',
+        }}
+      >
+        SUFICIENTE
+      </div>
+    </AbsoluteFill>
+    <FilmGrain opacity={0.055} />
   </AbsoluteFill>
 );

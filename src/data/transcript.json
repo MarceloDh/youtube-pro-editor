@@ -1,4451 +1,3861 @@
 {
   "language": "es",
-  "durationSec": 352.45,
+  "durationSec": 311.39,
   "words": [
     {
       "word": "Imagina",
       "start": 0,
-      "end": 0.541
-    },
-    {
-      "word": "un",
-      "start": 0.541,
-      "end": 0.695
-    },
-    {
-      "word": "pueblo",
-      "start": 0.695,
-      "end": 1.159
-    },
-    {
-      "word": "empedrado",
-      "start": 1.159,
-      "end": 1.854
-    },
-    {
-      "word": "donde",
-      "start": 1.854,
-      "end": 2.241
-    },
-    {
-      "word": "nadie",
-      "start": 2.241,
-      "end": 2.627
-    },
-    {
-      "word": "carga",
-      "start": 2.627,
-      "end": 3.013
-    },
-    {
-      "word": "billetera,",
-      "start": 3.013,
-      "end": 3.879
-    },
-    {
-      "word": "porque",
-      "start": 3.879,
-      "end": 4.342
-    },
-    {
-      "word": "la",
-      "start": 4.342,
-      "end": 4.497
-    },
-    {
-      "word": "única",
-      "start": 4.497,
-      "end": 4.883
-    },
-    {
-      "word": "moneda",
-      "start": 4.883,
-      "end": 5.347
+      "end": 0.56
     },
     {
       "word": "que",
-      "start": 5.347,
-      "end": 5.579
+      "start": 0.56,
+      "end": 0.8
     },
     {
-      "word": "vale",
-      "start": 5.579,
-      "end": 5.888
-    },
-    {
-      "word": "de",
-      "start": 5.888,
-      "end": 6.042
-    },
-    {
-      "word": "verdad",
-      "start": 6.042,
-      "end": 6.506
-    },
-    {
-      "word": "está",
-      "start": 6.506,
-      "end": 6.815
-    },
-    {
-      "word": "dentro",
-      "start": 6.815,
-      "end": 7.278
-    },
-    {
-      "word": "de",
-      "start": 7.278,
-      "end": 7.433
-    },
-    {
-      "word": "un",
-      "start": 7.433,
-      "end": 7.587
-    },
-    {
-      "word": "reloj",
-      "start": 7.587,
-      "end": 7.974
-    },
-    {
-      "word": "de",
-      "start": 7.974,
-      "end": 8.128
-    },
-    {
-      "word": "bolsillo",
-      "start": 8.128,
-      "end": 8.746
-    },
-    {
-      "word": "de",
-      "start": 8.746,
-      "end": 8.901
-    },
-    {
-      "word": "latón.",
-      "start": 8.901,
-      "end": 9.635
-    },
-    {
-      "word": "Cada",
-      "start": 9.635,
-      "end": 9.944
-    },
-    {
-      "word": "mañana,",
-      "start": 9.944,
-      "end": 10.578
-    },
-    {
-      "word": "al",
-      "start": 10.578,
-      "end": 10.732
-    },
-    {
-      "word": "despertar,",
-      "start": 10.732,
-      "end": 11.597
-    },
-    {
-      "word": "el",
-      "start": 11.597,
-      "end": 11.752
-    },
-    {
-      "word": "reloj",
-      "start": 11.752,
-      "end": 12.138
-    },
-    {
-      "word": "marca",
-      "start": 12.138,
-      "end": 12.525
-    },
-    {
-      "word": "exactamente",
-      "start": 12.525,
-      "end": 13.375
-    },
-    {
-      "word": "doce",
-      "start": 13.375,
-      "end": 13.684
+      "word": "llevas",
+      "start": 0.8,
+      "end": 1.28
     },
     {
       "word": "horas",
-      "start": 13.684,
-      "end": 14.07
+      "start": 1.28,
+      "end": 1.68
     },
     {
-      "word": "brillantes.",
-      "start": 14.07,
-      "end": 15.19
-    },
-    {
-      "word": "Puedes",
-      "start": 15.19,
-      "end": 15.654
-    },
-    {
-      "word": "usarlas",
-      "start": 15.654,
-      "end": 16.195
-    },
-    {
-      "word": "para",
-      "start": 16.195,
-      "end": 16.504
-    },
-    {
-      "word": "caminar,",
-      "start": 16.504,
-      "end": 17.215
-    },
-    {
-      "word": "para",
-      "start": 17.215,
-      "end": 17.524
-    },
-    {
-      "word": "descansar,",
-      "start": 17.524,
-      "end": 18.389
-    },
-    {
-      "word": "para",
-      "start": 18.389,
-      "end": 18.698
-    },
-    {
-      "word": "construir",
-      "start": 18.698,
-      "end": 19.393
-    },
-    {
-      "word": "algo",
-      "start": 19.393,
-      "end": 19.702
-    },
-    {
-      "word": "tuyo...",
-      "start": 19.702,
-      "end": 20.359
-    },
-    {
-      "word": "o",
-      "start": 20.359,
-      "end": 20.514
-    },
-    {
-      "word": "puedes",
-      "start": 20.514,
-      "end": 20.977
-    },
-    {
-      "word": "abrir",
-      "start": 20.977,
-      "end": 21.364
-    },
-    {
-      "word": "la",
-      "start": 21.364,
-      "end": 21.518
-    },
-    {
-      "word": "tapa,",
-      "start": 21.518,
-      "end": 21.997
-    },
-    {
-      "word": "sacar",
-      "start": 21.997,
-      "end": 22.384
-    },
-    {
-      "word": "una",
-      "start": 22.384,
-      "end": 22.615
-    },
-    {
-      "word": "moneda",
-      "start": 22.615,
-      "end": 23.079
-    },
-    {
-      "word": "dorada",
-      "start": 23.079,
-      "end": 23.543
-    },
-    {
-      "word": "y",
-      "start": 23.543,
-      "end": 23.697
-    },
-    {
-      "word": "regalársela",
-      "start": 23.697,
-      "end": 24.547
-    },
-    {
-      "word": "a",
-      "start": 24.547,
-      "end": 24.702
-    },
-    {
-      "word": "alguien",
-      "start": 24.702,
-      "end": 25.242
-    },
-    {
-      "word": "más.",
-      "start": 25.242,
-      "end": 25.822
-    },
-    {
-      "word": "Suena",
-      "start": 25.822,
-      "end": 26.208
-    },
-    {
-      "word": "generoso,",
-      "start": 26.208,
-      "end": 26.996
-    },
-    {
-      "word": "¿verdad?",
-      "start": 26.996,
-      "end": 27.808
-    },
-    {
-      "word": "El",
-      "start": 27.808,
-      "end": 27.962
-    },
-    {
-      "word": "problema",
-      "start": 27.962,
-      "end": 28.58
-    },
-    {
-      "word": "es",
-      "start": 28.58,
-      "end": 28.735
-    },
-    {
-      "word": "que,",
-      "start": 28.735,
-      "end": 29.136
-    },
-    {
-      "word": "en",
-      "start": 29.136,
-      "end": 29.291
-    },
-    {
-      "word": "ese",
-      "start": 29.291,
-      "end": 29.523
-    },
-    {
-      "word": "pueblo,",
-      "start": 29.523,
-      "end": 30.156
-    },
-    {
-      "word": "nadie",
-      "start": 30.156,
-      "end": 30.543
-    },
-    {
-      "word": "te",
-      "start": 30.543,
-      "end": 30.697
-    },
-    {
-      "word": "avisa",
-      "start": 30.697,
-      "end": 31.084
-    },
-    {
-      "word": "cuánto",
-      "start": 31.084,
-      "end": 31.547
-    },
-    {
-      "word": "cuesta",
-      "start": 31.547,
-      "end": 32.011
-    },
-    {
-      "word": "decir",
-      "start": 32.011,
-      "end": 32.397
-    },
-    {
-      "word": "«sí»",
-      "start": 32.397,
-      "end": 32.552
-    },
-    {
-      "word": "cada",
-      "start": 32.552,
-      "end": 32.861
-    },
-    {
-      "word": "vez",
-      "start": 32.861,
-      "end": 33.092
-    },
-    {
-      "word": "que",
-      "start": 33.092,
-      "end": 33.324
-    },
-    {
-      "word": "por",
-      "start": 33.324,
-      "end": 33.556
-    },
-    {
-      "word": "dentro",
-      "start": 33.556,
-      "end": 34.02
-    },
-    {
-      "word": "estás",
-      "start": 34.02,
-      "end": 34.406
-    },
-    {
-      "word": "gritando",
-      "start": 34.406,
-      "end": 35.024
-    },
-    {
-      "word": "«no».",
-      "start": 35.024,
-      "end": 35.526
-    },
-    {
-      "word": "Esta",
-      "start": 35.526,
-      "end": 35.835
-    },
-    {
-      "word": "es",
-      "start": 35.835,
-      "end": 35.99
-    },
-    {
-      "word": "la",
-      "start": 35.99,
-      "end": 36.144
-    },
-    {
-      "word": "parábola",
-      "start": 36.144,
-      "end": 36.763
-    },
-    {
-      "word": "del",
-      "start": 36.763,
-      "end": 36.994
-    },
-    {
-      "word": "hombre",
-      "start": 36.994,
-      "end": 37.458
-    },
-    {
-      "word": "que",
-      "start": 37.458,
-      "end": 37.69
-    },
-    {
-      "word": "regalaba",
-      "start": 37.69,
-      "end": 38.308
-    },
-    {
-      "word": "sus",
-      "start": 38.308,
-      "end": 38.54
-    },
-    {
-      "word": "horas.",
-      "start": 38.54,
-      "end": 39.274
-    },
-    {
-      "word": "Se",
-      "start": 39.274,
-      "end": 39.428
-    },
-    {
-      "word": "llamaba",
-      "start": 39.428,
-      "end": 39.969
-    },
-    {
-      "word": "Martín,",
-      "start": 39.969,
-      "end": 40.603
-    },
-    {
-      "word": "y",
-      "start": 40.603,
-      "end": 40.757
-    },
-    {
-      "word": "todos",
-      "start": 40.757,
-      "end": 41.143
-    },
-    {
-      "word": "lo",
-      "start": 41.143,
-      "end": 41.298
-    },
-    {
-      "word": "querían.",
-      "start": 41.298,
-      "end": 42.186
-    },
-    {
-      "word": "Si",
-      "start": 42.186,
-      "end": 42.341
-    },
-    {
-      "word": "el",
-      "start": 42.341,
-      "end": 42.496
-    },
-    {
-      "word": "panadero",
-      "start": 42.496,
-      "end": 43.114
-    },
-    {
-      "word": "se",
-      "start": 43.114,
-      "end": 43.268
-    },
-    {
-      "word": "atrasaba,",
-      "start": 43.268,
-      "end": 44.056
-    },
-    {
-      "word": "Martín",
-      "start": 44.056,
-      "end": 44.52
-    },
-    {
-      "word": "abría",
-      "start": 44.52,
-      "end": 44.906
-    },
-    {
-      "word": "su",
-      "start": 44.906,
-      "end": 45.061
-    },
-    {
-      "word": "reloj",
-      "start": 45.061,
-      "end": 45.447
-    },
-    {
-      "word": "y",
-      "start": 45.447,
-      "end": 45.602
-    },
-    {
-      "word": "le",
-      "start": 45.602,
-      "end": 45.756
-    },
-    {
-      "word": "entregaba",
-      "start": 45.756,
-      "end": 46.451
-    },
-    {
-      "word": "dos",
-      "start": 46.451,
-      "end": 46.683
-    },
-    {
-      "word": "horas",
-      "start": 46.683,
-      "end": 47.07
-    },
-    {
-      "word": "antes",
-      "start": 47.07,
-      "end": 47.456
-    },
-    {
-      "word": "de",
-      "start": 47.456,
-      "end": 47.61
-    },
-    {
-      "word": "ir",
-      "start": 47.61,
-      "end": 47.765
-    },
-    {
-      "word": "a",
-      "start": 47.765,
-      "end": 47.92
-    },
-    {
-      "word": "su",
-      "start": 47.92,
-      "end": 48.074
-    },
-    {
-      "word": "propio",
-      "start": 48.074,
-      "end": 48.538
-    },
-    {
-      "word": "taller.",
-      "start": 48.538,
-      "end": 49.349
-    },
-    {
-      "word": "Si",
-      "start": 49.349,
-      "end": 49.503
-    },
-    {
-      "word": "Don",
-      "start": 49.503,
-      "end": 49.735
-    },
-    {
-      "word": "Aurelio",
-      "start": 49.735,
-      "end": 50.276
-    },
-    {
-      "word": "—el",
-      "start": 50.276,
-      "end": 50.431
-    },
-    {
-      "word": "vecino",
-      "start": 50.431,
-      "end": 50.894
-    },
-    {
-      "word": "del",
-      "start": 50.894,
-      "end": 51.126
-    },
-    {
-      "word": "bombín",
-      "start": 51.126,
-      "end": 51.59
-    },
-    {
-      "word": "y",
-      "start": 51.59,
-      "end": 51.744
-    },
-    {
-      "word": "el",
-      "start": 51.744,
-      "end": 51.899
-    },
-    {
-      "word": "monóculo—",
-      "start": 51.899,
-      "end": 52.517
-    },
-    {
-      "word": "golpeaba",
-      "start": 52.517,
-      "end": 53.135
-    },
-    {
-      "word": "su",
-      "start": 53.135,
-      "end": 53.289
-    },
-    {
-      "word": "puerta",
-      "start": 53.289,
-      "end": 53.753
-    },
-    {
-      "word": "un",
-      "start": 53.753,
-      "end": 53.908
-    },
-    {
-      "word": "domingo",
-      "start": 53.908,
-      "end": 54.448
-    },
-    {
-      "word": "con",
-      "start": 54.448,
-      "end": 54.68
-    },
-    {
-      "word": "una",
-      "start": 54.68,
-      "end": 54.912
-    },
-    {
-      "word": "sonrisa",
-      "start": 54.912,
-      "end": 55.453
-    },
-    {
-      "word": "apurada",
-      "start": 55.453,
-      "end": 55.994
-    },
-    {
-      "word": "y",
-      "start": 55.994,
-      "end": 56.148
-    },
-    {
-      "word": "decía",
-      "start": 56.148,
-      "end": 56.535
-    },
-    {
-      "word": "«Martín,",
-      "start": 56.535,
-      "end": 57.168
-    },
-    {
-      "word": "solo",
-      "start": 57.168,
-      "end": 57.477
-    },
-    {
-      "word": "un",
-      "start": 57.477,
-      "end": 57.632
-    },
-    {
-      "word": "favorcito",
-      "start": 57.632,
-      "end": 58.327
-    },
-    {
-      "word": "rápido»,",
-      "start": 58.327,
-      "end": 58.961
-    },
-    {
-      "word": "Martín",
-      "start": 58.961,
-      "end": 59.424
-    },
-    {
-      "word": "tragaba",
-      "start": 59.424,
-      "end": 59.965
-    },
-    {
-      "word": "saliva,",
-      "start": 59.965,
-      "end": 60.599
-    },
-    {
-      "word": "sonreía",
-      "start": 60.599,
-      "end": 61.139
-    },
-    {
-      "word": "por",
-      "start": 61.139,
-      "end": 61.371
-    },
-    {
-      "word": "compromiso",
-      "start": 61.371,
-      "end": 62.144
-    },
-    {
-      "word": "y",
-      "start": 62.144,
-      "end": 62.298
-    },
-    {
-      "word": "sacaba",
-      "start": 62.298,
-      "end": 62.762
-    },
-    {
-      "word": "otra",
-      "start": 62.762,
-      "end": 63.071
-    },
-    {
-      "word": "moneda",
-      "start": 63.071,
-      "end": 63.535
-    },
-    {
-      "word": "dorada",
-      "start": 63.535,
-      "end": 63.998
-    },
-    {
-      "word": "de",
-      "start": 63.998,
-      "end": 64.153
-    },
-    {
-      "word": "su",
-      "start": 64.153,
-      "end": 64.307
-    },
-    {
-      "word": "bolsillo.",
-      "start": 64.307,
-      "end": 65.273
-    },
-    {
-      "word": "Porque",
-      "start": 65.273,
-      "end": 65.737
-    },
-    {
-      "word": "a",
-      "start": 65.737,
-      "end": 65.891
-    },
-    {
-      "word": "Martín",
-      "start": 65.891,
-      "end": 66.355
-    },
-    {
-      "word": "le",
-      "start": 66.355,
-      "end": 66.509
-    },
-    {
-      "word": "habían",
-      "start": 66.509,
-      "end": 66.973
-    },
-    {
-      "word": "enseñado",
-      "start": 66.973,
-      "end": 67.591
-    },
-    {
-      "word": "desde",
-      "start": 67.591,
-      "end": 67.977
-    },
-    {
-      "word": "niño",
-      "start": 67.977,
-      "end": 68.286
-    },
-    {
-      "word": "una",
-      "start": 68.286,
-      "end": 68.518
-    },
-    {
-      "word": "regla",
-      "start": 68.518,
-      "end": 68.905
-    },
-    {
-      "word": "silenciosa:",
-      "start": 68.905,
-      "end": 69.847
-    },
-    {
-      "word": "si",
-      "start": 69.847,
-      "end": 70.002
-    },
-    {
-      "word": "dices",
-      "start": 70.002,
-      "end": 70.388
-    },
-    {
-      "word": "que",
-      "start": 70.388,
-      "end": 70.62
-    },
-    {
-      "word": "no,",
-      "start": 70.62,
-      "end": 70.944
-    },
-    {
-      "word": "eres",
-      "start": 70.944,
-      "end": 71.253
-    },
-    {
-      "word": "egoísta.",
-      "start": 71.253,
-      "end": 72.142
-    },
-    {
-      "word": "Si",
-      "start": 72.142,
-      "end": 72.297
-    },
-    {
-      "word": "pones",
-      "start": 72.297,
-      "end": 72.683
-    },
-    {
-      "word": "un",
-      "start": 72.683,
-      "end": 72.837
-    },
-    {
-      "word": "límite,",
-      "start": 72.837,
-      "end": 73.471
-    },
-    {
-      "word": "la",
-      "start": 73.471,
-      "end": 73.625
-    },
-    {
-      "word": "gente",
-      "start": 73.625,
-      "end": 74.012
-    },
-    {
-      "word": "dejará",
-      "start": 74.012,
-      "end": 74.475
-    },
-    {
-      "word": "de",
-      "start": 74.475,
-      "end": 74.63
-    },
-    {
-      "word": "quererte.",
-      "start": 74.63,
-      "end": 75.596
-    },
-    {
-      "word": "Así",
-      "start": 75.596,
-      "end": 75.828
-    },
-    {
-      "word": "que",
-      "start": 75.828,
-      "end": 76.059
-    },
-    {
-      "word": "Martín",
-      "start": 76.059,
-      "end": 76.523
-    },
-    {
-      "word": "se",
-      "start": 76.523,
-      "end": 76.677
-    },
-    {
-      "word": "volvió",
-      "start": 76.677,
-      "end": 77.141
-    },
-    {
-      "word": "experto",
-      "start": 77.141,
-      "end": 77.682
-    },
-    {
-      "word": "en",
-      "start": 77.682,
-      "end": 77.836
-    },
-    {
-      "word": "desaparecer",
-      "start": 77.836,
-      "end": 78.686
-    },
-    {
-      "word": "para",
-      "start": 78.686,
-      "end": 78.995
-    },
-    {
-      "word": "que",
-      "start": 78.995,
-      "end": 79.227
-    },
-    {
-      "word": "los",
-      "start": 79.227,
-      "end": 79.459
-    },
-    {
-      "word": "demás",
-      "start": 79.459,
-      "end": 79.845
-    },
-    {
-      "word": "estuvieran",
-      "start": 79.845,
-      "end": 80.618
-    },
-    {
-      "word": "cómodos.",
-      "start": 80.618,
-      "end": 81.506
-    },
-    {
-      "word": "Nunca",
-      "start": 81.506,
-      "end": 81.893
-    },
-    {
-      "word": "llegaba",
-      "start": 81.893,
-      "end": 82.434
-    },
-    {
-      "word": "tarde",
-      "start": 82.434,
-      "end": 82.82
-    },
-    {
-      "word": "para",
-      "start": 82.82,
-      "end": 83.129
-    },
-    {
-      "word": "nadie,",
-      "start": 83.129,
-      "end": 83.685
-    },
-    {
-      "word": "aunque",
-      "start": 83.685,
-      "end": 84.149
-    },
-    {
-      "word": "siempre",
-      "start": 84.149,
-      "end": 84.69
-    },
-    {
-      "word": "llegara",
-      "start": 84.69,
-      "end": 85.231
-    },
-    {
-      "word": "tarde",
-      "start": 85.231,
-      "end": 85.617
-    },
-    {
-      "word": "para",
-      "start": 85.617,
-      "end": 85.926
-    },
-    {
-      "word": "sí",
-      "start": 85.926,
-      "end": 86.081
-    },
-    {
-      "word": "mismo.",
-      "start": 86.081,
-      "end": 86.815
-    },
-    {
-      "word": "En",
-      "start": 86.815,
-      "end": 86.969
-    },
-    {
-      "word": "la",
-      "start": 86.969,
-      "end": 87.124
-    },
-    {
-      "word": "plaza",
-      "start": 87.124,
-      "end": 87.51
-    },
-    {
-      "word": "hablaban",
-      "start": 87.51,
-      "end": 88.128
-    },
-    {
-      "word": "maravillas",
-      "start": 88.128,
-      "end": 88.901
-    },
-    {
-      "word": "de",
-      "start": 88.901,
-      "end": 89.055
-    },
-    {
-      "word": "él.",
-      "start": 89.055,
-      "end": 89.557
-    },
-    {
-      "word": "«Qué",
-      "start": 89.557,
-      "end": 89.789
-    },
-    {
-      "word": "buen",
-      "start": 89.789,
-      "end": 90.098
-    },
-    {
-      "word": "hombre",
-      "start": 90.098,
-      "end": 90.562
-    },
-    {
-      "word": "es",
-      "start": 90.562,
-      "end": 90.716
-    },
-    {
-      "word": "Martín»,",
-      "start": 90.716,
-      "end": 91.35
-    },
-    {
-      "word": "repetían",
-      "start": 91.35,
-      "end": 91.968
-    },
-    {
-      "word": "mientras",
-      "start": 91.968,
-      "end": 92.586
-    },
-    {
-      "word": "guardaban",
-      "start": 92.586,
-      "end": 93.282
-    },
-    {
-      "word": "sus",
-      "start": 93.282,
-      "end": 93.513
-    },
-    {
-      "word": "propias",
-      "start": 93.513,
-      "end": 94.054
-    },
-    {
-      "word": "horas",
-      "start": 94.054,
-      "end": 94.441
-    },
-    {
-      "word": "intactas.",
-      "start": 94.441,
-      "end": 95.406
-    },
-    {
-      "word": "Y",
-      "start": 95.406,
-      "end": 95.561
-    },
-    {
-      "word": "durante",
-      "start": 95.561,
-      "end": 96.102
-    },
-    {
-      "word": "meses,",
-      "start": 96.102,
-      "end": 96.658
-    },
-    {
-      "word": "Martín",
-      "start": 96.658,
-      "end": 97.122
-    },
-    {
-      "word": "confundió",
-      "start": 97.122,
-      "end": 97.817
-    },
-    {
-      "word": "el",
-      "start": 97.817,
-      "end": 97.972
-    },
-    {
-      "word": "aplauso",
-      "start": 97.972,
-      "end": 98.512
-    },
-    {
-      "word": "con",
-      "start": 98.512,
-      "end": 98.744
-    },
-    {
-      "word": "el",
-      "start": 98.744,
-      "end": 98.899
-    },
-    {
-      "word": "cariño.",
-      "start": 98.899,
-      "end": 99.71
-    },
-    {
-      "word": "Pero",
-      "start": 99.71,
-      "end": 100.02
-    },
-    {
-      "word": "los",
-      "start": 100.02,
-      "end": 100.253
-    },
-    {
-      "word": "favores",
-      "start": 100.253,
-      "end": 100.795
-    },
-    {
-      "word": "que",
-      "start": 100.795,
-      "end": 101.028
-    },
-    {
-      "word": "nacen",
-      "start": 101.028,
-      "end": 101.415
-    },
-    {
-      "word": "del",
-      "start": 101.415,
-      "end": 101.648
-    },
-    {
-      "word": "miedo",
-      "start": 101.648,
-      "end": 102.035
-    },
-    {
-      "word": "nunca",
-      "start": 102.035,
-      "end": 102.423
-    },
-    {
-      "word": "se",
-      "start": 102.423,
-      "end": 102.578
-    },
-    {
-      "word": "quedan",
-      "start": 102.578,
-      "end": 103.043
-    },
-    {
-      "word": "en",
-      "start": 103.043,
-      "end": 103.198
-    },
-    {
-      "word": "uno",
-      "start": 103.198,
-      "end": 103.43
-    },
-    {
-      "word": "solo.",
-      "start": 103.43,
-      "end": 104.089
-    },
-    {
-      "word": "Cuando",
-      "start": 104.089,
-      "end": 104.554
-    },
-    {
-      "word": "el",
-      "start": 104.554,
-      "end": 104.709
-    },
-    {
-      "word": "mundo",
-      "start": 104.709,
-      "end": 105.096
-    },
-    {
-      "word": "descubre",
-      "start": 105.096,
-      "end": 105.716
-    },
-    {
-      "word": "que",
-      "start": 105.716,
-      "end": 105.949
-    },
-    {
-      "word": "tu",
-      "start": 105.949,
-      "end": 106.104
-    },
-    {
-      "word": "puerta",
-      "start": 106.104,
-      "end": 106.569
-    },
-    {
-      "word": "nunca",
-      "start": 106.569,
-      "end": 106.956
-    },
-    {
-      "word": "tiene",
-      "start": 106.956,
-      "end": 107.344
-    },
-    {
-      "word": "cerrojo,",
-      "start": 107.344,
-      "end": 108.057
-    },
-    {
-      "word": "deja",
-      "start": 108.057,
-      "end": 108.367
-    },
-    {
-      "word": "de",
-      "start": 108.367,
-      "end": 108.522
-    },
-    {
-      "word": "preguntar",
-      "start": 108.522,
-      "end": 109.219
-    },
-    {
-      "word": "si",
-      "start": 109.219,
-      "end": 109.374
-    },
-    {
-      "word": "puedes...",
-      "start": 109.374,
-      "end": 110.188
-    },
-    {
-      "word": "y",
-      "start": 110.188,
-      "end": 110.343
-    },
-    {
-      "word": "empieza",
-      "start": 110.343,
-      "end": 110.886
-    },
-    {
-      "word": "a",
-      "start": 110.886,
-      "end": 111.041
-    },
-    {
-      "word": "asumir",
-      "start": 111.041,
-      "end": 111.506
-    },
-    {
-      "word": "que",
-      "start": 111.506,
-      "end": 111.738
-    },
-    {
-      "word": "debes.",
-      "start": 111.738,
-      "end": 112.474
-    },
-    {
-      "word": "Poco",
-      "start": 112.474,
-      "end": 112.785
-    },
-    {
-      "word": "a",
-      "start": 112.785,
-      "end": 112.94
-    },
-    {
-      "word": "poco,",
-      "start": 112.94,
-      "end": 113.42
-    },
-    {
-      "word": "el",
-      "start": 113.42,
-      "end": 113.575
-    },
-    {
-      "word": "brillo",
-      "start": 113.575,
-      "end": 114.04
-    },
-    {
-      "word": "del",
-      "start": 114.04,
-      "end": 114.273
-    },
-    {
-      "word": "reloj",
-      "start": 114.273,
-      "end": 114.66
-    },
-    {
-      "word": "de",
-      "start": 114.66,
-      "end": 114.815
-    },
-    {
-      "word": "Martín",
-      "start": 114.815,
-      "end": 115.28
-    },
-    {
-      "word": "se",
-      "start": 115.28,
-      "end": 115.435
-    },
-    {
-      "word": "fue",
-      "start": 115.435,
-      "end": 115.668
-    },
-    {
-      "word": "volviendo",
-      "start": 115.668,
-      "end": 116.365
-    },
-    {
-      "word": "gris.",
-      "start": 116.365,
-      "end": 117.024
-    },
-    {
-      "word": "A",
-      "start": 117.024,
-      "end": 117.179
-    },
-    {
-      "word": "mediodía",
-      "start": 117.179,
-      "end": 117.799
-    },
-    {
-      "word": "ya",
-      "start": 117.799,
-      "end": 117.954
-    },
-    {
-      "word": "le",
-      "start": 117.954,
-      "end": 118.109
-    },
-    {
-      "word": "quedaban",
-      "start": 118.109,
-      "end": 118.729
-    },
-    {
-      "word": "apenas",
-      "start": 118.729,
-      "end": 119.194
-    },
-    {
-      "word": "tres",
-      "start": 119.194,
-      "end": 119.504
-    },
-    {
-      "word": "horas.",
-      "start": 119.504,
-      "end": 120.24
-    },
-    {
-      "word": "Por",
-      "start": 120.24,
-      "end": 120.473
-    },
-    {
-      "word": "la",
-      "start": 120.473,
-      "end": 120.628
-    },
-    {
-      "word": "tarde,",
-      "start": 120.628,
-      "end": 121.186
-    },
-    {
-      "word": "caminaba",
-      "start": 121.186,
-      "end": 121.806
-    },
-    {
-      "word": "encorvado,",
-      "start": 121.806,
-      "end": 122.674
-    },
-    {
-      "word": "con",
-      "start": 122.674,
-      "end": 122.906
-    },
-    {
-      "word": "ojeras",
-      "start": 122.906,
-      "end": 123.371
-    },
-    {
-      "word": "profundas,",
-      "start": 123.371,
-      "end": 124.239
-    },
-    {
-      "word": "cargando",
-      "start": 124.239,
-      "end": 124.859
-    },
-    {
-      "word": "pendientes",
-      "start": 124.859,
-      "end": 125.634
-    },
-    {
-      "word": "ajenos",
-      "start": 125.634,
-      "end": 126.099
-    },
-    {
-      "word": "mientras",
-      "start": 126.099,
-      "end": 126.719
-    },
-    {
-      "word": "su",
-      "start": 126.719,
-      "end": 126.874
-    },
-    {
-      "word": "propio",
-      "start": 126.874,
-      "end": 127.339
-    },
-    {
-      "word": "taller",
-      "start": 127.339,
-      "end": 127.804
-    },
-    {
-      "word": "juntaba",
-      "start": 127.804,
-      "end": 128.347
-    },
-    {
-      "word": "polvo",
-      "start": 128.347,
-      "end": 128.734
-    },
-    {
-      "word": "y",
-      "start": 128.734,
-      "end": 128.889
-    },
-    {
-      "word": "telarañas.",
-      "start": 128.889,
-      "end": 129.936
-    },
-    {
-      "word": "Lo",
-      "start": 129.936,
-      "end": 130.091
-    },
-    {
-      "word": "más",
-      "start": 130.091,
-      "end": 130.323
-    },
-    {
-      "word": "extraño",
-      "start": 130.323,
-      "end": 130.866
-    },
-    {
-      "word": "ocurrió",
-      "start": 130.866,
-      "end": 131.408
-    },
-    {
-      "word": "un",
-      "start": 131.408,
-      "end": 131.563
-    },
-    {
-      "word": "martes",
-      "start": 131.563,
-      "end": 132.028
-    },
-    {
-      "word": "de",
-      "start": 132.028,
-      "end": 132.183
-    },
-    {
-      "word": "niebla.",
-      "start": 132.183,
-      "end": 132.997
-    },
-    {
-      "word": "Martín",
-      "start": 132.997,
-      "end": 133.462
-    },
-    {
-      "word": "se",
-      "start": 133.462,
-      "end": 133.617
-    },
-    {
-      "word": "detuvo",
-      "start": 133.617,
-      "end": 134.082
-    },
-    {
-      "word": "frente",
-      "start": 134.082,
-      "end": 134.547
-    },
-    {
-      "word": "a",
-      "start": 134.547,
-      "end": 134.702
-    },
-    {
-      "word": "un",
-      "start": 134.702,
-      "end": 134.857
-    },
-    {
-      "word": "escaparate",
-      "start": 134.857,
-      "end": 135.632
-    },
-    {
-      "word": "y",
-      "start": 135.632,
-      "end": 135.787
-    },
-    {
-      "word": "notó",
-      "start": 135.787,
-      "end": 136.097
-    },
-    {
-      "word": "algo",
-      "start": 136.097,
-      "end": 136.407
-    },
-    {
-      "word": "que",
-      "start": 136.407,
-      "end": 136.639
-    },
-    {
-      "word": "le",
-      "start": 136.639,
-      "end": 136.794
-    },
-    {
-      "word": "heló",
-      "start": 136.794,
-      "end": 137.104
-    },
-    {
-      "word": "la",
-      "start": 137.104,
-      "end": 137.259
-    },
-    {
-      "word": "sangre:",
-      "start": 137.259,
-      "end": 137.895
-    },
-    {
-      "word": "su",
-      "start": 137.895,
-      "end": 138.05
-    },
-    {
-      "word": "reflejo",
-      "start": 138.05,
-      "end": 138.593
-    },
-    {
-      "word": "estaba",
-      "start": 138.593,
-      "end": 139.058
-    },
-    {
-      "word": "casi",
-      "start": 139.058,
-      "end": 139.368
-    },
-    {
-      "word": "transparente.",
-      "start": 139.368,
-      "end": 140.646
-    },
-    {
-      "word": "Cada",
-      "start": 140.646,
-      "end": 140.956
-    },
-    {
-      "word": "«sí»",
-      "start": 140.956,
-      "end": 141.111
-    },
-    {
-      "word": "que",
-      "start": 141.111,
-      "end": 141.344
-    },
-    {
-      "word": "había",
-      "start": 141.344,
-      "end": 141.731
-    },
-    {
-      "word": "regalado",
-      "start": 141.731,
-      "end": 142.351
-    },
-    {
-      "word": "a",
-      "start": 142.351,
-      "end": 142.506
-    },
-    {
-      "word": "la",
-      "start": 142.506,
-      "end": 142.661
-    },
-    {
-      "word": "fuerza",
-      "start": 142.661,
-      "end": 143.126
-    },
-    {
-      "word": "no",
-      "start": 143.126,
-      "end": 143.281
-    },
-    {
-      "word": "solo",
-      "start": 143.281,
-      "end": 143.591
-    },
-    {
-      "word": "le",
-      "start": 143.591,
-      "end": 143.746
-    },
-    {
-      "word": "había",
-      "start": 143.746,
-      "end": 144.134
-    },
-    {
-      "word": "quitado",
-      "start": 144.134,
-      "end": 144.676
-    },
-    {
-      "word": "tiempo;",
-      "start": 144.676,
-      "end": 145.312
-    },
-    {
-      "word": "le",
-      "start": 145.312,
-      "end": 145.467
-    },
-    {
-      "word": "había",
-      "start": 145.467,
-      "end": 145.854
-    },
-    {
-      "word": "ido",
-      "start": 145.854,
-      "end": 146.087
-    },
-    {
-      "word": "borrando",
-      "start": 146.087,
-      "end": 146.707
-    },
-    {
-      "word": "el",
-      "start": 146.707,
-      "end": 146.862
-    },
-    {
-      "word": "contorno.",
-      "start": 146.862,
-      "end": 147.831
-    },
-    {
-      "word": "Piénsalo",
-      "start": 147.831,
-      "end": 148.451
-    },
-    {
-      "word": "un",
-      "start": 148.451,
-      "end": 148.606
-    },
-    {
-      "word": "segundo:",
-      "start": 148.606,
-      "end": 149.319
-    },
-    {
-      "word": "¿cuántas",
-      "start": 149.319,
-      "end": 149.861
-    },
-    {
-      "word": "veces",
-      "start": 149.861,
-      "end": 150.249
-    },
-    {
-      "word": "te",
-      "start": 150.249,
-      "end": 150.404
-    },
-    {
-      "word": "pasa",
-      "start": 150.404,
-      "end": 150.714
-    },
-    {
-      "word": "exactamente",
-      "start": 150.714,
-      "end": 151.566
-    },
-    {
-      "word": "lo",
-      "start": 151.566,
-      "end": 151.721
-    },
-    {
-      "word": "mismo?",
-      "start": 151.721,
-      "end": 152.458
-    },
-    {
-      "word": "Aceptas",
-      "start": 152.458,
-      "end": 153
-    },
-    {
-      "word": "la",
-      "start": 153,
-      "end": 153.155
-    },
-    {
-      "word": "reunión",
-      "start": 153.155,
-      "end": 153.698
-    },
-    {
-      "word": "que",
-      "start": 153.698,
-      "end": 153.93
-    },
-    {
-      "word": "no",
-      "start": 153.93,
-      "end": 154.085
-    },
-    {
-      "word": "te",
-      "start": 154.085,
-      "end": 154.24
-    },
-    {
-      "word": "corresponde,",
-      "start": 154.24,
-      "end": 155.263
-    },
-    {
-      "word": "respondes",
-      "start": 155.263,
-      "end": 155.961
-    },
-    {
-      "word": "el",
-      "start": 155.961,
-      "end": 156.116
-    },
-    {
-      "word": "mensaje",
-      "start": 156.116,
-      "end": 156.658
-    },
-    {
-      "word": "a",
-      "start": 156.658,
-      "end": 156.813
-    },
-    {
-      "word": "medianoche",
-      "start": 156.813,
-      "end": 157.588
-    },
-    {
-      "word": "con",
-      "start": 157.588,
-      "end": 157.821
-    },
-    {
-      "word": "una",
-      "start": 157.821,
-      "end": 158.053
-    },
-    {
-      "word": "sonrisa",
-      "start": 158.053,
-      "end": 158.596
-    },
-    {
-      "word": "falsa,",
-      "start": 158.596,
-      "end": 159.154
-    },
-    {
-      "word": "cargas",
-      "start": 159.154,
-      "end": 159.619
-    },
-    {
-      "word": "problemas",
-      "start": 159.619,
-      "end": 160.316
-    },
-    {
-      "word": "que",
-      "start": 160.316,
-      "end": 160.549
-    },
-    {
-      "word": "nadie",
-      "start": 160.549,
-      "end": 160.936
-    },
-    {
-      "word": "te",
-      "start": 160.936,
-      "end": 161.091
-    },
-    {
-      "word": "pidió",
-      "start": 161.091,
-      "end": 161.479
-    },
-    {
-      "word": "resolver...",
-      "start": 161.479,
-      "end": 162.447
-    },
-    {
-      "word": "todo",
-      "start": 162.447,
-      "end": 162.757
-    },
-    {
-      "word": "para",
-      "start": 162.757,
-      "end": 163.067
-    },
-    {
-      "word": "evitar",
-      "start": 163.067,
-      "end": 163.532
-    },
-    {
-      "word": "cinco",
-      "start": 163.532,
-      "end": 163.92
-    },
-    {
-      "word": "segundos",
-      "start": 163.92,
-      "end": 164.54
-    },
-    {
-      "word": "de",
-      "start": 164.54,
-      "end": 164.695
-    },
-    {
-      "word": "incomodidad.",
-      "start": 164.695,
-      "end": 165.896
-    },
-    {
-      "word": "Y",
-      "start": 165.896,
-      "end": 166.051
-    },
-    {
-      "word": "llamas",
-      "start": 166.051,
-      "end": 166.516
-    },
-    {
-      "word": "«ser",
-      "start": 166.516,
-      "end": 166.749
-    },
-    {
-      "word": "buena",
-      "start": 166.749,
-      "end": 167.136
-    },
-    {
-      "word": "persona»",
-      "start": 167.136,
-      "end": 167.679
-    },
-    {
-      "word": "a",
-      "start": 167.679,
-      "end": 167.834
-    },
-    {
-      "word": "lo",
-      "start": 167.834,
-      "end": 167.989
-    },
-    {
-      "word": "que",
-      "start": 167.989,
-      "end": 168.221
-    },
-    {
-      "word": "en",
-      "start": 168.221,
-      "end": 168.376
-    },
-    {
-      "word": "realidad",
-      "start": 168.376,
-      "end": 168.996
-    },
-    {
-      "word": "es",
-      "start": 168.996,
-      "end": 169.151
-    },
-    {
-      "word": "miedo",
-      "start": 169.151,
-      "end": 169.539
-    },
-    {
-      "word": "a",
-      "start": 169.539,
-      "end": 169.694
-    },
-    {
-      "word": "decepcionar.",
-      "start": 169.694,
-      "end": 170.895
-    },
-    {
-      "word": "Una",
-      "start": 170.895,
-      "end": 171.128
-    },
-    {
-      "word": "noche",
-      "start": 171.128,
-      "end": 171.515
-    },
-    {
-      "word": "helada,",
-      "start": 171.515,
-      "end": 172.151
-    },
-    {
-      "word": "el",
-      "start": 172.151,
-      "end": 172.306
-    },
-    {
-      "word": "reloj",
-      "start": 172.306,
-      "end": 172.693
-    },
-    {
-      "word": "de",
-      "start": 172.693,
-      "end": 172.848
-    },
-    {
-      "word": "Martín",
-      "start": 172.848,
-      "end": 173.313
-    },
-    {
-      "word": "marcó",
-      "start": 173.313,
-      "end": 173.701
-    },
-    {
-      "word": "apenas",
-      "start": 173.701,
-      "end": 174.166
-    },
-    {
-      "word": "quince",
-      "start": 174.166,
-      "end": 174.631
-    },
-    {
-      "word": "minutos.",
-      "start": 174.631,
-      "end": 175.522
-    },
-    {
-      "word": "La",
-      "start": 175.522,
-      "end": 175.677
-    },
-    {
-      "word": "aguja",
-      "start": 175.677,
-      "end": 176.064
-    },
-    {
-      "word": "temblaba,",
-      "start": 176.064,
-      "end": 176.855
-    },
-    {
-      "word": "casi",
-      "start": 176.855,
-      "end": 177.165
-    },
-    {
-      "word": "sin",
-      "start": 177.165,
-      "end": 177.397
-    },
-    {
-      "word": "fuerza",
-      "start": 177.397,
-      "end": 177.863
-    },
-    {
-      "word": "para",
-      "start": 177.863,
-      "end": 178.173
-    },
-    {
-      "word": "avanzar.",
-      "start": 178.173,
-      "end": 179.064
-    },
-    {
-      "word": "Por",
-      "start": 179.064,
-      "end": 179.296
-    },
-    {
-      "word": "primera",
-      "start": 179.296,
-      "end": 179.839
-    },
-    {
-      "word": "vez",
-      "start": 179.839,
-      "end": 180.071
-    },
-    {
-      "word": "en",
-      "start": 180.071,
-      "end": 180.226
-    },
-    {
-      "word": "años,",
-      "start": 180.226,
-      "end": 180.707
-    },
-    {
-      "word": "Martín",
-      "start": 180.707,
-      "end": 181.172
-    },
-    {
-      "word": "sintió",
-      "start": 181.172,
-      "end": 181.637
-    },
-    {
-      "word": "que",
-      "start": 181.637,
-      "end": 181.869
-    },
-    {
-      "word": "no",
-      "start": 181.869,
-      "end": 182.024
-    },
-    {
-      "word": "podía",
-      "start": 182.024,
-      "end": 182.412
-    },
-    {
-      "word": "más.",
-      "start": 182.412,
-      "end": 182.993
-    },
-    {
-      "word": "Cruzó",
-      "start": 182.993,
-      "end": 183.381
-    },
-    {
-      "word": "la",
-      "start": 183.381,
-      "end": 183.536
-    },
-    {
-      "word": "calle",
-      "start": 183.536,
-      "end": 183.923
-    },
-    {
-      "word": "empedrada",
-      "start": 183.923,
-      "end": 184.621
-    },
-    {
-      "word": "y",
-      "start": 184.621,
-      "end": 184.776
-    },
-    {
-      "word": "tocó",
-      "start": 184.776,
-      "end": 185.086
-    },
-    {
-      "word": "la",
-      "start": 185.086,
-      "end": 185.241
-    },
-    {
-      "word": "puerta",
-      "start": 185.241,
-      "end": 185.706
-    },
-    {
-      "word": "de",
-      "start": 185.706,
-      "end": 185.861
-    },
-    {
-      "word": "Don",
-      "start": 185.861,
-      "end": 186.093
-    },
-    {
-      "word": "Aurelio",
-      "start": 186.093,
-      "end": 186.636
-    },
-    {
-      "word": "para",
-      "start": 186.636,
-      "end": 186.946
-    },
-    {
-      "word": "pedirle",
-      "start": 186.946,
-      "end": 187.488
-    },
-    {
-      "word": "ayuda.",
-      "start": 187.488,
-      "end": 188.224
-    },
-    {
-      "word": "Don",
-      "start": 188.224,
-      "end": 188.457
-    },
-    {
-      "word": "Aurelio",
-      "start": 188.457,
-      "end": 188.999
-    },
-    {
-      "word": "abrió",
-      "start": 188.999,
-      "end": 189.387
-    },
-    {
-      "word": "apenas",
-      "start": 189.387,
-      "end": 189.852
-    },
-    {
-      "word": "una",
-      "start": 189.852,
-      "end": 190.084
-    },
-    {
-      "word": "rendija,",
-      "start": 190.084,
-      "end": 190.798
-    },
-    {
-      "word": "miró",
-      "start": 190.798,
-      "end": 191.108
-    },
-    {
-      "word": "su",
-      "start": 191.108,
-      "end": 191.263
-    },
-    {
-      "word": "propio",
-      "start": 191.263,
-      "end": 191.728
-    },
-    {
-      "word": "reloj",
-      "start": 191.728,
-      "end": 192.115
-    },
-    {
-      "word": "repleto",
-      "start": 192.115,
-      "end": 192.658
-    },
-    {
-      "word": "de",
-      "start": 192.658,
-      "end": 192.813
-    },
-    {
-      "word": "horas",
-      "start": 192.813,
-      "end": 193.2
-    },
-    {
-      "word": "doradas",
-      "start": 193.2,
-      "end": 193.743
-    },
-    {
-      "word": "y",
-      "start": 193.743,
-      "end": 193.898
-    },
-    {
-      "word": "respondió",
-      "start": 193.898,
-      "end": 194.595
-    },
-    {
-      "word": "rápido:",
-      "start": 194.595,
-      "end": 195.231
-    },
-    {
-      "word": "«Hoy",
-      "start": 195.231,
-      "end": 195.463
-    },
-    {
-      "word": "estoy",
-      "start": 195.463,
-      "end": 195.851
-    },
-    {
-      "word": "ocupadísimo,",
-      "start": 195.851,
-      "end": 196.874
-    },
-    {
-      "word": "Martín,",
-      "start": 196.874,
-      "end": 197.509
-    },
-    {
-      "word": "mejor",
-      "start": 197.509,
-      "end": 197.897
-    },
-    {
-      "word": "otro",
-      "start": 197.897,
-      "end": 198.207
-    },
-    {
-      "word": "día».",
-      "start": 198.207,
-      "end": 198.788
-    },
-    {
-      "word": "Y",
-      "start": 198.788,
-      "end": 198.943
-    },
-    {
-      "word": "cerró",
-      "start": 198.943,
-      "end": 199.33
-    },
-    {
-      "word": "la",
-      "start": 199.33,
-      "end": 199.485
-    },
-    {
-      "word": "puerta.",
-      "start": 199.485,
-      "end": 200.299
-    },
-    {
-      "word": "Martín",
-      "start": 200.299,
-      "end": 200.764
-    },
-    {
-      "word": "caminó",
-      "start": 200.764,
-      "end": 201.229
-    },
-    {
-      "word": "por",
-      "start": 201.229,
-      "end": 201.462
-    },
-    {
-      "word": "la",
-      "start": 201.462,
-      "end": 201.617
-    },
-    {
-      "word": "plaza",
-      "start": 201.617,
-      "end": 202.004
-    },
-    {
-      "word": "buscando",
-      "start": 202.004,
-      "end": 202.624
-    },
-    {
-      "word": "a",
-      "start": 202.624,
-      "end": 202.779
-    },
-    {
-      "word": "los",
-      "start": 202.779,
-      "end": 203.012
-    },
-    {
-      "word": "mismos",
-      "start": 203.012,
-      "end": 203.477
-    },
-    {
-      "word": "que",
-      "start": 203.477,
-      "end": 203.709
-    },
-    {
-      "word": "lo",
-      "start": 203.709,
-      "end": 203.864
-    },
-    {
-      "word": "llamaban",
-      "start": 203.864,
-      "end": 204.484
-    },
-    {
-      "word": "«el",
-      "start": 204.484,
-      "end": 204.639
-    },
-    {
-      "word": "más",
-      "start": 204.639,
-      "end": 204.872
-    },
-    {
-      "word": "bueno",
-      "start": 204.872,
-      "end": 205.259
-    },
-    {
-      "word": "del",
-      "start": 205.259,
-      "end": 205.492
-    },
-    {
-      "word": "pueblo».",
-      "start": 205.492,
-      "end": 206.306
-    },
-    {
-      "word": "Nadie",
-      "start": 206.306,
-      "end": 206.693
-    },
-    {
-      "word": "se",
-      "start": 206.693,
-      "end": 206.848
-    },
-    {
-      "word": "detuvo.",
-      "start": 206.848,
-      "end": 207.662
-    },
-    {
-      "word": "Peor",
-      "start": 207.662,
-      "end": 207.972
-    },
-    {
-      "word": "aún:",
-      "start": 207.972,
-      "end": 208.375
-    },
-    {
-      "word": "casi",
-      "start": 208.375,
-      "end": 208.685
-    },
-    {
-      "word": "nadie",
-      "start": 208.685,
-      "end": 209.072
-    },
-    {
-      "word": "lo",
-      "start": 209.072,
-      "end": 209.227
-    },
-    {
-      "word": "veía,",
-      "start": 209.227,
-      "end": 209.708
-    },
-    {
-      "word": "porque",
-      "start": 209.708,
-      "end": 210.173
-    },
-    {
-      "word": "se",
-      "start": 210.173,
-      "end": 210.328
-    },
-    {
-      "word": "había",
-      "start": 210.328,
-      "end": 210.715
-    },
-    {
-      "word": "vuelto",
-      "start": 210.715,
-      "end": 211.18
-    },
-    {
-      "word": "tan",
-      "start": 211.18,
-      "end": 211.413
-    },
-    {
-      "word": "transparente",
-      "start": 211.413,
-      "end": 212.343
-    },
-    {
-      "word": "que",
-      "start": 212.343,
-      "end": 212.575
-    },
-    {
-      "word": "pasaba",
-      "start": 212.575,
-      "end": 213.04
-    },
-    {
-      "word": "como",
-      "start": 213.04,
-      "end": 213.35
-    },
-    {
-      "word": "una",
-      "start": 213.35,
-      "end": 213.583
-    },
-    {
-      "word": "sombra",
-      "start": 213.583,
-      "end": 214.048
-    },
-    {
-      "word": "más",
-      "start": 214.048,
-      "end": 214.28
-    },
-    {
-      "word": "entre",
-      "start": 214.28,
-      "end": 214.668
-    },
-    {
-      "word": "la",
-      "start": 214.668,
-      "end": 214.823
-    },
-    {
-      "word": "niebla.",
-      "start": 214.823,
-      "end": 215.637
-    },
-    {
-      "word": "Exhausto,",
-      "start": 215.637,
-      "end": 216.427
-    },
-    {
-      "word": "se",
-      "start": 216.427,
-      "end": 216.582
-    },
-    {
-      "word": "sentó",
-      "start": 216.582,
-      "end": 216.97
-    },
-    {
-      "word": "en",
-      "start": 216.97,
-      "end": 217.125
-    },
-    {
-      "word": "un",
-      "start": 217.125,
-      "end": 217.28
-    },
-    {
-      "word": "banco",
-      "start": 217.28,
-      "end": 217.667
-    },
-    {
-      "word": "húmedo",
-      "start": 217.667,
-      "end": 218.132
-    },
-    {
-      "word": "mirando",
-      "start": 218.132,
-      "end": 218.675
-    },
-    {
-      "word": "su",
-      "start": 218.675,
-      "end": 218.83
-    },
-    {
-      "word": "reloj",
-      "start": 218.83,
-      "end": 219.217
-    },
-    {
-      "word": "casi",
-      "start": 219.217,
-      "end": 219.527
-    },
-    {
-      "word": "muerto.",
-      "start": 219.527,
-      "end": 220.341
-    },
-    {
-      "word": "Fue",
-      "start": 220.341,
-      "end": 220.574
-    },
-    {
-      "word": "entonces",
-      "start": 220.574,
-      "end": 221.194
-    },
-    {
-      "word": "cuando",
-      "start": 221.194,
-      "end": 221.659
-    },
-    {
-      "word": "Sofía",
-      "start": 221.659,
-      "end": 222.046
-    },
-    {
-      "word": "—una",
-      "start": 222.046,
-      "end": 222.279
-    },
-    {
-      "word": "vecina",
-      "start": 222.279,
-      "end": 222.744
-    },
-    {
-      "word": "de",
-      "start": 222.744,
-      "end": 222.899
-    },
-    {
-      "word": "bufanda",
-      "start": 222.899,
-      "end": 223.441
-    },
-    {
-      "word": "azul",
-      "start": 223.441,
-      "end": 223.751
-    },
-    {
-      "word": "que",
-      "start": 223.751,
-      "end": 223.984
-    },
-    {
-      "word": "siempre",
-      "start": 223.984,
-      "end": 224.526
-    },
-    {
-      "word": "caminaba",
-      "start": 224.526,
-      "end": 225.146
-    },
-    {
-      "word": "sin",
-      "start": 225.146,
-      "end": 225.379
-    },
-    {
-      "word": "apuro—",
-      "start": 225.379,
-      "end": 225.766
-    },
-    {
-      "word": "se",
-      "start": 225.766,
-      "end": 225.921
-    },
-    {
-      "word": "sentó",
-      "start": 225.921,
-      "end": 226.309
-    },
-    {
-      "word": "a",
-      "start": 226.309,
-      "end": 226.464
-    },
-    {
-      "word": "su",
-      "start": 226.464,
-      "end": 226.619
-    },
-    {
-      "word": "lado",
-      "start": 226.619,
-      "end": 226.929
-    },
-    {
-      "word": "con",
-      "start": 226.929,
-      "end": 227.161
-    },
-    {
-      "word": "dos",
-      "start": 227.161,
-      "end": 227.394
-    },
-    {
-      "word": "tazas",
-      "start": 227.394,
-      "end": 227.781
-    },
-    {
-      "word": "calientes.",
-      "start": 227.781,
-      "end": 228.827
-    },
-    {
-      "word": "Ella",
-      "start": 228.827,
-      "end": 229.137
-    },
-    {
-      "word": "no",
-      "start": 229.137,
-      "end": 229.293
-    },
-    {
-      "word": "le",
-      "start": 229.293,
-      "end": 229.448
-    },
-    {
-      "word": "pidió",
-      "start": 229.448,
-      "end": 229.835
-    },
-    {
-      "word": "nada.",
-      "start": 229.835,
-      "end": 230.494
-    },
-    {
-      "word": "Solo",
-      "start": 230.494,
-      "end": 230.804
-    },
-    {
-      "word": "miró",
-      "start": 230.804,
-      "end": 231.114
-    },
-    {
-      "word": "su",
-      "start": 231.114,
-      "end": 231.269
-    },
-    {
-      "word": "reloj",
-      "start": 231.269,
-      "end": 231.656
-    },
-    {
-      "word": "apagado",
-      "start": 231.656,
-      "end": 232.199
-    },
-    {
-      "word": "y",
-      "start": 232.199,
-      "end": 232.354
-    },
-    {
-      "word": "le",
-      "start": 232.354,
-      "end": 232.509
-    },
-    {
-      "word": "dijo",
-      "start": 232.509,
-      "end": 232.819
-    },
-    {
-      "word": "una",
-      "start": 232.819,
-      "end": 233.051
-    },
-    {
-      "word": "frase",
-      "start": 233.051,
-      "end": 233.439
-    },
-    {
-      "word": "que",
-      "start": 233.439,
-      "end": 233.671
-    },
-    {
-      "word": "le",
-      "start": 233.671,
-      "end": 233.826
-    },
-    {
-      "word": "partió",
-      "start": 233.826,
-      "end": 234.291
-    },
-    {
-      "word": "el",
-      "start": 234.291,
-      "end": 234.446
-    },
-    {
-      "word": "pecho:",
-      "start": 234.446,
-      "end": 235.004
-    },
-    {
-      "word": "«Martín,",
-      "start": 235.004,
-      "end": 235.64
-    },
-    {
-      "word": "no",
-      "start": 235.64,
-      "end": 235.795
-    },
-    {
-      "word": "te",
-      "start": 235.795,
-      "end": 235.95
-    },
-    {
-      "word": "están",
-      "start": 235.95,
-      "end": 236.337
-    },
-    {
-      "word": "abandonando",
-      "start": 236.337,
-      "end": 237.19
-    },
-    {
-      "word": "hoy.",
-      "start": 237.19,
-      "end": 237.771
-    },
-    {
-      "word": "Tú",
-      "start": 237.771,
-      "end": 237.926
-    },
-    {
-      "word": "te",
-      "start": 237.926,
-      "end": 238.081
-    },
-    {
-      "word": "abandonaste",
-      "start": 238.081,
-      "end": 238.934
-    },
-    {
-      "word": "hace",
-      "start": 238.934,
-      "end": 239.244
-    },
-    {
-      "word": "meses",
-      "start": 239.244,
-      "end": 239.631
-    },
-    {
-      "word": "para",
-      "start": 239.631,
-      "end": 239.941
-    },
-    {
-      "word": "que",
-      "start": 239.941,
-      "end": 240.174
-    },
-    {
-      "word": "nadie",
-      "start": 240.174,
-      "end": 240.561
-    },
-    {
-      "word": "se",
-      "start": 240.561,
-      "end": 240.716
-    },
-    {
-      "word": "enojara",
-      "start": 240.716,
-      "end": 241.259
-    },
-    {
-      "word": "contigo».",
-      "start": 241.259,
-      "end": 242.15
-    },
-    {
-      "word": "A",
-      "start": 242.15,
-      "end": 242.308
-    },
-    {
-      "word": "la",
-      "start": 242.308,
-      "end": 242.466
-    },
-    {
-      "word": "mañana",
-      "start": 242.466,
-      "end": 242.94
-    },
-    {
-      "word": "siguiente,",
-      "start": 242.94,
-      "end": 243.825
-    },
-    {
-      "word": "Martín",
-      "start": 243.825,
-      "end": 244.299
-    },
-    {
-      "word": "despertó",
-      "start": 244.299,
-      "end": 244.931
-    },
-    {
-      "word": "con",
-      "start": 244.931,
-      "end": 245.168
-    },
-    {
-      "word": "apenas",
-      "start": 245.168,
-      "end": 245.642
-    },
-    {
-      "word": "cuatro",
-      "start": 245.642,
-      "end": 246.117
-    },
-    {
-      "word": "horas",
-      "start": 246.117,
-      "end": 246.512
-    },
-    {
-      "word": "en",
-      "start": 246.512,
-      "end": 246.67
-    },
-    {
-      "word": "el",
-      "start": 246.67,
-      "end": 246.828
-    },
-    {
-      "word": "reloj.",
-      "start": 246.828,
-      "end": 247.578
-    },
-    {
-      "word": "Antes",
-      "start": 247.578,
-      "end": 247.973
-    },
-    {
-      "word": "de",
-      "start": 247.973,
-      "end": 248.131
-    },
-    {
-      "word": "las",
-      "start": 248.131,
-      "end": 248.369
-    },
-    {
-      "word": "nueve,",
-      "start": 248.369,
-      "end": 248.937
-    },
-    {
-      "word": "sonaron",
-      "start": 248.937,
-      "end": 249.491
-    },
-    {
-      "word": "tres",
-      "start": 249.491,
-      "end": 249.807
-    },
-    {
-      "word": "golpes",
-      "start": 249.807,
-      "end": 250.281
-    },
-    {
-      "word": "secos",
-      "start": 250.281,
-      "end": 250.676
-    },
-    {
-      "word": "en",
-      "start": 250.676,
-      "end": 250.834
-    },
-    {
-      "word": "su",
-      "start": 250.834,
-      "end": 250.992
-    },
-    {
-      "word": "puerta.",
-      "start": 250.992,
-      "end": 251.821
-    },
-    {
-      "word": "Era",
-      "start": 251.821,
-      "end": 252.059
-    },
-    {
-      "word": "Don",
-      "start": 252.059,
-      "end": 252.296
-    },
-    {
-      "word": "Aurelio,",
-      "start": 252.296,
-      "end": 253.023
-    },
-    {
-      "word": "con",
-      "start": 253.023,
-      "end": 253.26
-    },
-    {
-      "word": "un",
-      "start": 253.26,
-      "end": 253.418
-    },
-    {
-      "word": "montón",
-      "start": 253.418,
-      "end": 253.892
-    },
-    {
-      "word": "de",
-      "start": 253.892,
-      "end": 254.05
-    },
-    {
-      "word": "papeles",
-      "start": 254.05,
-      "end": 254.603
+      "word": "caminando",
+      "start": 1.68,
+      "end": 2.401
     },
     {
       "word": "bajo",
-      "start": 254.603,
-      "end": 254.919
-    },
-    {
-      "word": "el",
-      "start": 254.919,
-      "end": 255.077
-    },
-    {
-      "word": "brazo",
-      "start": 255.077,
-      "end": 255.472
-    },
-    {
-      "word": "y",
-      "start": 255.472,
-      "end": 255.63
-    },
-    {
-      "word": "la",
-      "start": 255.63,
-      "end": 255.788
-    },
-    {
-      "word": "misma",
-      "start": 255.788,
-      "end": 256.183
-    },
-    {
-      "word": "frase",
-      "start": 256.183,
-      "end": 256.578
-    },
-    {
-      "word": "ensayada:",
-      "start": 256.578,
-      "end": 257.384
-    },
-    {
-      "word": "«Martín,",
-      "start": 257.384,
-      "end": 258.032
-    },
-    {
-      "word": "solo",
-      "start": 258.032,
-      "end": 258.348
-    },
-    {
-      "word": "un",
-      "start": 258.348,
-      "end": 258.506
-    },
-    {
-      "word": "favorcito,",
-      "start": 258.506,
-      "end": 259.391
-    },
-    {
-      "word": "tú",
-      "start": 259.391,
-      "end": 259.549
-    },
-    {
-      "word": "siempre",
-      "start": 259.549,
-      "end": 260.102
-    },
-    {
-      "word": "puedes».",
-      "start": 260.102,
-      "end": 260.932
-    },
-    {
-      "word": "El",
-      "start": 260.932,
-      "end": 261.09
-    },
-    {
-      "word": "estómago",
-      "start": 261.09,
-      "end": 261.722
-    },
-    {
-      "word": "de",
-      "start": 261.722,
-      "end": 261.88
-    },
-    {
-      "word": "Martín",
-      "start": 261.88,
-      "end": 262.354
-    },
-    {
-      "word": "se",
-      "start": 262.354,
-      "end": 262.512
-    },
-    {
-      "word": "apretó.",
-      "start": 262.512,
-      "end": 263.342
-    },
-    {
-      "word": "Su",
-      "start": 263.342,
-      "end": 263.5
-    },
-    {
-      "word": "mano",
-      "start": 263.5,
-      "end": 263.816
-    },
-    {
-      "word": "fue",
-      "start": 263.816,
-      "end": 264.053
-    },
-    {
-      "word": "directo",
-      "start": 264.053,
-      "end": 264.606
-    },
-    {
-      "word": "al",
-      "start": 264.606,
-      "end": 264.764
-    },
-    {
-      "word": "bolsillo",
-      "start": 264.764,
-      "end": 265.396
-    },
-    {
-      "word": "por",
-      "start": 265.396,
-      "end": 265.633
-    },
-    {
-      "word": "pura",
-      "start": 265.633,
-      "end": 265.949
-    },
-    {
-      "word": "costumbre.",
-      "start": 265.949,
-      "end": 267.016
-    },
-    {
-      "word": "El",
-      "start": 267.016,
-      "end": 267.174
-    },
-    {
-      "word": "miedo",
-      "start": 267.174,
-      "end": 267.569
-    },
-    {
-      "word": "le",
-      "start": 267.569,
-      "end": 267.727
-    },
-    {
-      "word": "susurraba",
-      "start": 267.727,
-      "end": 268.438
-    },
-    {
-      "word": "lo",
-      "start": 268.438,
-      "end": 268.596
-    },
-    {
-      "word": "de",
-      "start": 268.596,
-      "end": 268.755
-    },
-    {
-      "word": "siempre:",
-      "start": 268.755,
-      "end": 269.481
-    },
-    {
-      "word": "si",
-      "start": 269.481,
-      "end": 269.639
-    },
-    {
-      "word": "le",
-      "start": 269.639,
-      "end": 269.798
-    },
-    {
-      "word": "dices",
-      "start": 269.798,
-      "end": 270.193
-    },
-    {
-      "word": "que",
-      "start": 270.193,
-      "end": 270.43
-    },
-    {
-      "word": "no,",
-      "start": 270.43,
-      "end": 270.761
-    },
-    {
-      "word": "se",
-      "start": 270.761,
-      "end": 270.92
-    },
-    {
-      "word": "va",
-      "start": 270.92,
-      "end": 271.078
-    },
-    {
-      "word": "a",
-      "start": 271.078,
-      "end": 271.236
-    },
-    {
-      "word": "molestar;",
-      "start": 271.236,
-      "end": 272.042
-    },
-    {
-      "word": "vas",
-      "start": 272.042,
-      "end": 272.279
-    },
-    {
-      "word": "a",
-      "start": 272.279,
-      "end": 272.437
-    },
-    {
-      "word": "quedar",
-      "start": 272.437,
-      "end": 272.911
-    },
-    {
-      "word": "mal.",
-      "start": 272.911,
-      "end": 273.503
-    },
-    {
-      "word": "Martín",
-      "start": 273.503,
-      "end": 273.977
-    },
-    {
-      "word": "respiró",
-      "start": 273.977,
-      "end": 274.531
-    },
-    {
-      "word": "hondo.",
-      "start": 274.531,
-      "end": 275.281
-    },
-    {
-      "word": "Sacó",
-      "start": 275.281,
-      "end": 275.597
-    },
-    {
-      "word": "la",
-      "start": 275.597,
-      "end": 275.755
-    },
-    {
-      "word": "mano",
-      "start": 275.755,
-      "end": 276.071
-    },
-    {
-      "word": "del",
-      "start": 276.071,
-      "end": 276.308
-    },
-    {
-      "word": "bolsillo...",
-      "start": 276.308,
-      "end": 277.296
-    },
-    {
-      "word": "vacía.",
-      "start": 277.296,
-      "end": 278.047
-    },
-    {
-      "word": "Miró",
-      "start": 278.047,
-      "end": 278.363
-    },
-    {
-      "word": "a",
-      "start": 278.363,
-      "end": 278.521
-    },
-    {
-      "word": "Don",
-      "start": 278.521,
-      "end": 278.758
-    },
-    {
-      "word": "Aurelio",
-      "start": 278.758,
-      "end": 279.311
-    },
-    {
-      "word": "a",
-      "start": 279.311,
-      "end": 279.469
-    },
-    {
-      "word": "los",
-      "start": 279.469,
-      "end": 279.706
-    },
-    {
-      "word": "ojos",
-      "start": 279.706,
-      "end": 280.022
-    },
-    {
-      "word": "y,",
-      "start": 280.022,
-      "end": 280.354
-    },
-    {
-      "word": "sin",
-      "start": 280.354,
-      "end": 280.591
-    },
-    {
-      "word": "gritar,",
-      "start": 280.591,
-      "end": 281.239
-    },
-    {
-      "word": "sin",
-      "start": 281.239,
-      "end": 281.476
-    },
-    {
-      "word": "dar",
-      "start": 281.476,
-      "end": 281.713
-    },
-    {
-      "word": "diez",
-      "start": 281.713,
-      "end": 282.029
-    },
-    {
-      "word": "excusas",
-      "start": 282.029,
-      "end": 282.582
-    },
-    {
-      "word": "inventadas,",
-      "start": 282.582,
-      "end": 283.546
-    },
-    {
-      "word": "dijo",
-      "start": 283.546,
-      "end": 283.862
-    },
-    {
-      "word": "simplemente:",
-      "start": 283.862,
-      "end": 284.905
-    },
-    {
-      "word": "«Hoy",
-      "start": 284.905,
-      "end": 285.142
-    },
-    {
-      "word": "no",
-      "start": 285.142,
-      "end": 285.3
-    },
-    {
-      "word": "puedo,",
-      "start": 285.3,
-      "end": 285.869
-    },
-    {
-      "word": "Aurelio».",
-      "start": 285.869,
-      "end": 286.778
-    },
-    {
-      "word": "...",
-      "start": 286.778,
-      "end": 287.292
-    },
-    {
-      "word": "Hubo",
-      "start": 287.292,
-      "end": 287.608
-    },
-    {
-      "word": "un",
-      "start": 287.608,
-      "end": 287.766
-    },
-    {
-      "word": "silencio",
-      "start": 287.766,
-      "end": 288.398
-    },
-    {
-      "word": "incómodo",
-      "start": 288.398,
-      "end": 289.03
-    },
-    {
-      "word": "de",
-      "start": 289.03,
-      "end": 289.188
-    },
-    {
-      "word": "tres",
-      "start": 289.188,
-      "end": 289.504
-    },
-    {
-      "word": "segundos.",
-      "start": 289.504,
-      "end": 290.492
-    },
-    {
-      "word": "Don",
-      "start": 290.492,
-      "end": 290.729
-    },
-    {
-      "word": "Aurelio",
-      "start": 290.729,
-      "end": 291.282
-    },
-    {
-      "word": "frunció",
-      "start": 291.282,
-      "end": 291.835
-    },
-    {
-      "word": "el",
-      "start": 291.835,
-      "end": 291.993
-    },
-    {
-      "word": "ceño,",
-      "start": 291.993,
-      "end": 292.483
-    },
-    {
-      "word": "murmuró",
-      "start": 292.483,
-      "end": 293.036
-    },
-    {
-      "word": "algo",
-      "start": 293.036,
-      "end": 293.352
-    },
-    {
-      "word": "seco",
-      "start": 293.352,
-      "end": 293.668
-    },
-    {
-      "word": "y",
-      "start": 293.668,
-      "end": 293.826
-    },
-    {
-      "word": "se",
-      "start": 293.826,
-      "end": 293.984
-    },
-    {
-      "word": "dio",
-      "start": 293.984,
-      "end": 294.221
-    },
-    {
-      "word": "media",
-      "start": 294.221,
-      "end": 294.616
-    },
-    {
-      "word": "vuelta.",
-      "start": 294.616,
-      "end": 295.446
-    },
-    {
-      "word": "El",
-      "start": 295.446,
-      "end": 295.604
-    },
-    {
-      "word": "mundo",
-      "start": 295.604,
-      "end": 295.999
-    },
-    {
-      "word": "no",
-      "start": 295.999,
-      "end": 296.157
-    },
-    {
-      "word": "se",
-      "start": 296.157,
-      "end": 296.315
-    },
-    {
-      "word": "acabó.",
-      "start": 296.315,
-      "end": 297.066
-    },
-    {
-      "word": "La",
-      "start": 297.066,
-      "end": 297.224
-    },
-    {
-      "word": "casa",
-      "start": 297.224,
-      "end": 297.54
-    },
-    {
-      "word": "no",
-      "start": 297.54,
-      "end": 297.698
-    },
-    {
-      "word": "se",
-      "start": 297.698,
-      "end": 297.856
-    },
-    {
-      "word": "derrumbó.",
-      "start": 297.856,
-      "end": 298.844
-    },
-    {
-      "word": "Y",
-      "start": 298.844,
-      "end": 299.002
-    },
-    {
-      "word": "al",
-      "start": 299.002,
-      "end": 299.16
-    },
-    {
-      "word": "cerrar",
-      "start": 299.16,
-      "end": 299.634
-    },
-    {
-      "word": "la",
-      "start": 299.634,
-      "end": 299.792
-    },
-    {
-      "word": "puerta,",
-      "start": 299.792,
-      "end": 300.44
-    },
-    {
-      "word": "Martín",
-      "start": 300.44,
-      "end": 300.914
-    },
-    {
-      "word": "escuchó",
-      "start": 300.914,
-      "end": 301.467
-    },
-    {
-      "word": "un",
-      "start": 301.467,
-      "end": 301.625
-    },
-    {
-      "word": "sonido",
-      "start": 301.625,
-      "end": 302.099
-    },
-    {
-      "word": "que",
-      "start": 302.099,
-      "end": 302.336
-    },
-    {
-      "word": "llevaba",
-      "start": 302.336,
-      "end": 302.889
-    },
-    {
-      "word": "años",
-      "start": 302.889,
-      "end": 303.205
-    },
-    {
-      "word": "sin",
-      "start": 303.205,
-      "end": 303.442
-    },
-    {
-      "word": "oír:",
-      "start": 303.442,
-      "end": 303.853
-    },
-    {
-      "word": "...",
-      "start": 303.853,
-      "end": 304.367
-    },
-    {
-      "word": "tic...",
-      "start": 304.367,
-      "end": 304.959
-    },
-    {
-      "word": "tac.",
-      "start": 304.959,
-      "end": 305.552
-    },
-    {
-      "word": "La",
-      "start": 305.552,
-      "end": 305.71
-    },
-    {
-      "word": "aguja",
-      "start": 305.71,
-      "end": 306.105
-    },
-    {
-      "word": "de",
-      "start": 306.105,
-      "end": 306.263
-    },
-    {
-      "word": "su",
-      "start": 306.263,
-      "end": 306.421
-    },
-    {
-      "word": "reloj",
-      "start": 306.421,
-      "end": 306.816
-    },
-    {
-      "word": "volvió",
-      "start": 306.816,
-      "end": 307.29
-    },
-    {
-      "word": "a",
-      "start": 307.29,
-      "end": 307.448
-    },
-    {
-      "word": "moverse",
-      "start": 307.448,
-      "end": 308.001
-    },
-    {
-      "word": "con",
-      "start": 308.001,
-      "end": 308.239
-    },
-    {
-      "word": "fuerza,",
-      "start": 308.239,
-      "end": 308.886
-    },
-    {
-      "word": "y",
-      "start": 308.886,
-      "end": 309.044
+      "start": 2.401,
+      "end": 2.721
     },
     {
       "word": "una",
-      "start": 309.044,
-      "end": 309.282
+      "start": 2.721,
+      "end": 2.961
     },
     {
-      "word": "luz",
-      "start": 309.282,
-      "end": 309.519
+      "word": "lluvia",
+      "start": 2.961,
+      "end": 3.441
     },
     {
-      "word": "tibia",
-      "start": 309.519,
-      "end": 309.914
+      "word": "helada,",
+      "start": 3.441,
+      "end": 4.097
     },
     {
-      "word": "empezó",
-      "start": 309.914,
-      "end": 310.388
+      "word": "agotado,",
+      "start": 4.097,
+      "end": 4.833
     },
     {
-      "word": "a",
-      "start": 310.388,
-      "end": 310.546
-    },
-    {
-      "word": "devolverle",
-      "start": 310.546,
-      "end": 311.336
-    },
-    {
-      "word": "el",
-      "start": 311.336,
-      "end": 311.494
-    },
-    {
-      "word": "color",
-      "start": 311.494,
-      "end": 311.889
-    },
-    {
-      "word": "a",
-      "start": 311.889,
-      "end": 312.047
-    },
-    {
-      "word": "sus",
-      "start": 312.047,
-      "end": 312.284
-    },
-    {
-      "word": "manos.",
-      "start": 312.284,
-      "end": 313.035
-    },
-    {
-      "word": "Esa",
-      "start": 313.035,
-      "end": 313.272
-    },
-    {
-      "word": "tarde,",
-      "start": 313.272,
-      "end": 313.841
-    },
-    {
-      "word": "cuando",
-      "start": 313.841,
-      "end": 314.315
-    },
-    {
-      "word": "Sofía",
-      "start": 314.315,
-      "end": 314.71
-    },
-    {
-      "word": "le",
-      "start": 314.71,
-      "end": 314.868
-    },
-    {
-      "word": "preguntó",
-      "start": 314.868,
-      "end": 315.5
-    },
-    {
-      "word": "si",
-      "start": 315.5,
-      "end": 315.658
-    },
-    {
-      "word": "quería",
-      "start": 315.658,
-      "end": 316.132
-    },
-    {
-      "word": "ayudarla",
-      "start": 316.132,
-      "end": 316.764
-    },
-    {
-      "word": "a",
-      "start": 316.764,
-      "end": 316.922
-    },
-    {
-      "word": "arreglar",
-      "start": 316.922,
-      "end": 317.554
-    },
-    {
-      "word": "una",
-      "start": 317.554,
-      "end": 317.791
-    },
-    {
-      "word": "ventana",
-      "start": 317.791,
-      "end": 318.345
-    },
-    {
-      "word": "rota,",
-      "start": 318.345,
-      "end": 318.834
-    },
-    {
-      "word": "Martín",
-      "start": 318.834,
-      "end": 319.309
-    },
-    {
-      "word": "miró",
-      "start": 319.309,
-      "end": 319.625
-    },
-    {
-      "word": "su",
-      "start": 319.625,
-      "end": 319.783
-    },
-    {
-      "word": "reloj,",
-      "start": 319.783,
-      "end": 320.352
-    },
-    {
-      "word": "vio",
-      "start": 320.352,
-      "end": 320.589
+      "word": "hasta",
+      "start": 4.833,
+      "end": 5.233
     },
     {
       "word": "que",
-      "start": 320.589,
-      "end": 320.826
+      "start": 5.233,
+      "end": 5.474
     },
     {
-      "word": "tenía",
-      "start": 320.826,
-      "end": 321.221
-    },
-    {
-      "word": "ganas",
-      "start": 321.221,
-      "end": 321.616
-    },
-    {
-      "word": "y",
-      "start": 321.616,
-      "end": 321.774
-    },
-    {
-      "word": "tiempo",
-      "start": 321.774,
-      "end": 322.248
-    },
-    {
-      "word": "de",
-      "start": 322.248,
-      "end": 322.406
-    },
-    {
-      "word": "sobra,",
-      "start": 322.406,
-      "end": 322.975
-    },
-    {
-      "word": "y",
-      "start": 322.975,
-      "end": 323.133
-    },
-    {
-      "word": "dijo",
-      "start": 323.133,
-      "end": 323.449
-    },
-    {
-      "word": "«sí».",
-      "start": 323.449,
-      "end": 323.963
-    },
-    {
-      "word": "Pero",
-      "start": 323.963,
-      "end": 324.279
-    },
-    {
-      "word": "esta",
-      "start": 324.279,
-      "end": 324.595
-    },
-    {
-      "word": "vez",
-      "start": 324.595,
-      "end": 324.832
-    },
-    {
-      "word": "fue",
-      "start": 324.832,
-      "end": 325.069
-    },
-    {
-      "word": "distinto.",
-      "start": 325.069,
-      "end": 326.057
-    },
-    {
-      "word": "No",
-      "start": 326.057,
-      "end": 326.215
-    },
-    {
-      "word": "era",
-      "start": 326.215,
-      "end": 326.452
-    },
-    {
-      "word": "un",
-      "start": 326.452,
-      "end": 326.61
-    },
-    {
-      "word": "«sí»",
-      "start": 326.61,
-      "end": 326.768
-    },
-    {
-      "word": "comprado",
-      "start": 326.768,
-      "end": 327.4
-    },
-    {
-      "word": "con",
-      "start": 327.4,
-      "end": 327.637
-    },
-    {
-      "word": "culpa;",
-      "start": 327.637,
-      "end": 328.206
-    },
-    {
-      "word": "era",
-      "start": 328.206,
-      "end": 328.443
-    },
-    {
-      "word": "un",
-      "start": 328.443,
-      "end": 328.601
-    },
-    {
-      "word": "«sí»",
-      "start": 328.601,
-      "end": 328.759
-    },
-    {
-      "word": "verdadero.",
-      "start": 328.759,
-      "end": 329.826
-    },
-    {
-      "word": "Porque",
-      "start": 329.826,
-      "end": 330.3
-    },
-    {
-      "word": "un",
-      "start": 330.3,
-      "end": 330.458
-    },
-    {
-      "word": "«sí»",
-      "start": 330.458,
-      "end": 330.616
-    },
-    {
-      "word": "solo",
-      "start": 330.616,
-      "end": 330.932
-    },
-    {
-      "word": "tiene",
-      "start": 330.932,
-      "end": 331.327
-    },
-    {
-      "word": "valor",
-      "start": 331.327,
-      "end": 331.722
-    },
-    {
-      "word": "cuando",
-      "start": 331.722,
-      "end": 332.196
-    },
-    {
-      "word": "también",
-      "start": 332.196,
-      "end": 332.749
-    },
-    {
-      "word": "eres",
-      "start": 332.749,
-      "end": 333.065
-    },
-    {
-      "word": "libre",
-      "start": 333.065,
-      "end": 333.46
-    },
-    {
-      "word": "de",
-      "start": 333.46,
-      "end": 333.618
-    },
-    {
-      "word": "decir",
-      "start": 333.618,
-      "end": 334.013
-    },
-    {
-      "word": "«no».",
-      "start": 334.013,
-      "end": 334.527
-    },
-    {
-      "word": "Esta",
-      "start": 334.527,
-      "end": 334.843
-    },
-    {
-      "word": "semana,",
-      "start": 334.843,
-      "end": 335.491
-    },
-    {
-      "word": "cuando",
-      "start": 335.491,
-      "end": 335.965
-    },
-    {
-      "word": "alguien",
-      "start": 335.965,
-      "end": 336.518
-    },
-    {
-      "word": "golpee",
-      "start": 336.518,
-      "end": 336.992
-    },
-    {
-      "word": "tu",
-      "start": 336.992,
-      "end": 337.15
-    },
-    {
-      "word": "puerta",
-      "start": 337.15,
-      "end": 337.624
-    },
-    {
-      "word": "pidiendo",
-      "start": 337.624,
-      "end": 338.256
-    },
-    {
-      "word": "una",
-      "start": 338.256,
-      "end": 338.494
-    },
-    {
-      "word": "hora",
-      "start": 338.494,
-      "end": 338.81
-    },
-    {
-      "word": "que",
-      "start": 338.81,
-      "end": 339.047
-    },
-    {
-      "word": "ya",
-      "start": 339.047,
-      "end": 339.205
-    },
-    {
-      "word": "no",
-      "start": 339.205,
-      "end": 339.363
-    },
-    {
-      "word": "te",
-      "start": 339.363,
-      "end": 339.521
-    },
-    {
-      "word": "queda,",
-      "start": 339.521,
-      "end": 340.09
-    },
-    {
-      "word": "recuerda",
-      "start": 340.09,
-      "end": 340.722
-    },
-    {
-      "word": "el",
-      "start": 340.722,
-      "end": 340.88
-    },
-    {
-      "word": "reloj",
-      "start": 340.88,
-      "end": 341.275
-    },
-    {
-      "word": "de",
-      "start": 341.275,
-      "end": 341.433
-    },
-    {
-      "word": "Martín.",
-      "start": 341.433,
-      "end": 342.263
-    },
-    {
-      "word": "Cuidar",
-      "start": 342.263,
-      "end": 342.737
-    },
-    {
-      "word": "tu",
-      "start": 342.737,
-      "end": 342.895
-    },
-    {
-      "word": "tiempo",
-      "start": 342.895,
-      "end": 343.369
-    },
-    {
-      "word": "no",
-      "start": 343.369,
-      "end": 343.527
-    },
-    {
-      "word": "te",
-      "start": 343.527,
-      "end": 343.685
-    },
-    {
-      "word": "vuelve",
-      "start": 343.685,
-      "end": 344.159
-    },
-    {
-      "word": "egoísta.",
-      "start": 344.159,
-      "end": 345.068
-    },
-    {
-      "word": "Es",
-      "start": 345.068,
-      "end": 345.226
-    },
-    {
-      "word": "la",
-      "start": 345.226,
-      "end": 345.384
-    },
-    {
-      "word": "única",
-      "start": 345.384,
-      "end": 345.779
-    },
-    {
-      "word": "forma",
-      "start": 345.779,
-      "end": 346.174
-    },
-    {
-      "word": "de",
-      "start": 346.174,
-      "end": 346.332
-    },
-    {
-      "word": "seguir",
-      "start": 346.332,
-      "end": 346.806
-    },
-    {
-      "word": "existiendo",
-      "start": 346.806,
-      "end": 347.596
-    },
-    {
-      "word": "para",
-      "start": 347.596,
-      "end": 347.912
+      "word": "encuentras",
+      "start": 5.474,
+      "end": 6.274
     },
     {
       "word": "las",
-      "start": 347.912,
-      "end": 348.149
+      "start": 6.274,
+      "end": 6.514
     },
     {
-      "word": "personas",
-      "start": 348.149,
-      "end": 348.781
+      "word": "luces",
+      "start": 6.514,
+      "end": 6.914
     },
     {
-      "word": "que",
-      "start": 348.781,
-      "end": 349.018
+      "word": "cálidas",
+      "start": 6.914,
+      "end": 7.474
     },
     {
       "word": "de",
-      "start": 349.018,
-      "end": 349.176
+      "start": 7.474,
+      "end": 7.634
     },
     {
-      "word": "verdad",
-      "start": 349.176,
-      "end": 349.651
+      "word": "un",
+      "start": 7.634,
+      "end": 7.794
     },
     {
-      "word": "importan...",
-      "start": 349.651,
-      "end": 350.638
+      "word": "antiguo",
+      "start": 7.794,
+      "end": 8.354
     },
     {
-      "word": "empezando",
-      "start": 350.638,
-      "end": 351.349
+      "word": "hotel",
+      "start": 8.354,
+      "end": 8.755
+    },
+    {
+      "word": "de",
+      "start": 8.755,
+      "end": 8.915
+    },
+    {
+      "word": "cien",
+      "start": 8.915,
+      "end": 9.235
+    },
+    {
+      "word": "pisos.",
+      "start": 9.235,
+      "end": 9.995
+    },
+    {
+      "word": "En",
+      "start": 9.995,
+      "end": 10.155
+    },
+    {
+      "word": "la",
+      "start": 10.155,
+      "end": 10.315
+    },
+    {
+      "word": "recepción,",
+      "start": 10.315,
+      "end": 11.211
+    },
+    {
+      "word": "un",
+      "start": 11.211,
+      "end": 11.371
+    },
+    {
+      "word": "hombre",
+      "start": 11.371,
+      "end": 11.851
+    },
+    {
+      "word": "de",
+      "start": 11.851,
+      "end": 12.011
+    },
+    {
+      "word": "uniforme",
+      "start": 12.011,
+      "end": 12.652
+    },
+    {
+      "word": "burdeos",
+      "start": 12.652,
+      "end": 13.212
+    },
+    {
+      "word": "te",
+      "start": 13.212,
+      "end": 13.372
+    },
+    {
+      "word": "tiende",
+      "start": 13.372,
+      "end": 13.852
+    },
+    {
+      "word": "dos",
+      "start": 13.852,
+      "end": 14.092
+    },
+    {
+      "word": "llaves",
+      "start": 14.092,
+      "end": 14.572
+    },
+    {
+      "word": "sobre",
+      "start": 14.572,
+      "end": 14.972
+    },
+    {
+      "word": "el",
+      "start": 14.972,
+      "end": 15.132
+    },
+    {
+      "word": "mostrador.",
+      "start": 15.132,
+      "end": 16.213
+    },
+    {
+      "word": "Con",
+      "start": 16.213,
+      "end": 16.453
+    },
+    {
+      "word": "la",
+      "start": 16.453,
+      "end": 16.613
+    },
+    {
+      "word": "primera",
+      "start": 16.613,
+      "end": 17.173
+    },
+    {
+      "word": "puedes",
+      "start": 17.173,
+      "end": 17.653
+    },
+    {
+      "word": "entrar",
+      "start": 17.653,
+      "end": 18.133
+    },
+    {
+      "word": "ahora",
+      "start": 18.133,
+      "end": 18.533
+    },
+    {
+      "word": "mismo",
+      "start": 18.533,
+      "end": 18.933
+    },
+    {
+      "word": "a",
+      "start": 18.933,
+      "end": 19.093
+    },
+    {
+      "word": "la",
+      "start": 19.093,
+      "end": 19.254
+    },
+    {
+      "word": "habitación",
+      "start": 19.254,
+      "end": 20.054
+    },
+    {
+      "word": "ciento",
+      "start": 20.054,
+      "end": 20.534
+    },
+    {
+      "word": "uno:",
+      "start": 20.534,
+      "end": 20.95
+    },
+    {
+      "word": "cama",
+      "start": 20.95,
+      "end": 21.27
+    },
+    {
+      "word": "tibia,",
+      "start": 21.27,
+      "end": 21.846
+    },
+    {
+      "word": "chimenea",
+      "start": 21.846,
+      "end": 22.486
+    },
+    {
+      "word": "encendida",
+      "start": 22.486,
+      "end": 23.207
+    },
+    {
+      "word": "y",
+      "start": 23.207,
+      "end": 23.367
+    },
+    {
+      "word": "silencio.",
+      "start": 23.367,
+      "end": 24.367
+    },
+    {
+      "word": "Con",
+      "start": 24.367,
+      "end": 24.607
+    },
+    {
+      "word": "la",
+      "start": 24.607,
+      "end": 24.767
+    },
+    {
+      "word": "segunda",
+      "start": 24.767,
+      "end": 25.327
+    },
+    {
+      "word": "—una",
+      "start": 25.327,
+      "end": 25.567
+    },
+    {
+      "word": "llave",
+      "start": 25.567,
+      "end": 25.967
+    },
+    {
+      "word": "maestra",
+      "start": 25.967,
+      "end": 26.528
+    },
+    {
+      "word": "de",
+      "start": 26.528,
+      "end": 26.688
+    },
+    {
+      "word": "latón",
+      "start": 26.688,
+      "end": 27.088
+    },
+    {
+      "word": "dorado—",
+      "start": 27.088,
+      "end": 27.568
+    },
+    {
+      "word": "puedes",
+      "start": 27.568,
+      "end": 28.048
+    },
+    {
+      "word": "subir",
+      "start": 28.048,
+      "end": 28.448
+    },
+    {
+      "word": "piso",
+      "start": 28.448,
+      "end": 28.768
     },
     {
       "word": "por",
-      "start": 351.349,
-      "end": 351.586
+      "start": 28.768,
+      "end": 29.008
     },
     {
-      "word": "ti.",
-      "start": 351.586,
-      "end": 352.1
+      "word": "piso",
+      "start": 29.008,
+      "end": 29.328
+    },
+    {
+      "word": "y",
+      "start": 29.328,
+      "end": 29.488
+    },
+    {
+      "word": "revisar",
+      "start": 29.488,
+      "end": 30.049
+    },
+    {
+      "word": "mil",
+      "start": 30.049,
+      "end": 30.289
+    },
+    {
+      "word": "puertas",
+      "start": 30.289,
+      "end": 30.849
+    },
+    {
+      "word": "antes",
+      "start": 30.849,
+      "end": 31.249
+    },
+    {
+      "word": "de",
+      "start": 31.249,
+      "end": 31.409
+    },
+    {
+      "word": "elegir,",
+      "start": 31.409,
+      "end": 32.065
+    },
+    {
+      "word": "por",
+      "start": 32.065,
+      "end": 32.305
+    },
+    {
+      "word": "si",
+      "start": 32.305,
+      "end": 32.465
+    },
+    {
+      "word": "arriba",
+      "start": 32.465,
+      "end": 32.945
+    },
+    {
+      "word": "existe",
+      "start": 32.945,
+      "end": 33.426
+    },
+    {
+      "word": "una",
+      "start": 33.426,
+      "end": 33.666
+    },
+    {
+      "word": "habitación",
+      "start": 33.666,
+      "end": 34.466
+    },
+    {
+      "word": "todavía",
+      "start": 34.466,
+      "end": 35.026
+    },
+    {
+      "word": "mejor.",
+      "start": 35.026,
+      "end": 35.786
+    },
+    {
+      "word": "¿Cuál",
+      "start": 35.786,
+      "end": 36.106
+    },
+    {
+      "word": "tomas?",
+      "start": 36.106,
+      "end": 36.867
+    },
+    {
+      "word": "La",
+      "start": 36.867,
+      "end": 37.027
+    },
+    {
+      "word": "respuesta",
+      "start": 37.027,
+      "end": 37.747
+    },
+    {
+      "word": "explica",
+      "start": 37.747,
+      "end": 38.307
+    },
+    {
+      "word": "por",
+      "start": 38.307,
+      "end": 38.547
+    },
+    {
+      "word": "qué",
+      "start": 38.547,
+      "end": 38.787
+    },
+    {
+      "word": "hoy,",
+      "start": 38.787,
+      "end": 39.203
+    },
+    {
+      "word": "teniendo",
+      "start": 39.203,
+      "end": 39.843
+    },
+    {
+      "word": "más",
+      "start": 39.843,
+      "end": 40.083
+    },
+    {
+      "word": "opciones",
+      "start": 40.083,
+      "end": 40.724
+    },
+    {
+      "word": "que",
+      "start": 40.724,
+      "end": 40.964
+    },
+    {
+      "word": "cualquier",
+      "start": 40.964,
+      "end": 41.684
+    },
+    {
+      "word": "generación",
+      "start": 41.684,
+      "end": 42.484
+    },
+    {
+      "word": "en",
+      "start": 42.484,
+      "end": 42.644
+    },
+    {
+      "word": "la",
+      "start": 42.644,
+      "end": 42.804
+    },
+    {
+      "word": "historia,",
+      "start": 42.804,
+      "end": 43.62
+    },
+    {
+      "word": "vivimos",
+      "start": 43.62,
+      "end": 44.181
+    },
+    {
+      "word": "más",
+      "start": 44.181,
+      "end": 44.421
+    },
+    {
+      "word": "cansados",
+      "start": 44.421,
+      "end": 45.061
+    },
+    {
+      "word": "y",
+      "start": 45.061,
+      "end": 45.221
+    },
+    {
+      "word": "más",
+      "start": 45.221,
+      "end": 45.461
+    },
+    {
+      "word": "insatisfechos",
+      "start": 45.461,
+      "end": 46.501
+    },
+    {
+      "word": "que",
+      "start": 46.501,
+      "end": 46.741
+    },
+    {
+      "word": "nunca.",
+      "start": 46.741,
+      "end": 47.502
+    },
+    {
+      "word": "Esta",
+      "start": 47.502,
+      "end": 47.822
+    },
+    {
+      "word": "es",
+      "start": 47.822,
+      "end": 47.982
+    },
+    {
+      "word": "la",
+      "start": 47.982,
+      "end": 48.142
+    },
+    {
+      "word": "parábola",
+      "start": 48.142,
+      "end": 48.782
+    },
+    {
+      "word": "del",
+      "start": 48.782,
+      "end": 49.022
+    },
+    {
+      "word": "hotel",
+      "start": 49.022,
+      "end": 49.422
+    },
+    {
+      "word": "de",
+      "start": 49.422,
+      "end": 49.582
+    },
+    {
+      "word": "las",
+      "start": 49.582,
+      "end": 49.822
+    },
+    {
+      "word": "mil",
+      "start": 49.822,
+      "end": 50.062
+    },
+    {
+      "word": "puertas.",
+      "start": 50.062,
+      "end": 50.983
+    },
+    {
+      "word": "Se",
+      "start": 50.983,
+      "end": 51.143
+    },
+    {
+      "word": "llamaba",
+      "start": 51.143,
+      "end": 51.703
+    },
+    {
+      "word": "Julián,",
+      "start": 51.703,
+      "end": 52.359
+    },
+    {
+      "word": "y",
+      "start": 52.359,
+      "end": 52.519
+    },
+    {
+      "word": "aquella",
+      "start": 52.519,
+      "end": 53.079
+    },
+    {
+      "word": "noche",
+      "start": 53.079,
+      "end": 53.479
+    },
+    {
+      "word": "solo",
+      "start": 53.479,
+      "end": 53.799
+    },
+    {
+      "word": "quería",
+      "start": 53.799,
+      "end": 54.28
+    },
+    {
+      "word": "dormir.",
+      "start": 54.28,
+      "end": 55.12
+    },
+    {
+      "word": "Cuando",
+      "start": 55.12,
+      "end": 55.6
+    },
+    {
+      "word": "el",
+      "start": 55.6,
+      "end": 55.76
+    },
+    {
+      "word": "recepcionista",
+      "start": 55.76,
+      "end": 56.8
+    },
+    {
+      "word": "le",
+      "start": 56.8,
+      "end": 56.96
+    },
+    {
+      "word": "mostró",
+      "start": 56.96,
+      "end": 57.44
+    },
+    {
+      "word": "la",
+      "start": 57.44,
+      "end": 57.6
+    },
+    {
+      "word": "llave",
+      "start": 57.6,
+      "end": 58.001
+    },
+    {
+      "word": "de",
+      "start": 58.001,
+      "end": 58.161
+    },
+    {
+      "word": "la",
+      "start": 58.161,
+      "end": 58.321
+    },
+    {
+      "word": "ciento",
+      "start": 58.321,
+      "end": 58.801
+    },
+    {
+      "word": "uno,",
+      "start": 58.801,
+      "end": 59.217
+    },
+    {
+      "word": "Julián",
+      "start": 59.217,
+      "end": 59.697
+    },
+    {
+      "word": "sintió",
+      "start": 59.697,
+      "end": 60.177
+    },
+    {
+      "word": "un",
+      "start": 60.177,
+      "end": 60.337
+    },
+    {
+      "word": "alivio",
+      "start": 60.337,
+      "end": 60.817
+    },
+    {
+      "word": "inmediato.",
+      "start": 60.817,
+      "end": 61.898
+    },
+    {
+      "word": "Incluso",
+      "start": 61.898,
+      "end": 62.458
+    },
+    {
+      "word": "vio",
+      "start": 62.458,
+      "end": 62.698
+    },
+    {
+      "word": "a",
+      "start": 62.698,
+      "end": 62.858
+    },
+    {
+      "word": "Elena,",
+      "start": 62.858,
+      "end": 63.434
+    },
+    {
+      "word": "otra",
+      "start": 63.434,
+      "end": 63.754
+    },
+    {
+      "word": "viajera",
+      "start": 63.754,
+      "end": 64.314
+    },
+    {
+      "word": "que",
+      "start": 64.314,
+      "end": 64.554
+    },
+    {
+      "word": "acababa",
+      "start": 64.554,
+      "end": 65.115
+    },
+    {
+      "word": "de",
+      "start": 65.115,
+      "end": 65.275
+    },
+    {
+      "word": "entrar",
+      "start": 65.275,
+      "end": 65.755
+    },
+    {
+      "word": "al",
+      "start": 65.755,
+      "end": 65.915
+    },
+    {
+      "word": "primer",
+      "start": 65.915,
+      "end": 66.395
+    },
+    {
+      "word": "piso,",
+      "start": 66.395,
+      "end": 66.891
+    },
+    {
+      "word": "sentarse",
+      "start": 66.891,
+      "end": 67.531
+    },
+    {
+      "word": "tranquila",
+      "start": 67.531,
+      "end": 68.252
+    },
+    {
+      "word": "frente",
+      "start": 68.252,
+      "end": 68.732
+    },
+    {
+      "word": "al",
+      "start": 68.732,
+      "end": 68.892
+    },
+    {
+      "word": "fuego",
+      "start": 68.892,
+      "end": 69.292
+    },
+    {
+      "word": "con",
+      "start": 69.292,
+      "end": 69.532
+    },
+    {
+      "word": "los",
+      "start": 69.532,
+      "end": 69.772
+    },
+    {
+      "word": "ojos",
+      "start": 69.772,
+      "end": 70.092
+    },
+    {
+      "word": "cerrados.",
+      "start": 70.092,
+      "end": 71.092
+    },
+    {
+      "word": "Pero",
+      "start": 71.092,
+      "end": 71.412
+    },
+    {
+      "word": "justo",
+      "start": 71.412,
+      "end": 71.813
+    },
+    {
+      "word": "antes",
+      "start": 71.813,
+      "end": 72.213
+    },
+    {
+      "word": "de",
+      "start": 72.213,
+      "end": 72.373
+    },
+    {
+      "word": "tomar",
+      "start": 72.373,
+      "end": 72.773
+    },
+    {
+      "word": "esa",
+      "start": 72.773,
+      "end": 73.013
+    },
+    {
+      "word": "llave,",
+      "start": 73.013,
+      "end": 73.589
+    },
+    {
+      "word": "el",
+      "start": 73.589,
+      "end": 73.749
+    },
+    {
+      "word": "recepcionista",
+      "start": 73.749,
+      "end": 74.789
+    },
+    {
+      "word": "dejó",
+      "start": 74.789,
+      "end": 75.11
+    },
+    {
+      "word": "caer",
+      "start": 75.11,
+      "end": 75.43
+    },
+    {
+      "word": "la",
+      "start": 75.43,
+      "end": 75.59
+    },
+    {
+      "word": "llave",
+      "start": 75.59,
+      "end": 75.99
+    },
+    {
+      "word": "maestra",
+      "start": 75.99,
+      "end": 76.55
+    },
+    {
+      "word": "sobre",
+      "start": 76.55,
+      "end": 76.95
+    },
+    {
+      "word": "la",
+      "start": 76.95,
+      "end": 77.11
+    },
+    {
+      "word": "madera",
+      "start": 77.11,
+      "end": 77.59
+    },
+    {
+      "word": "con",
+      "start": 77.59,
+      "end": 77.83
+    },
+    {
+      "word": "un",
+      "start": 77.83,
+      "end": 77.99
+    },
+    {
+      "word": "brillo",
+      "start": 77.99,
+      "end": 78.47
+    },
+    {
+      "word": "suave",
+      "start": 78.47,
+      "end": 78.871
+    },
+    {
+      "word": "y",
+      "start": 78.871,
+      "end": 79.031
+    },
+    {
+      "word": "susurró:",
+      "start": 79.031,
+      "end": 79.767
+    },
+    {
+      "word": "«Casi",
+      "start": 79.767,
+      "end": 80.087
+    },
+    {
+      "word": "todos",
+      "start": 80.087,
+      "end": 80.487
+    },
+    {
+      "word": "suben",
+      "start": 80.487,
+      "end": 80.887
+    },
+    {
+      "word": "al",
+      "start": 80.887,
+      "end": 81.047
+    },
+    {
+      "word": "menos",
+      "start": 81.047,
+      "end": 81.447
+    },
+    {
+      "word": "un",
+      "start": 81.447,
+      "end": 81.607
+    },
+    {
+      "word": "par",
+      "start": 81.607,
+      "end": 81.847
+    },
+    {
+      "word": "de",
+      "start": 81.847,
+      "end": 82.007
+    },
+    {
+      "word": "pisos.",
+      "start": 82.007,
+      "end": 82.768
+    },
+    {
+      "word": "Nunca",
+      "start": 82.768,
+      "end": 83.168
+    },
+    {
+      "word": "se",
+      "start": 83.168,
+      "end": 83.328
+    },
+    {
+      "word": "sabe",
+      "start": 83.328,
+      "end": 83.648
+    },
+    {
+      "word": "qué",
+      "start": 83.648,
+      "end": 83.888
+    },
+    {
+      "word": "vista",
+      "start": 83.888,
+      "end": 84.288
+    },
+    {
+      "word": "hay",
+      "start": 84.288,
+      "end": 84.528
+    },
+    {
+      "word": "arriba».",
+      "start": 84.528,
+      "end": 85.368
+    },
+    {
+      "word": "Una",
+      "start": 85.368,
+      "end": 85.609
+    },
+    {
+      "word": "sola",
+      "start": 85.609,
+      "end": 85.929
+    },
+    {
+      "word": "pregunta",
+      "start": 85.929,
+      "end": 86.569
+    },
+    {
+      "word": "se",
+      "start": 86.569,
+      "end": 86.729
+    },
+    {
+      "word": "clavó",
+      "start": 86.729,
+      "end": 87.129
+    },
+    {
+      "word": "en",
+      "start": 87.129,
+      "end": 87.289
+    },
+    {
+      "word": "la",
+      "start": 87.289,
+      "end": 87.449
+    },
+    {
+      "word": "cabeza",
+      "start": 87.449,
+      "end": 87.929
+    },
+    {
+      "word": "de",
+      "start": 87.929,
+      "end": 88.089
+    },
+    {
+      "word": "Julián:",
+      "start": 88.089,
+      "end": 88.745
+    },
+    {
+      "word": "¿y",
+      "start": 88.745,
+      "end": 88.905
+    },
+    {
+      "word": "si",
+      "start": 88.905,
+      "end": 89.066
+    },
+    {
+      "word": "me",
+      "start": 89.066,
+      "end": 89.226
+    },
+    {
+      "word": "conformo",
+      "start": 89.226,
+      "end": 89.866
+    },
+    {
+      "word": "demasiado",
+      "start": 89.866,
+      "end": 90.586
+    },
+    {
+      "word": "rápido?",
+      "start": 90.586,
+      "end": 91.426
+    },
+    {
+      "word": "En",
+      "start": 91.426,
+      "end": 91.586
+    },
+    {
+      "word": "nuestro",
+      "start": 91.586,
+      "end": 92.146
+    },
+    {
+      "word": "mundo",
+      "start": 92.146,
+      "end": 92.546
+    },
+    {
+      "word": "nos",
+      "start": 92.546,
+      "end": 92.787
+    },
+    {
+      "word": "enseñaron",
+      "start": 92.787,
+      "end": 93.507
+    },
+    {
+      "word": "que",
+      "start": 93.507,
+      "end": 93.747
+    },
+    {
+      "word": "elegir",
+      "start": 93.747,
+      "end": 94.227
+    },
+    {
+      "word": "pronto",
+      "start": 94.227,
+      "end": 94.707
+    },
+    {
+      "word": "es",
+      "start": 94.707,
+      "end": 94.867
+    },
+    {
+      "word": "perder.",
+      "start": 94.867,
+      "end": 95.707
+    },
+    {
+      "word": "Que",
+      "start": 95.707,
+      "end": 95.947
+    },
+    {
+      "word": "siempre",
+      "start": 95.947,
+      "end": 96.508
+    },
+    {
+      "word": "hay",
+      "start": 96.508,
+      "end": 96.748
+    },
+    {
+      "word": "un",
+      "start": 96.748,
+      "end": 96.908
+    },
+    {
+      "word": "trabajo",
+      "start": 96.908,
+      "end": 97.468
+    },
+    {
+      "word": "más",
+      "start": 97.468,
+      "end": 97.708
+    },
+    {
+      "word": "brillante,",
+      "start": 97.708,
+      "end": 98.604
+    },
+    {
+      "word": "una",
+      "start": 98.604,
+      "end": 98.844
+    },
+    {
+      "word": "ciudad",
+      "start": 98.844,
+      "end": 99.324
+    },
+    {
+      "word": "más",
+      "start": 99.324,
+      "end": 99.565
+    },
+    {
+      "word": "perfecta,",
+      "start": 99.565,
+      "end": 100.381
+    },
+    {
+      "word": "una",
+      "start": 100.381,
+      "end": 100.621
+    },
+    {
+      "word": "pareja",
+      "start": 100.621,
+      "end": 101.101
+    },
+    {
+      "word": "sin",
+      "start": 101.101,
+      "end": 101.341
+    },
+    {
+      "word": "ningún",
+      "start": 101.341,
+      "end": 101.821
+    },
+    {
+      "word": "defecto",
+      "start": 101.821,
+      "end": 102.381
+    },
+    {
+      "word": "escondida",
+      "start": 102.381,
+      "end": 103.102
+    },
+    {
+      "word": "en",
+      "start": 103.102,
+      "end": 103.262
+    },
+    {
+      "word": "el",
+      "start": 103.262,
+      "end": 103.422
+    },
+    {
+      "word": "piso",
+      "start": 103.422,
+      "end": 103.742
+    },
+    {
+      "word": "siguiente.",
+      "start": 103.742,
+      "end": 104.822
+    },
+    {
+      "word": "Así",
+      "start": 104.822,
+      "end": 105.062
+    },
+    {
+      "word": "que",
+      "start": 105.062,
+      "end": 105.302
+    },
+    {
+      "word": "Julián",
+      "start": 105.302,
+      "end": 105.782
+    },
+    {
+      "word": "devolvió",
+      "start": 105.782,
+      "end": 106.422
+    },
+    {
+      "word": "la",
+      "start": 106.422,
+      "end": 106.583
+    },
+    {
+      "word": "llave",
+      "start": 106.583,
+      "end": 106.983
+    },
+    {
+      "word": "ciento",
+      "start": 106.983,
+      "end": 107.463
+    },
+    {
+      "word": "uno,",
+      "start": 107.463,
+      "end": 107.879
+    },
+    {
+      "word": "tomó",
+      "start": 107.879,
+      "end": 108.199
+    },
+    {
+      "word": "la",
+      "start": 108.199,
+      "end": 108.359
+    },
+    {
+      "word": "llave",
+      "start": 108.359,
+      "end": 108.759
+    },
+    {
+      "word": "maestra",
+      "start": 108.759,
+      "end": 109.319
+    },
+    {
+      "word": "y",
+      "start": 109.319,
+      "end": 109.479
+    },
+    {
+      "word": "entró",
+      "start": 109.479,
+      "end": 109.879
+    },
+    {
+      "word": "al",
+      "start": 109.879,
+      "end": 110.04
+    },
+    {
+      "word": "ascensor",
+      "start": 110.04,
+      "end": 110.68
+    },
+    {
+      "word": "de",
+      "start": 110.68,
+      "end": 110.84
+    },
+    {
+      "word": "rejilla.",
+      "start": 110.84,
+      "end": 111.76
+    },
+    {
+      "word": "En",
+      "start": 111.76,
+      "end": 111.915
+    },
+    {
+      "word": "el",
+      "start": 111.915,
+      "end": 112.071
+    },
+    {
+      "word": "piso",
+      "start": 112.071,
+      "end": 112.381
+    },
+    {
+      "word": "catorce",
+      "start": 112.381,
+      "end": 112.925
+    },
+    {
+      "word": "abrió",
+      "start": 112.925,
+      "end": 113.313
+    },
+    {
+      "word": "la",
+      "start": 113.313,
+      "end": 113.469
+    },
+    {
+      "word": "puerta",
+      "start": 113.469,
+      "end": 113.935
+    },
+    {
+      "word": "cuatrocientos",
+      "start": 113.935,
+      "end": 114.944
+    },
+    {
+      "word": "dos:",
+      "start": 114.944,
+      "end": 115.348
+    },
+    {
+      "word": "tenía",
+      "start": 115.348,
+      "end": 115.736
+    },
+    {
+      "word": "balcón",
+      "start": 115.736,
+      "end": 116.202
+    },
+    {
+      "word": "y",
+      "start": 116.202,
+      "end": 116.358
+    },
+    {
+      "word": "sábanas",
+      "start": 116.358,
+      "end": 116.901
+    },
+    {
+      "word": "de",
+      "start": 116.901,
+      "end": 117.057
+    },
+    {
+      "word": "lino.",
+      "start": 117.057,
+      "end": 117.717
+    },
+    {
+      "word": "«Es",
+      "start": 117.717,
+      "end": 117.872
+    },
+    {
+      "word": "hermosa»,",
+      "start": 117.872,
+      "end": 118.587
+    },
+    {
+      "word": "pensó",
+      "start": 118.587,
+      "end": 118.975
+    },
+    {
+      "word": "Julián...",
+      "start": 118.975,
+      "end": 119.79
+    },
+    {
+      "word": "«pero",
+      "start": 119.79,
+      "end": 120.101
+    },
+    {
+      "word": "si",
+      "start": 120.101,
+      "end": 120.256
+    },
+    {
+      "word": "el",
+      "start": 120.256,
+      "end": 120.412
+    },
+    {
+      "word": "piso",
+      "start": 120.412,
+      "end": 120.722
+    },
+    {
+      "word": "catorce",
+      "start": 120.722,
+      "end": 121.266
+    },
+    {
+      "word": "es",
+      "start": 121.266,
+      "end": 121.421
+    },
+    {
+      "word": "así,",
+      "start": 121.421,
+      "end": 121.825
+    },
+    {
+      "word": "¿cómo",
+      "start": 121.825,
+      "end": 122.136
+    },
+    {
+      "word": "será",
+      "start": 122.136,
+      "end": 122.446
+    },
+    {
+      "word": "el",
+      "start": 122.446,
+      "end": 122.602
+    },
+    {
+      "word": "treinta?»",
+      "start": 122.602,
+      "end": 123.145
+    },
+    {
+      "word": "Cerró",
+      "start": 123.145,
+      "end": 123.534
+    },
+    {
+      "word": "la",
+      "start": 123.534,
+      "end": 123.689
+    },
+    {
+      "word": "puerta",
+      "start": 123.689,
+      "end": 124.155
+    },
+    {
+      "word": "y",
+      "start": 124.155,
+      "end": 124.31
+    },
+    {
+      "word": "volvió",
+      "start": 124.31,
+      "end": 124.776
+    },
+    {
+      "word": "a",
+      "start": 124.776,
+      "end": 124.932
+    },
+    {
+      "word": "apretar",
+      "start": 124.932,
+      "end": 125.475
+    },
+    {
+      "word": "el",
+      "start": 125.475,
+      "end": 125.631
+    },
+    {
+      "word": "botón",
+      "start": 125.631,
+      "end": 126.019
+    },
+    {
+      "word": "de",
+      "start": 126.019,
+      "end": 126.174
+    },
+    {
+      "word": "subir.",
+      "start": 126.174,
+      "end": 126.912
+    },
+    {
+      "word": "En",
+      "start": 126.912,
+      "end": 127.067
+    },
+    {
+      "word": "el",
+      "start": 127.067,
+      "end": 127.223
+    },
+    {
+      "word": "piso",
+      "start": 127.223,
+      "end": 127.533
+    },
+    {
+      "word": "cuarenta",
+      "start": 127.533,
+      "end": 128.155
+    },
+    {
+      "word": "y",
+      "start": 128.155,
+      "end": 128.31
+    },
+    {
+      "word": "ocho",
+      "start": 128.31,
+      "end": 128.621
+    },
+    {
+      "word": "encontró",
+      "start": 128.621,
+      "end": 129.242
+    },
+    {
+      "word": "ventanales",
+      "start": 129.242,
+      "end": 130.019
+    },
+    {
+      "word": "gigantes",
+      "start": 130.019,
+      "end": 130.64
+    },
+    {
+      "word": "y",
+      "start": 130.64,
+      "end": 130.795
+    },
+    {
+      "word": "un",
+      "start": 130.795,
+      "end": 130.951
+    },
+    {
+      "word": "piano",
+      "start": 130.951,
+      "end": 131.339
+    },
+    {
+      "word": "de",
+      "start": 131.339,
+      "end": 131.494
+    },
+    {
+      "word": "cola.",
+      "start": 131.494,
+      "end": 132.154
+    },
+    {
+      "word": "Dejó",
+      "start": 132.154,
+      "end": 132.465
+    },
+    {
+      "word": "su",
+      "start": 132.465,
+      "end": 132.62
+    },
+    {
+      "word": "bolso",
+      "start": 132.62,
+      "end": 133.009
+    },
+    {
+      "word": "un",
+      "start": 133.009,
+      "end": 133.164
+    },
+    {
+      "word": "segundo",
+      "start": 133.164,
+      "end": 133.708
+    },
+    {
+      "word": "sobre",
+      "start": 133.708,
+      "end": 134.096
+    },
+    {
+      "word": "la",
+      "start": 134.096,
+      "end": 134.251
+    },
+    {
+      "word": "alfombra...",
+      "start": 134.251,
+      "end": 135.222
+    },
+    {
+      "word": "pero",
+      "start": 135.222,
+      "end": 135.533
+    },
+    {
+      "word": "volvió",
+      "start": 135.533,
+      "end": 135.999
+    },
+    {
+      "word": "a",
+      "start": 135.999,
+      "end": 136.154
+    },
+    {
+      "word": "levantarlo.",
+      "start": 136.154,
+      "end": 137.28
+    },
+    {
+      "word": "Todavía",
+      "start": 137.28,
+      "end": 137.824
+    },
+    {
+      "word": "quedan",
+      "start": 137.824,
+      "end": 138.29
+    },
+    {
+      "word": "cincuenta",
+      "start": 138.29,
+      "end": 138.989
+    },
+    {
+      "word": "pisos",
+      "start": 138.989,
+      "end": 139.377
+    },
+    {
+      "word": "más,",
+      "start": 139.377,
+      "end": 139.781
+    },
+    {
+      "word": "se",
+      "start": 139.781,
+      "end": 139.936
+    },
+    {
+      "word": "dijo.",
+      "start": 139.936,
+      "end": 140.596
+    },
+    {
+      "word": "Con",
+      "start": 140.596,
+      "end": 140.829
+    },
+    {
+      "word": "cada",
+      "start": 140.829,
+      "end": 141.14
+    },
+    {
+      "word": "puerta",
+      "start": 141.14,
+      "end": 141.606
+    },
+    {
+      "word": "nueva,",
+      "start": 141.606,
+      "end": 142.165
+    },
+    {
+      "word": "ocurría",
+      "start": 142.165,
+      "end": 142.709
+    },
+    {
+      "word": "algo",
+      "start": 142.709,
+      "end": 143.019
+    },
+    {
+      "word": "extraño:",
+      "start": 143.019,
+      "end": 143.734
+    },
+    {
+      "word": "las",
+      "start": 143.734,
+      "end": 143.967
+    },
+    {
+      "word": "habitaciones",
+      "start": 143.967,
+      "end": 144.899
+    },
+    {
+      "word": "eran",
+      "start": 144.899,
+      "end": 145.209
+    },
+    {
+      "word": "más",
+      "start": 145.209,
+      "end": 145.442
+    },
+    {
+      "word": "lujosas,",
+      "start": 145.442,
+      "end": 146.157
+    },
+    {
+      "word": "pero",
+      "start": 146.157,
+      "end": 146.468
+    },
+    {
+      "word": "la",
+      "start": 146.468,
+      "end": 146.623
+    },
+    {
+      "word": "alegría",
+      "start": 146.623,
+      "end": 147.167
+    },
+    {
+      "word": "duraba",
+      "start": 147.167,
+      "end": 147.633
+    },
+    {
+      "word": "menos.",
+      "start": 147.633,
+      "end": 148.37
+    },
+    {
+      "word": "En",
+      "start": 148.37,
+      "end": 148.526
+    },
+    {
+      "word": "el",
+      "start": 148.526,
+      "end": 148.681
+    },
+    {
+      "word": "piso",
+      "start": 148.681,
+      "end": 148.992
+    },
+    {
+      "word": "uno",
+      "start": 148.992,
+      "end": 149.225
+    },
+    {
+      "word": "habría",
+      "start": 149.225,
+      "end": 149.691
+    },
+    {
+      "word": "llorado",
+      "start": 149.691,
+      "end": 150.234
+    },
+    {
+      "word": "de",
+      "start": 150.234,
+      "end": 150.39
+    },
+    {
+      "word": "gratitud",
+      "start": 150.39,
+      "end": 151.011
+    },
+    {
+      "word": "por",
+      "start": 151.011,
+      "end": 151.244
+    },
+    {
+      "word": "una",
+      "start": 151.244,
+      "end": 151.477
+    },
+    {
+      "word": "cama",
+      "start": 151.477,
+      "end": 151.788
+    },
+    {
+      "word": "seca.",
+      "start": 151.788,
+      "end": 152.448
+    },
+    {
+      "word": "En",
+      "start": 152.448,
+      "end": 152.603
+    },
+    {
+      "word": "el",
+      "start": 152.603,
+      "end": 152.758
+    },
+    {
+      "word": "piso",
+      "start": 152.758,
+      "end": 153.069
+    },
+    {
+      "word": "setenta",
+      "start": 153.069,
+      "end": 153.613
+    },
+    {
+      "word": "ya",
+      "start": 153.613,
+      "end": 153.768
+    },
+    {
+      "word": "encontraba",
+      "start": 153.768,
+      "end": 154.545
+    },
+    {
+      "word": "defectos",
+      "start": 154.545,
+      "end": 155.166
+    },
+    {
+      "word": "en",
+      "start": 155.166,
+      "end": 155.321
+    },
+    {
+      "word": "el",
+      "start": 155.321,
+      "end": 155.477
+    },
+    {
+      "word": "color",
+      "start": 155.477,
+      "end": 155.865
+    },
+    {
+      "word": "de",
+      "start": 155.865,
+      "end": 156.02
+    },
+    {
+      "word": "las",
+      "start": 156.02,
+      "end": 156.253
+    },
+    {
+      "word": "cortinas.",
+      "start": 156.253,
+      "end": 157.224
+    },
+    {
+      "word": "Piénsalo",
+      "start": 157.224,
+      "end": 157.845
+    },
+    {
+      "word": "un",
+      "start": 157.845,
+      "end": 158.001
+    },
+    {
+      "word": "segundo:",
+      "start": 158.001,
+      "end": 158.715
+    },
+    {
+      "word": "¿cuántas",
+      "start": 158.715,
+      "end": 159.259
+    },
+    {
+      "word": "noches",
+      "start": 159.259,
+      "end": 159.725
+    },
+    {
+      "word": "pasas",
+      "start": 159.725,
+      "end": 160.113
+    },
+    {
+      "word": "exactamente",
+      "start": 160.113,
+      "end": 160.967
+    },
+    {
+      "word": "en",
+      "start": 160.967,
+      "end": 161.123
+    },
+    {
+      "word": "ese",
+      "start": 161.123,
+      "end": 161.356
+    },
+    {
+      "word": "pasillo?",
+      "start": 161.356,
+      "end": 162.249
+    },
+    {
+      "word": "Abres",
+      "start": 162.249,
+      "end": 162.637
+    },
+    {
+      "word": "treinta",
+      "start": 162.637,
+      "end": 163.181
+    },
+    {
+      "word": "pestañas",
+      "start": 163.181,
+      "end": 163.802
+    },
+    {
+      "word": "antes",
+      "start": 163.802,
+      "end": 164.19
+    },
+    {
+      "word": "de",
+      "start": 164.19,
+      "end": 164.346
+    },
+    {
+      "word": "elegir",
+      "start": 164.346,
+      "end": 164.812
+    },
+    {
+      "word": "una",
+      "start": 164.812,
+      "end": 165.045
+    },
+    {
+      "word": "película",
+      "start": 165.045,
+      "end": 165.666
+    },
+    {
+      "word": "y",
+      "start": 165.666,
+      "end": 165.821
+    },
+    {
+      "word": "terminas",
+      "start": 165.821,
+      "end": 166.443
+    },
+    {
+      "word": "sin",
+      "start": 166.443,
+      "end": 166.676
+    },
+    {
+      "word": "ver",
+      "start": 166.676,
+      "end": 166.909
+    },
+    {
+      "word": "ninguna.",
+      "start": 166.909,
+      "end": 167.802
+    },
+    {
+      "word": "Postergas",
+      "start": 167.802,
+      "end": 168.501
+    },
+    {
+      "word": "el",
+      "start": 168.501,
+      "end": 168.656
+    },
+    {
+      "word": "proyecto",
+      "start": 168.656,
+      "end": 169.277
+    },
+    {
+      "word": "esperando",
+      "start": 169.277,
+      "end": 169.976
+    },
+    {
+      "word": "la",
+      "start": 169.976,
+      "end": 170.132
+    },
+    {
+      "word": "idea",
+      "start": 170.132,
+      "end": 170.442
+    },
+    {
+      "word": "perfecta.",
+      "start": 170.442,
+      "end": 171.413
+    },
+    {
+      "word": "Mantienes",
+      "start": 171.413,
+      "end": 172.112
+    },
+    {
+      "word": "un",
+      "start": 172.112,
+      "end": 172.267
+    },
+    {
+      "word": "pie",
+      "start": 172.267,
+      "end": 172.5
+    },
+    {
+      "word": "fuera",
+      "start": 172.5,
+      "end": 172.889
+    },
+    {
+      "word": "de",
+      "start": 172.889,
+      "end": 173.044
+    },
+    {
+      "word": "cada",
+      "start": 173.044,
+      "end": 173.355
+    },
+    {
+      "word": "relación",
+      "start": 173.355,
+      "end": 173.976
+    },
+    {
+      "word": "por",
+      "start": 173.976,
+      "end": 174.209
+    },
+    {
+      "word": "si",
+      "start": 174.209,
+      "end": 174.364
+    },
+    {
+      "word": "aparece",
+      "start": 174.364,
+      "end": 174.908
+    },
+    {
+      "word": "alguien",
+      "start": 174.908,
+      "end": 175.452
+    },
+    {
+      "word": "«mejor».",
+      "start": 175.452,
+      "end": 176.189
+    },
+    {
+      "word": "A",
+      "start": 176.189,
+      "end": 176.345
+    },
+    {
+      "word": "eso",
+      "start": 176.345,
+      "end": 176.578
+    },
+    {
+      "word": "le",
+      "start": 176.578,
+      "end": 176.733
+    },
+    {
+      "word": "llamamos",
+      "start": 176.733,
+      "end": 177.354
+    },
+    {
+      "word": "«ser",
+      "start": 177.354,
+      "end": 177.587
+    },
+    {
+      "word": "exigentes»,",
+      "start": 177.587,
+      "end": 178.457
+    },
+    {
+      "word": "cuando",
+      "start": 178.457,
+      "end": 178.923
+    },
+    {
+      "word": "en",
+      "start": 178.923,
+      "end": 179.078
+    },
+    {
+      "word": "realidad",
+      "start": 179.078,
+      "end": 179.7
+    },
+    {
+      "word": "es",
+      "start": 179.7,
+      "end": 179.855
+    },
+    {
+      "word": "miedo",
+      "start": 179.855,
+      "end": 180.243
+    },
+    {
+      "word": "a",
+      "start": 180.243,
+      "end": 180.399
+    },
+    {
+      "word": "cerrar",
+      "start": 180.399,
+      "end": 180.865
+    },
+    {
+      "word": "una",
+      "start": 180.865,
+      "end": 181.098
+    },
+    {
+      "word": "puerta.",
+      "start": 181.098,
+      "end": 181.913
+    },
+    {
+      "word": "A",
+      "start": 181.913,
+      "end": 182.068
+    },
+    {
+      "word": "las",
+      "start": 182.068,
+      "end": 182.301
+    },
+    {
+      "word": "cuatro",
+      "start": 182.301,
+      "end": 182.767
+    },
+    {
+      "word": "de",
+      "start": 182.767,
+      "end": 182.923
+    },
+    {
+      "word": "la",
+      "start": 182.923,
+      "end": 183.078
+    },
+    {
+      "word": "madrugada,",
+      "start": 183.078,
+      "end": 183.948
+    },
+    {
+      "word": "Julián",
+      "start": 183.948,
+      "end": 184.414
+    },
+    {
+      "word": "ya",
+      "start": 184.414,
+      "end": 184.569
+    },
+    {
+      "word": "no",
+      "start": 184.569,
+      "end": 184.724
+    },
+    {
+      "word": "buscaba",
+      "start": 184.724,
+      "end": 185.268
+    },
+    {
+      "word": "descanso;",
+      "start": 185.268,
+      "end": 186.06
+    },
+    {
+      "word": "buscaba",
+      "start": 186.06,
+      "end": 186.604
+    },
+    {
+      "word": "no",
+      "start": 186.604,
+      "end": 186.759
+    },
+    {
+      "word": "equivocarse.",
+      "start": 186.759,
+      "end": 187.963
+    },
+    {
+      "word": "Sus",
+      "start": 187.963,
+      "end": 188.196
+    },
+    {
+      "word": "pasos",
+      "start": 188.196,
+      "end": 188.584
+    },
+    {
+      "word": "resonaban",
+      "start": 188.584,
+      "end": 189.283
+    },
+    {
+      "word": "solos",
+      "start": 189.283,
+      "end": 189.672
+    },
+    {
+      "word": "sobre",
+      "start": 189.672,
+      "end": 190.06
+    },
+    {
+      "word": "la",
+      "start": 190.06,
+      "end": 190.215
+    },
+    {
+      "word": "alfombra",
+      "start": 190.215,
+      "end": 190.837
+    },
+    {
+      "word": "carmesí",
+      "start": 190.837,
+      "end": 191.38
+    },
+    {
+      "word": "del",
+      "start": 191.38,
+      "end": 191.613
+    },
+    {
+      "word": "piso",
+      "start": 191.613,
+      "end": 191.924
+    },
+    {
+      "word": "ochenta",
+      "start": 191.924,
+      "end": 192.467
+    },
+    {
+      "word": "y",
+      "start": 192.467,
+      "end": 192.623
+    },
+    {
+      "word": "nueve.",
+      "start": 192.623,
+      "end": 193.361
+    },
+    {
+      "word": "En",
+      "start": 193.361,
+      "end": 193.516
+    },
+    {
+      "word": "los",
+      "start": 193.516,
+      "end": 193.749
+    },
+    {
+      "word": "pasillos",
+      "start": 193.749,
+      "end": 194.37
+    },
+    {
+      "word": "se",
+      "start": 194.37,
+      "end": 194.526
+    },
+    {
+      "word": "cruzó",
+      "start": 194.526,
+      "end": 194.914
+    },
+    {
+      "word": "con",
+      "start": 194.914,
+      "end": 195.147
+    },
+    {
+      "word": "otros",
+      "start": 195.147,
+      "end": 195.535
+    },
+    {
+      "word": "viajeros",
+      "start": 195.535,
+      "end": 196.156
+    },
+    {
+      "word": "de",
+      "start": 196.156,
+      "end": 196.312
+    },
+    {
+      "word": "mirada",
+      "start": 196.312,
+      "end": 196.778
+    },
+    {
+      "word": "vacía",
+      "start": 196.778,
+      "end": 197.166
+    },
+    {
+      "word": "y",
+      "start": 197.166,
+      "end": 197.321
+    },
+    {
+      "word": "ojeras",
+      "start": 197.321,
+      "end": 197.787
+    },
+    {
+      "word": "hondas,",
+      "start": 197.787,
+      "end": 198.424
+    },
+    {
+      "word": "todos",
+      "start": 198.424,
+      "end": 198.813
+    },
+    {
+      "word": "cargando",
+      "start": 198.813,
+      "end": 199.434
+    },
+    {
+      "word": "su",
+      "start": 199.434,
+      "end": 199.589
+    },
+    {
+      "word": "equipaje,",
+      "start": 199.589,
+      "end": 200.381
+    },
+    {
+      "word": "todos",
+      "start": 200.381,
+      "end": 200.77
+    },
+    {
+      "word": "con",
+      "start": 200.77,
+      "end": 201.003
+    },
+    {
+      "word": "la",
+      "start": 201.003,
+      "end": 201.158
+    },
+    {
+      "word": "misma",
+      "start": 201.158,
+      "end": 201.546
+    },
+    {
+      "word": "llave",
+      "start": 201.546,
+      "end": 201.935
+    },
+    {
+      "word": "maestra",
+      "start": 201.935,
+      "end": 202.478
+    },
+    {
+      "word": "apretada",
+      "start": 202.478,
+      "end": 203.1
+    },
+    {
+      "word": "en",
+      "start": 203.1,
+      "end": 203.255
+    },
+    {
+      "word": "la",
+      "start": 203.255,
+      "end": 203.41
+    },
+    {
+      "word": "mano.",
+      "start": 203.41,
+      "end": 204.07
+    },
+    {
+      "word": "Ninguno",
+      "start": 204.07,
+      "end": 204.614
+    },
+    {
+      "word": "había",
+      "start": 204.614,
+      "end": 205.002
+    },
+    {
+      "word": "dormido.",
+      "start": 205.002,
+      "end": 205.895
+    },
+    {
+      "word": "Todos",
+      "start": 205.895,
+      "end": 206.284
+    },
+    {
+      "word": "comparaban",
+      "start": 206.284,
+      "end": 207.06
+    },
+    {
+      "word": "puertas",
+      "start": 207.06,
+      "end": 207.604
+    },
+    {
+      "word": "que",
+      "start": 207.604,
+      "end": 207.837
+    },
+    {
+      "word": "nunca",
+      "start": 207.837,
+      "end": 208.225
+    },
+    {
+      "word": "se",
+      "start": 208.225,
+      "end": 208.381
+    },
+    {
+      "word": "atrevían",
+      "start": 208.381,
+      "end": 209.002
+    },
+    {
+      "word": "a",
+      "start": 209.002,
+      "end": 209.157
+    },
+    {
+      "word": "cerrar",
+      "start": 209.157,
+      "end": 209.623
+    },
+    {
+      "word": "por",
+      "start": 209.623,
+      "end": 209.856
+    },
+    {
+      "word": "dentro.",
+      "start": 209.856,
+      "end": 210.672
+    },
+    {
+      "word": "Cuando",
+      "start": 210.672,
+      "end": 211.138
+    },
+    {
+      "word": "el",
+      "start": 211.138,
+      "end": 211.293
+    },
+    {
+      "word": "indicador",
+      "start": 211.293,
+      "end": 211.992
+    },
+    {
+      "word": "del",
+      "start": 211.992,
+      "end": 212.225
+    },
+    {
+      "word": "ascensor",
+      "start": 212.225,
+      "end": 212.846
+    },
+    {
+      "word": "marcó",
+      "start": 212.846,
+      "end": 213.235
+    },
+    {
+      "word": "el",
+      "start": 213.235,
+      "end": 213.39
+    },
+    {
+      "word": "piso",
+      "start": 213.39,
+      "end": 213.701
+    },
+    {
+      "word": "cien,",
+      "start": 213.701,
+      "end": 214.182
+    },
+    {
+      "word": "Julián",
+      "start": 214.182,
+      "end": 214.648
+    },
+    {
+      "word": "abrió",
+      "start": 214.648,
+      "end": 215.036
+    },
+    {
+      "word": "la",
+      "start": 215.036,
+      "end": 215.192
+    },
+    {
+      "word": "última",
+      "start": 215.192,
+      "end": 215.658
+    },
+    {
+      "word": "puerta",
+      "start": 215.658,
+      "end": 216.124
+    },
+    {
+      "word": "del",
+      "start": 216.124,
+      "end": 216.357
+    },
+    {
+      "word": "hotel",
+      "start": 216.357,
+      "end": 216.745
+    },
+    {
+      "word": "con",
+      "start": 216.745,
+      "end": 216.978
+    },
+    {
+      "word": "las",
+      "start": 216.978,
+      "end": 217.211
+    },
+    {
+      "word": "manos",
+      "start": 217.211,
+      "end": 217.599
+    },
+    {
+      "word": "temblando.",
+      "start": 217.599,
+      "end": 218.648
+    },
+    {
+      "word": "La",
+      "start": 218.648,
+      "end": 218.803
+    },
+    {
+      "word": "suite",
+      "start": 218.803,
+      "end": 219.191
+    },
+    {
+      "word": "era",
+      "start": 219.191,
+      "end": 219.424
+    },
+    {
+      "word": "inmensa,",
+      "start": 219.424,
+      "end": 220.139
+    },
+    {
+      "word": "de",
+      "start": 220.139,
+      "end": 220.294
+    },
+    {
+      "word": "mármol",
+      "start": 220.294,
+      "end": 220.76
+    },
+    {
+      "word": "y",
+      "start": 220.76,
+      "end": 220.915
+    },
+    {
+      "word": "oro,",
+      "start": 220.915,
+      "end": 221.319
+    },
+    {
+      "word": "con",
+      "start": 221.319,
+      "end": 221.552
+    },
+    {
+      "word": "vista",
+      "start": 221.552,
+      "end": 221.941
+    },
+    {
+      "word": "a",
+      "start": 221.941,
+      "end": 222.096
+    },
+    {
+      "word": "toda",
+      "start": 222.096,
+      "end": 222.407
+    },
+    {
+      "word": "la",
+      "start": 222.407,
+      "end": 222.562
+    },
+    {
+      "word": "ciudad",
+      "start": 222.562,
+      "end": 223.028
+    },
+    {
+      "word": "bajo",
+      "start": 223.028,
+      "end": 223.339
+    },
+    {
+      "word": "las",
+      "start": 223.339,
+      "end": 223.572
+    },
+    {
+      "word": "nubes.",
+      "start": 223.572,
+      "end": 224.309
+    },
+    {
+      "word": "Julián",
+      "start": 224.309,
+      "end": 224.775
+    },
+    {
+      "word": "sonrió",
+      "start": 224.775,
+      "end": 225.241
+    },
+    {
+      "word": "por",
+      "start": 225.241,
+      "end": 225.474
+    },
+    {
+      "word": "fin",
+      "start": 225.474,
+      "end": 225.707
+    },
+    {
+      "word": "y",
+      "start": 225.707,
+      "end": 225.863
+    },
+    {
+      "word": "dio",
+      "start": 225.863,
+      "end": 226.096
+    },
+    {
+      "word": "un",
+      "start": 226.096,
+      "end": 226.251
+    },
+    {
+      "word": "paso",
+      "start": 226.251,
+      "end": 226.562
+    },
+    {
+      "word": "hacia",
+      "start": 226.562,
+      "end": 226.95
+    },
+    {
+      "word": "la",
+      "start": 226.95,
+      "end": 227.105
+    },
+    {
+      "word": "cama.",
+      "start": 227.105,
+      "end": 227.765
+    },
+    {
+      "word": "...",
+      "start": 227.765,
+      "end": 228.27
+    },
+    {
+      "word": "Entonces",
+      "start": 228.27,
+      "end": 228.891
+    },
+    {
+      "word": "sonó",
+      "start": 228.891,
+      "end": 229.202
+    },
+    {
+      "word": "la",
+      "start": 229.202,
+      "end": 229.357
+    },
+    {
+      "word": "campana",
+      "start": 229.357,
+      "end": 229.901
+    },
+    {
+      "word": "de",
+      "start": 229.901,
+      "end": 230.056
+    },
+    {
+      "word": "bronce",
+      "start": 230.056,
+      "end": 230.522
+    },
+    {
+      "word": "en",
+      "start": 230.522,
+      "end": 230.678
+    },
+    {
+      "word": "todo",
+      "start": 230.678,
+      "end": 230.988
+    },
+    {
+      "word": "el",
+      "start": 230.988,
+      "end": 231.144
+    },
+    {
+      "word": "edificio.",
+      "start": 231.144,
+      "end": 232.115
+    },
+    {
+      "word": "Las",
+      "start": 232.115,
+      "end": 232.348
+    },
+    {
+      "word": "cortinas",
+      "start": 232.348,
+      "end": 232.969
+    },
+    {
+      "word": "se",
+      "start": 232.969,
+      "end": 233.124
+    },
+    {
+      "word": "abrieron",
+      "start": 233.124,
+      "end": 233.745
+    },
+    {
+      "word": "solas",
+      "start": 233.745,
+      "end": 234.134
+    },
+    {
+      "word": "y",
+      "start": 234.134,
+      "end": 234.289
+    },
+    {
+      "word": "la",
+      "start": 234.289,
+      "end": 234.444
+    },
+    {
+      "word": "luz",
+      "start": 234.444,
+      "end": 234.677
+    },
+    {
+      "word": "fría",
+      "start": 234.677,
+      "end": 234.988
+    },
+    {
+      "word": "del",
+      "start": 234.988,
+      "end": 235.221
+    },
+    {
+      "word": "amanecer",
+      "start": 235.221,
+      "end": 235.842
+    },
+    {
+      "word": "inundó",
+      "start": 235.842,
+      "end": 236.308
+    },
+    {
+      "word": "el",
+      "start": 236.308,
+      "end": 236.464
+    },
+    {
+      "word": "cuarto:",
+      "start": 236.464,
+      "end": 237.1
+    },
+    {
+      "word": "eran",
+      "start": 237.1,
+      "end": 237.411
+    },
+    {
+      "word": "las",
+      "start": 237.411,
+      "end": 237.644
+    },
+    {
+      "word": "siete",
+      "start": 237.644,
+      "end": 238.032
+    },
+    {
+      "word": "de",
+      "start": 238.032,
+      "end": 238.188
+    },
+    {
+      "word": "la",
+      "start": 238.188,
+      "end": 238.343
+    },
+    {
+      "word": "mañana.",
+      "start": 238.343,
+      "end": 239.159
+    },
+    {
+      "word": "Hora",
+      "start": 239.159,
+      "end": 239.469
+    },
+    {
+      "word": "de",
+      "start": 239.469,
+      "end": 239.625
+    },
+    {
+      "word": "salida.",
+      "start": 239.625,
+      "end": 240.44
+    },
+    {
+      "word": "El",
+      "start": 240.44,
+      "end": 240.588
+    },
+    {
+      "word": "recepcionista",
+      "start": 240.588,
+      "end": 241.554
+    },
+    {
+      "word": "apareció",
+      "start": 241.554,
+      "end": 242.147
+    },
+    {
+      "word": "en",
+      "start": 242.147,
+      "end": 242.296
+    },
+    {
+      "word": "el",
+      "start": 242.296,
+      "end": 242.444
+    },
+    {
+      "word": "umbral",
+      "start": 242.444,
+      "end": 242.89
+    },
+    {
+      "word": "con",
+      "start": 242.89,
+      "end": 243.113
+    },
+    {
+      "word": "la",
+      "start": 243.113,
+      "end": 243.261
+    },
+    {
+      "word": "misma",
+      "start": 243.261,
+      "end": 243.632
+    },
+    {
+      "word": "sonrisa",
+      "start": 243.632,
+      "end": 244.152
+    },
+    {
+      "word": "educada",
+      "start": 244.152,
+      "end": 244.672
+    },
+    {
+      "word": "de",
+      "start": 244.672,
+      "end": 244.82
+    },
+    {
+      "word": "la",
+      "start": 244.82,
+      "end": 244.968
+    },
+    {
+      "word": "noche",
+      "start": 244.968,
+      "end": 245.34
+    },
+    {
+      "word": "anterior:",
+      "start": 245.34,
+      "end": 246.097
+    },
+    {
+      "word": "«Lo",
+      "start": 246.097,
+      "end": 246.245
+    },
+    {
+      "word": "lamento,",
+      "start": 246.245,
+      "end": 246.928
+    },
+    {
+      "word": "señor.",
+      "start": 246.928,
+      "end": 247.634
+    },
+    {
+      "word": "La",
+      "start": 247.634,
+      "end": 247.782
+    },
+    {
+      "word": "estadía",
+      "start": 247.782,
+      "end": 248.302
+    },
+    {
+      "word": "termina",
+      "start": 248.302,
+      "end": 248.821
+    },
+    {
+      "word": "al",
+      "start": 248.821,
+      "end": 248.97
+    },
+    {
+      "word": "salir",
+      "start": 248.97,
+      "end": 249.341
+    },
+    {
+      "word": "el",
+      "start": 249.341,
+      "end": 249.49
+    },
+    {
+      "word": "sol».",
+      "start": 249.49,
+      "end": 250.046
+    },
+    {
+      "word": "Julián",
+      "start": 250.046,
+      "end": 250.492
+    },
+    {
+      "word": "bajó",
+      "start": 250.492,
+      "end": 250.789
+    },
+    {
+      "word": "al",
+      "start": 250.789,
+      "end": 250.937
+    },
+    {
+      "word": "vestíbulo",
+      "start": 250.937,
+      "end": 251.605
+    },
+    {
+      "word": "arrastrando",
+      "start": 251.605,
+      "end": 252.422
+    },
+    {
+      "word": "su",
+      "start": 252.422,
+      "end": 252.57
+    },
+    {
+      "word": "maleta,",
+      "start": 252.57,
+      "end": 253.179
+    },
+    {
+      "word": "más",
+      "start": 253.179,
+      "end": 253.402
+    },
+    {
+      "word": "agotado",
+      "start": 253.402,
+      "end": 253.922
+    },
+    {
+      "word": "que",
+      "start": 253.922,
+      "end": 254.144
+    },
+    {
+      "word": "cuando",
+      "start": 254.144,
+      "end": 254.59
+    },
+    {
+      "word": "había",
+      "start": 254.59,
+      "end": 254.961
+    },
+    {
+      "word": "entrado",
+      "start": 254.961,
+      "end": 255.481
+    },
+    {
+      "word": "bajo",
+      "start": 255.481,
+      "end": 255.777
+    },
+    {
+      "word": "la",
+      "start": 255.777,
+      "end": 255.926
+    },
+    {
+      "word": "lluvia.",
+      "start": 255.926,
+      "end": 256.705
+    },
+    {
+      "word": "En",
+      "start": 256.705,
+      "end": 256.854
+    },
+    {
+      "word": "el",
+      "start": 256.854,
+      "end": 257.002
+    },
+    {
+      "word": "pasillo",
+      "start": 257.002,
+      "end": 257.522
+    },
+    {
+      "word": "del",
+      "start": 257.522,
+      "end": 257.745
+    },
+    {
+      "word": "primer",
+      "start": 257.745,
+      "end": 258.19
+    },
+    {
+      "word": "piso",
+      "start": 258.19,
+      "end": 258.487
+    },
+    {
+      "word": "vio",
+      "start": 258.487,
+      "end": 258.71
+    },
+    {
+      "word": "salir",
+      "start": 258.71,
+      "end": 259.081
+    },
+    {
+      "word": "a",
+      "start": 259.081,
+      "end": 259.23
+    },
+    {
+      "word": "Elena",
+      "start": 259.23,
+      "end": 259.601
+    },
+    {
+      "word": "de",
+      "start": 259.601,
+      "end": 259.749
+    },
+    {
+      "word": "la",
+      "start": 259.749,
+      "end": 259.898
+    },
+    {
+      "word": "habitación",
+      "start": 259.898,
+      "end": 260.64
+    },
+    {
+      "word": "ciento",
+      "start": 260.64,
+      "end": 261.085
+    },
+    {
+      "word": "uno:",
+      "start": 261.085,
+      "end": 261.472
+    },
+    {
+      "word": "descansada,",
+      "start": 261.472,
+      "end": 262.377
+    },
+    {
+      "word": "abrigada",
+      "start": 262.377,
+      "end": 262.971
+    },
+    {
+      "word": "y",
+      "start": 262.971,
+      "end": 263.12
+    },
+    {
+      "word": "con",
+      "start": 263.12,
+      "end": 263.342
+    },
+    {
+      "word": "una",
+      "start": 263.342,
+      "end": 263.565
+    },
+    {
+      "word": "sonrisa",
+      "start": 263.565,
+      "end": 264.085
+    },
+    {
+      "word": "tranquila.",
+      "start": 264.085,
+      "end": 265.087
+    },
+    {
+      "word": "Ella",
+      "start": 265.087,
+      "end": 265.384
+    },
+    {
+      "word": "no",
+      "start": 265.384,
+      "end": 265.532
+    },
+    {
+      "word": "había",
+      "start": 265.532,
+      "end": 265.904
+    },
+    {
+      "word": "visto",
+      "start": 265.904,
+      "end": 266.275
+    },
+    {
+      "word": "las",
+      "start": 266.275,
+      "end": 266.497
+    },
+    {
+      "word": "suites",
+      "start": 266.497,
+      "end": 266.943
+    },
+    {
+      "word": "de",
+      "start": 266.943,
+      "end": 267.091
+    },
+    {
+      "word": "mármol",
+      "start": 267.091,
+      "end": 267.537
+    },
+    {
+      "word": "ni",
+      "start": 267.537,
+      "end": 267.685
+    },
+    {
+      "word": "las",
+      "start": 267.685,
+      "end": 267.908
+    },
+    {
+      "word": "vistas",
+      "start": 267.908,
+      "end": 268.353
+    },
+    {
+      "word": "del",
+      "start": 268.353,
+      "end": 268.576
+    },
+    {
+      "word": "piso",
+      "start": 268.576,
+      "end": 268.873
+    },
+    {
+      "word": "cien.",
+      "start": 268.873,
+      "end": 269.504
+    },
+    {
+      "word": "Pero",
+      "start": 269.504,
+      "end": 269.801
+    },
+    {
+      "word": "había",
+      "start": 269.801,
+      "end": 270.172
+    },
+    {
+      "word": "dormido",
+      "start": 270.172,
+      "end": 270.692
+    },
+    {
+      "word": "toda",
+      "start": 270.692,
+      "end": 270.989
+    },
+    {
+      "word": "la",
+      "start": 270.989,
+      "end": 271.137
+    },
+    {
+      "word": "noche.",
+      "start": 271.137,
+      "end": 271.843
+    },
+    {
+      "word": "Julián",
+      "start": 271.843,
+      "end": 272.288
+    },
+    {
+      "word": "devolvió",
+      "start": 272.288,
+      "end": 272.882
+    },
+    {
+      "word": "la",
+      "start": 272.882,
+      "end": 273.03
+    },
+    {
+      "word": "llave",
+      "start": 273.03,
+      "end": 273.402
+    },
+    {
+      "word": "maestra",
+      "start": 273.402,
+      "end": 273.921
+    },
+    {
+      "word": "sobre",
+      "start": 273.921,
+      "end": 274.292
+    },
+    {
+      "word": "el",
+      "start": 274.292,
+      "end": 274.441
+    },
+    {
+      "word": "mostrador",
+      "start": 274.441,
+      "end": 275.109
+    },
+    {
+      "word": "y",
+      "start": 275.109,
+      "end": 275.257
+    },
+    {
+      "word": "comprendió",
+      "start": 275.257,
+      "end": 276
+    },
+    {
+      "word": "una",
+      "start": 276,
+      "end": 276.223
+    },
+    {
+      "word": "verdad",
+      "start": 276.223,
+      "end": 276.668
+    },
+    {
+      "word": "que",
+      "start": 276.668,
+      "end": 276.891
+    },
+    {
+      "word": "duele",
+      "start": 276.891,
+      "end": 277.262
+    },
+    {
+      "word": "aceptar:",
+      "start": 277.262,
+      "end": 277.945
+    },
+    {
+      "word": "explorar",
+      "start": 277.945,
+      "end": 278.539
+    },
+    {
+      "word": "sin",
+      "start": 278.539,
+      "end": 278.761
+    },
+    {
+      "word": "decidir",
+      "start": 278.761,
+      "end": 279.281
+    },
+    {
+      "word": "nunca",
+      "start": 279.281,
+      "end": 279.652
+    },
+    {
+      "word": "te",
+      "start": 279.652,
+      "end": 279.801
+    },
+    {
+      "word": "regala",
+      "start": 279.801,
+      "end": 280.246
+    },
+    {
+      "word": "la",
+      "start": 280.246,
+      "end": 280.395
+    },
+    {
+      "word": "mejor",
+      "start": 280.395,
+      "end": 280.766
+    },
+    {
+      "word": "habitación;",
+      "start": 280.766,
+      "end": 281.672
+    },
+    {
+      "word": "solo",
+      "start": 281.672,
+      "end": 281.969
+    },
+    {
+      "word": "te",
+      "start": 281.969,
+      "end": 282.117
+    },
+    {
+      "word": "roba",
+      "start": 282.117,
+      "end": 282.414
+    },
+    {
+      "word": "la",
+      "start": 282.414,
+      "end": 282.562
+    },
+    {
+      "word": "noche",
+      "start": 282.562,
+      "end": 282.934
+    },
+    {
+      "word": "entera.",
+      "start": 282.934,
+      "end": 283.713
+    },
+    {
+      "word": "Hoy",
+      "start": 283.713,
+      "end": 283.936
+    },
+    {
+      "word": "vivimos",
+      "start": 283.936,
+      "end": 284.455
+    },
+    {
+      "word": "dentro",
+      "start": 284.455,
+      "end": 284.901
+    },
+    {
+      "word": "de",
+      "start": 284.901,
+      "end": 285.049
+    },
+    {
+      "word": "un",
+      "start": 285.049,
+      "end": 285.198
+    },
+    {
+      "word": "hotel",
+      "start": 285.198,
+      "end": 285.569
+    },
+    {
+      "word": "con",
+      "start": 285.569,
+      "end": 285.792
+    },
+    {
+      "word": "puertas",
+      "start": 285.792,
+      "end": 286.311
+    },
+    {
+      "word": "infinitas",
+      "start": 286.311,
+      "end": 286.98
+    },
+    {
+      "word": "en",
+      "start": 286.98,
+      "end": 287.128
+    },
+    {
+      "word": "el",
+      "start": 287.128,
+      "end": 287.277
+    },
+    {
+      "word": "bolsillo.",
+      "start": 287.277,
+      "end": 288.205
+    },
+    {
+      "word": "Pero",
+      "start": 288.205,
+      "end": 288.501
+    },
+    {
+      "word": "ninguna",
+      "start": 288.501,
+      "end": 289.021
+    },
+    {
+      "word": "vida,",
+      "start": 289.021,
+      "end": 289.481
+    },
+    {
+      "word": "ningún",
+      "start": 289.481,
+      "end": 289.927
+    },
+    {
+      "word": "proyecto",
+      "start": 289.927,
+      "end": 290.521
+    },
+    {
+      "word": "y",
+      "start": 290.521,
+      "end": 290.669
+    },
+    {
+      "word": "ningún",
+      "start": 290.669,
+      "end": 291.115
+    },
+    {
+      "word": "vínculo",
+      "start": 291.115,
+      "end": 291.634
+    },
+    {
+      "word": "se",
+      "start": 291.634,
+      "end": 291.783
+    },
+    {
+      "word": "vuelve",
+      "start": 291.783,
+      "end": 292.228
+    },
+    {
+      "word": "extraordinario",
+      "start": 292.228,
+      "end": 293.268
+    },
+    {
+      "word": "mientras",
+      "start": 293.268,
+      "end": 293.861
+    },
+    {
+      "word": "sigas",
+      "start": 293.861,
+      "end": 294.233
+    },
+    {
+      "word": "parado",
+      "start": 294.233,
+      "end": 294.678
+    },
+    {
+      "word": "en",
+      "start": 294.678,
+      "end": 294.826
+    },
+    {
+      "word": "el",
+      "start": 294.826,
+      "end": 294.975
+    },
+    {
+      "word": "pasillo",
+      "start": 294.975,
+      "end": 295.495
+    },
+    {
+      "word": "comparándolo",
+      "start": 295.495,
+      "end": 296.385
+    },
+    {
+      "word": "con",
+      "start": 296.385,
+      "end": 296.608
+    },
+    {
+      "word": "lo",
+      "start": 296.608,
+      "end": 296.757
+    },
+    {
+      "word": "imaginario.",
+      "start": 296.757,
+      "end": 297.833
+    },
+    {
+      "word": "Lo",
+      "start": 297.833,
+      "end": 297.982
+    },
+    {
+      "word": "bueno",
+      "start": 297.982,
+      "end": 298.353
+    },
+    {
+      "word": "se",
+      "start": 298.353,
+      "end": 298.501
+    },
+    {
+      "word": "vuelve",
+      "start": 298.501,
+      "end": 298.947
+    },
+    {
+      "word": "inolvidable",
+      "start": 298.947,
+      "end": 299.763
+    },
+    {
+      "word": "recién",
+      "start": 299.763,
+      "end": 300.209
+    },
+    {
+      "word": "cuando",
+      "start": 300.209,
+      "end": 300.654
+    },
+    {
+      "word": "cierras",
+      "start": 300.654,
+      "end": 301.174
+    },
+    {
+      "word": "la",
+      "start": 301.174,
+      "end": 301.322
+    },
+    {
+      "word": "puerta",
+      "start": 301.322,
+      "end": 301.768
+    },
+    {
+      "word": "por",
+      "start": 301.768,
+      "end": 301.99
+    },
+    {
+      "word": "dentro,",
+      "start": 301.99,
+      "end": 302.599
+    },
+    {
+      "word": "sueltas",
+      "start": 302.599,
+      "end": 303.119
+    },
+    {
+      "word": "la",
+      "start": 303.119,
+      "end": 303.267
+    },
+    {
+      "word": "maleta",
+      "start": 303.267,
+      "end": 303.713
+    },
+    {
+      "word": "y",
+      "start": 303.713,
+      "end": 303.861
+    },
+    {
+      "word": "te",
+      "start": 303.861,
+      "end": 304.01
+    },
+    {
+      "word": "quedas.",
+      "start": 304.01,
+      "end": 304.789
+    },
+    {
+      "word": "Esta",
+      "start": 304.789,
+      "end": 305.086
+    },
+    {
+      "word": "semana,",
+      "start": 305.086,
+      "end": 305.695
+    },
+    {
+      "word": "elige",
+      "start": 305.695,
+      "end": 306.066
+    },
+    {
+      "word": "una",
+      "start": 306.066,
+      "end": 306.289
+    },
+    {
+      "word": "habitación",
+      "start": 306.289,
+      "end": 307.031
+    },
+    {
+      "word": "imperfecta...",
+      "start": 307.031,
+      "end": 308.108
+    },
+    {
+      "word": "apaga",
+      "start": 308.108,
+      "end": 308.479
+    },
+    {
+      "word": "la",
+      "start": 308.479,
+      "end": 308.627
+    },
+    {
+      "word": "búsqueda",
+      "start": 308.627,
+      "end": 309.221
+    },
+    {
+      "word": "y",
+      "start": 309.221,
+      "end": 309.37
+    },
+    {
+      "word": "permítete",
+      "start": 309.37,
+      "end": 310.038
+    },
+    {
+      "word": "habitarla.",
+      "start": 310.038,
+      "end": 311.04
     }
   ]
 }

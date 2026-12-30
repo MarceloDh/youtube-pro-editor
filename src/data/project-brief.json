@@ -1,14 +1,14 @@
 {
-  "episodeId": "pm03-el-hombre-que-regalaba-sus-horas",
-  "title": "La Parábola del Hombre que Regalaba sus Horas — Brrumario",
+  "episodeId": "pm04-el-hotel-de-las-mil-puertas",
+  "title": "La Parábola del Hotel de las Mil Puertas — Brrumario",
   "channel": "parabolas_modernas",
   "channelName": "Brrumario",
-  "exactBlockCount": 83,
+  "exactBlockCount": 81,
   "format": "16:9",
   "fps": 30,
   "tone": "reflexivo",
   "palette": {
-    "bg": "#0C1018",
+    "bg": "#0A0D15",
     "ink": "#FAF6EE",
     "accent": "#F59E0B"
   },
@@ -28,7 +28,7 @@
     "geminiVoice": "Charon",
     "voice": "es-CL-LorenzoNeural",
     "rate": "+0%",
-    "style": "Warm, authentic Chilean Spanish male narrator. Calm, cinematic, slightly melancholic storytelling tone with clear articulation, subtle emotional depth, and studio condenser microphone warmth."
+    "style": "Warm, authentic Chilean Spanish male narrator. Calm, cinematic, intimate storytelling tone with clear articulation, subtle emotional tension, and studio condenser microphone warmth."
   },
-  "musicMood": "nocturnal_melancholic_minimalist_piano_to_warm_epilogue"
+  "musicMood": "art_deco_noir_minimalist_piano_to_warm_epilogue"
 }

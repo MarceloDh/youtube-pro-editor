@@ -1,35 +1,35 @@
 {
-  "generatedAt": "2026-12-30T15:11:01.360Z",
+  "generatedAt": "2026-12-30T16:25:44.614Z",
   "voiceover": "audio/voiceover.mp3",
   "broll": {
-    "pm03_broll_pocket_watch": "broll/pm03_broll_pocket_watch.mp4",
-    "pm03_broll_fog_street": "broll/pm03_broll_fog_street.mp4",
-    "pm03_broll_clock_gears": "broll/pm03_broll_clock_gears.mp4",
-    "pm03_broll_rain_window": "broll/pm03_broll_rain_window.mp4",
-    "pm03_broll_dark_lantern": "broll/pm03_broll_dark_lantern.mp4",
-    "pm03_broll_mist_night": "broll/pm03_broll_mist_night.mp4",
-    "pm03_broll_ticking_gold": "broll/pm03_broll_ticking_gold.mp4",
-    "pm03_broll_warm_sunset": "broll/pm03_broll_warm_sunset.mp4",
-    "pm03_broll_sunrise_town": "broll/pm03_broll_sunrise_town.mp4"
+    "pm04_broll_rain": "broll/pm04_broll_rain.mp4",
+    "pm04_broll_fireplace": "broll/pm04_broll_fireplace.mp4",
+    "pm04_broll_hotel_corridor": "broll/pm04_broll_hotel_corridor.mp4",
+    "pm04_broll_golden_bokeh": "broll/pm04_broll_golden_bokeh.mp4",
+    "pm04_broll_candle_lonely": "broll/pm04_broll_candle_lonely.mp4",
+    "pm04_broll_hearth_flames": "broll/pm04_broll_hearth_flames.mp4",
+    "pm04_broll_many_lights": "broll/pm04_broll_many_lights.mp4",
+    "pm04_broll_dawn_clouds": "broll/pm04_broll_dawn_clouds.mp4",
+    "pm04_broll_sunrise_horizon": "broll/pm04_broll_sunrise_horizon.mp4"
   },
   "music": [
     {
-      "file": "music/pm03/01_pm03_night_piano.mp3",
-      "mood": "nocturnal_piano",
-      "credit": "Original Minimalist Nocturnal Piano (CC0 / Sintetizado local)"
+      "file": "music/pm04/01_pm04_rainy_lobby_piano.mp3",
+      "mood": "art_deco_noir_piano",
+      "credit": "Original Art-Deco Noir Piano (CC0 / Sintetizado local)"
     },
     {
-      "file": "music/pm03/02_pm03_melancholy_strings.mp3",
-      "mood": "melancholy_strings",
-      "credit": "Original Melancholic Strings & Sparse Piano (CC0 / Sintetizado local)"
+      "file": "music/pm04/02_pm04_infinite_corridor.mp3",
+      "mood": "corridor_suspense",
+      "credit": "Original Minimalist Minor Piano & Strings (CC0 / Sintetizado local)"
     },
     {
-      "file": "music/pm03/03_pm03_tense_morning_piano.mp3",
-      "mood": "tense_minimal_piano",
-      "credit": "Original Hushed Minimal Piano (CC0 / Sintetizado local)"
+      "file": "music/pm04/03_pm04_dawn_aftermath.mp3",
+      "mood": "dawn_aftermath",
+      "credit": "Original Reflective Dawn Piano (CC0 / Sintetizado local)"
     },
     {
-      "file": "music/pm03/04_pm03_epilogue_warm.mp3",
+      "file": "music/pm04/04_pm04_epilogue_warm.mp3",
       "mood": "warm_epilogue",
       "credit": "Cheel - Blue Dream (YouTube Audio Library)"
     }

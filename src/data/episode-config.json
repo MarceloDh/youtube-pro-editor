@@ -1,39 +1,39 @@
 {
-  "episodeId": "pm03-el-hombre-que-regalaba-sus-horas",
+  "episodeId": "pm04-el-hotel-de-las-mil-puertas",
   "channel": "parabolas_modernas",
   "channelName": "Brrumario",
-  "durationSec": 359.45,
-  "defaultOutfitColor": "#2E3642",
+  "durationSec": 318.39,
+  "defaultOutfitColor": "#233142",
   "actTransitions": [
-    39.27,
-    99.71,
-    170.9,
-    242.15,
-    309.8
+    47.2,
+    111.76,
+    180.4,
+    240.44,
+    283.71
   ],
   "musicSegments": [
     {
-      "file": "music/pm03/01_pm03_night_piano.mp3",
+      "file": "music/pm04/01_pm04_rainy_lobby_piano.mp3",
       "startSec": 0.0,
-      "endSec": 99.71,
+      "endSec": 111.76,
       "volume": 0.13
     },
     {
-      "file": "music/pm03/02_pm03_melancholy_strings.mp3",
-      "startSec": 99.71,
-      "endSec": 242.15,
+      "file": "music/pm04/02_pm04_infinite_corridor.mp3",
+      "startSec": 111.76,
+      "endSec": 224.31,
       "volume": 0.13
     },
     {
-      "file": "music/pm03/03_pm03_tense_morning_piano.mp3",
-      "startSec": 242.15,
-      "endSec": 286.4,
+      "file": "music/pm04/03_pm04_dawn_aftermath.mp3",
+      "startSec": 232.2,
+      "endSec": 283.71,
       "volume": 0.12
     },
     {
-      "file": "music/pm03/04_pm03_epilogue_warm.mp3",
-      "startSec": 309.8,
-      "endSec": 359.45,
+      "file": "music/pm04/04_pm04_epilogue_warm.mp3",
+      "startSec": 283.71,
+      "endSec": 318.39,
       "volume": 0.14
     }
   ]

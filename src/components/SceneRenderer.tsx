@@ -12,6 +12,8 @@ import { NarrativeAnimationScene } from './NarrativeAnimationScene';
 import { DarkForestScene, type DarkForestSceneId } from './DarkForestScene';
 import { TimeGiverScene, type TimeGiverSceneId } from './TimeGiverScene';
 import { TimeGiverMotionGraphic, type TimeGiverMgPreset } from './TimeGiverMotionGraphics';
+import { HotelScene, type HotelSceneId } from './HotelScene';
+import { HotelMotionGraphic, type HotelMgPreset } from './HotelMotionGraphics';
 import { PetMemePopup } from './PetMemePopup';
 import { PhaseSeparator } from './PhaseSeparator';
 import {
@@ -116,9 +118,17 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                   accentText={block.accentText}
                   sfxTrigger={block.sfxTrigger}
                 />
+              ) : block.narrativeScene.startsWith('h_') ? (
+                <HotelScene
+                  sceneId={block.narrativeScene as HotelSceneId}
+                  cameraShot={block.cameraShot}
+                  beatPhase={block.beatPhase}
+                  accentText={block.accentText}
+                  sfxTrigger={block.sfxTrigger}
+                />
               ) : (
                 <NarrativeAnimationScene
-                  sceneId={block.narrativeScene as Exclude<typeof block.narrativeScene, DarkForestSceneId | TimeGiverSceneId>}
+                  sceneId={block.narrativeScene as Exclude<typeof block.narrativeScene, DarkForestSceneId | TimeGiverSceneId | HotelSceneId>}
                   cameraShot={block.cameraShot}
                   beatPhase={block.beatPhase}
                   accentText={block.accentText}
@@ -133,9 +143,14 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                   preset={block.blueprintPreset as TimeGiverMgPreset}
                   title={block.accentText}
                 />
+              ) : String(block.blueprintPreset || '').startsWith('h_') ? (
+                <HotelMotionGraphic
+                  preset={block.blueprintPreset as HotelMgPreset}
+                  title={block.accentText}
+                />
               ) : (
                 <BlueprintPhysicsGraphic
-                  preset={(block.blueprintPreset ?? 'gravity_drop') as Exclude<NonNullable<typeof block.blueprintPreset>, TimeGiverMgPreset>}
+                  preset={(block.blueprintPreset ?? 'gravity_drop') as Exclude<NonNullable<typeof block.blueprintPreset>, TimeGiverMgPreset | HotelMgPreset>}
                   accentColor={brief.palette.accent}
                   accentText={block.accentText}
                   brollBg={brollBgSrc}

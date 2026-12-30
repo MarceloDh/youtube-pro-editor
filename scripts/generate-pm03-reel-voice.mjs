@@ -23,59 +23,82 @@ const reelScript = [
 ].join(' ');
 
 const style =
-  'Warm, authentic Chilean Spanish male narrator. Engaging, cinematic short-form storytelling pace (slightly brisk, crisp diction, emotional depth) with studio condenser microphone warmth.';
+  'Warm, authentic Chilean Spanish male narrator. Engaging, cinematic short-form storytelling pace with crisp diction, emotional depth, and studio condenser microphone warmth.';
 
 const models = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
-let pcmBuf = null;
+let audioBuf = null;
 
 for (const model of models) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const body = {
-    contents: [{ parts: [{ text: `${style}\n\n${reelScript}` }] }],
-    generationConfig: {
-      responseModalities: ['AUDIO'],
-      speechConfig: {
-        voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Charon' } },
-      },
-    },
-  };
-  const res = await fetch(url, {
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    headers: {
+      'x-goog-api-key': apiKey,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model,
+      store: false,
+      input: [
+        {
+          type: 'user_input',
+          content: [
+            {
+              type: 'text',
+              text: reelScript,
+              annotations: [
+                {
+                  type: 'speech_metadata',
+                  style,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      response_format: { type: 'audio' },
+      generation_config: {
+        speech_config: [{ voice: 'Charon' }],
+      },
+    }),
   });
+
   if (!res.ok) {
-    console.warn(`[reel-voice] ${model} HTTP ${res.status}, probando fallback...`);
+    const errTxt = await res.text();
+    console.warn(`[reel-voice] ${model} HTTP ${res.status}: ${errTxt.slice(0, 180)}`);
     continue;
   }
-  const data = await res.json();
-  const part = data?.candidates?.[0]?.content?.parts?.find((p) => p?.inlineData?.data);
-  if (part?.inlineData?.data) {
-    pcmBuf = Buffer.from(part.inlineData.data, 'base64');
-    console.log(`[reel-voice] Audio generado con ${model} (${pcmBuf.length} bytes PCM)`);
+
+  const json = await res.json();
+  for (const step of json.steps || []) {
+    if (step.type !== 'model_output') continue;
+    for (const part of step.content || []) {
+      if (part.type === 'audio' && part.data) {
+        audioBuf = Buffer.from(part.data, 'base64');
+      }
+    }
+  }
+  if (audioBuf) {
+    console.log(`[reel-voice] Audio limpio generado con ${model} (${audioBuf.length} bytes)`);
     break;
   }
 }
 
-if (!pcmBuf) {
+if (!audioBuf) {
   console.error('[reel-voice] No se pudo generar audio Gemini TTS.');
   process.exit(1);
 }
 
 const audioDir = path.join(ROOT_DIR, 'public', 'audio');
 ensureDir(audioDir);
-const rawPcm = path.join(audioDir, '.pm03_reel.pcm');
+const rawWav = path.join(audioDir, '.pm03_reel_raw.wav');
 const outMp3 = path.join(audioDir, 'pm03_reel_voice.mp3');
-fs.writeFileSync(rawPcm, pcmBuf);
+fs.writeFileSync(rawWav, audioBuf);
 
 execFileSync(
   'ffmpeg',
   [
     '-y',
-    '-f', 's16le',
-    '-ar', '24000',
-    '-ac', '1',
-    '-i', rawPcm,
+    '-i', rawWav,
     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9',
     '-ar', '44100',
     '-ac', '2',
@@ -84,11 +107,6 @@ execFileSync(
   ],
   { stdio: 'pipe' }
 );
-fs.unlinkSync(rawPcm);
+fs.unlinkSync(rawWav);
 
-const probe = execFileSync(
-  'ffmpeg',
-  ['-i', outMp3],
-  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
-).toString();
-console.log('[reel-voice] Guardado:', outMp3, probe.slice(0, 80));
+console.log('[reel-voice] Guardado correctamente:', outMp3);

@@ -14,11 +14,15 @@ import {
   ThumbPm02C,
   ThumbPm03A,
   ThumbPm03B,
+  ThumbPm04A,
+  ThumbPm04B,
 } from './components/Thumbnails';
 import { DarkForestCharacterPreview } from './components/DarkForestCharacters';
 import { TimeGiverCharacterPreview } from './components/TimeGiverCharacters';
+import { HotelCharacterPreview } from './components/HotelCharacters';
 import { DarkForestReel } from './components/DarkForestReel';
 import { TimeGiverReel } from './components/TimeGiverReel';
+import { HotelReel } from './components/HotelReel';
 import briefJson from './data/project-brief.json';
 import storyboardJson from './data/storyboard.json';
 import transcriptJson from './data/transcript.json';
@@ -60,13 +64,17 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ThumbPm01C" component={ThumbPm01C} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="DarkForestCharacterPreview" component={DarkForestCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="TimeGiverCharacterPreview" component={TimeGiverCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="HotelCharacterPreview" component={HotelCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="ThumbPm02A" component={ThumbPm02A} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm02B" component={ThumbPm02B} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm02C" component={ThumbPm02C} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="DarkForestReel" component={DarkForestReel} durationInFrames={1665} fps={30} width={1080} height={1920} />
       <Composition id="ThumbPm03A" component={ThumbPm03A} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm03B" component={ThumbPm03B} durationInFrames={1} fps={30} width={1280} height={720} />
-      <Composition id="TimeGiverReel" component={TimeGiverReel} durationInFrames={1530} fps={30} width={1080} height={1920} />
+      <Composition id="TimeGiverReel" component={TimeGiverReel} durationInFrames={1458} fps={30} width={1080} height={1920} />
+      <Composition id="ThumbPm04A" component={ThumbPm04A} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="ThumbPm04B" component={ThumbPm04B} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="HotelReel" component={HotelReel} durationInFrames={1779} fps={30} width={1080} height={1920} />
     </>
   );
 };

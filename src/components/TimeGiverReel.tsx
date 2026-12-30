@@ -22,17 +22,17 @@ interface ReelBeat {
 }
 
 const REEL_BEATS: ReelBeat[] = [
-  { id: 'town',    startSec: 0.0,  endSec: 4.0,  caption: 'En un pueblo sin billeteras...', sfx: 'sfx/swoosh_soft.wav' },
-  { id: 'watch12', startSec: 4.0,  endSec: 8.2,  caption: 'Tu reloj marca 12 horas', sfx: 'sfx/pop.wav' },
-  { id: 'coin',    startSec: 8.2,  endSec: 12.6, caption: 'Martín regalaba las suyas', sfx: 'sfx/coin_clink.wav' },
-  { id: 'aurelio', startSec: 12.6, endSec: 17.0, caption: '«Solo un favorcito rápido»', sfx: 'sfx/door_knock.wav' },
-  { id: 'grey',    startSec: 17.0, endSec: 21.4, caption: 'Su reloj se volvió gris', sfx: 'sfx/tick.wav' },
-  { id: 'mirror',  startSec: 21.4, endSec: 26.2, caption: 'Su reflejo era transparente', sfx: 'sfx/impact.wav' },
-  { id: 'slam',    startSec: 26.2, endSec: 30.8, caption: 'Cuando pidió ayuda: puerta cerrada', sfx: 'sfx/door_close.wav' },
-  { id: 'sofia',   startSec: 30.8, endSec: 35.6, caption: '«Tú te abandonaste hace meses»', sfx: 'sfx/swoosh_soft.wav' },
-  { id: 'no',      startSec: 35.6, endSec: 40.4, caption: '«Hoy no puedo, Aurelio.»', sfx: null },
-  { id: 'tictac',  startSec: 40.4, endSec: 45.4, caption: 'Tic... tac.', sfx: 'sfx/clock_tictac.wav' },
-  { id: 'cta',     startSec: 45.4, endSec: 51.0, sfx: 'sfx/bell_phase.wav' },
+  { id: 'town',    startSec: 0.0,  endSec: 3.9,  caption: 'En un pueblo sin billeteras...', sfx: 'sfx/swoosh_soft.wav' },
+  { id: 'watch12', startSec: 3.9,  endSec: 7.9,  caption: 'Tu reloj marca 12 horas', sfx: 'sfx/pop.wav' },
+  { id: 'coin',    startSec: 7.9,  endSec: 12.2, caption: 'Martín regalaba las suyas', sfx: 'sfx/coin_clink.wav' },
+  { id: 'aurelio', startSec: 12.2, endSec: 16.4, caption: '«Solo un favorcito rápido»', sfx: 'sfx/door_knock.wav' },
+  { id: 'grey',    startSec: 16.4, endSec: 20.6, caption: 'Su reloj se volvió gris', sfx: 'sfx/tick.wav' },
+  { id: 'mirror',  startSec: 20.6, endSec: 25.0, caption: 'Su reflejo era transparente', sfx: 'sfx/impact.wav' },
+  { id: 'slam',    startSec: 25.0, endSec: 29.2, caption: 'Cuando pidió ayuda: puerta cerrada', sfx: 'sfx/door_close.wav' },
+  { id: 'sofia',   startSec: 29.2, endSec: 33.8, caption: '«Tú te abandonaste hace meses»', sfx: 'sfx/swoosh_soft.wav' },
+  { id: 'no',      startSec: 33.8, endSec: 38.4, caption: '«Hoy no puedo, Aurelio.»', sfx: null },
+  { id: 'tictac',  startSec: 38.4, endSec: 43.0, caption: 'Tic... tac.', sfx: 'sfx/clock_tictac.wav' },
+  { id: 'cta',     startSec: 43.0, endSec: 48.6, sfx: 'sfx/bell_phase.wav' },
 ];
 
 const VerticalTownBg: React.FC<{ frame: number; warm?: boolean; fog?: number }> = ({ frame, warm = false, fog = 0.2 }) => {
@@ -225,10 +225,10 @@ export const TimeGiverReel: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: '#080C14' }}>
       <Audio src={staticFile('audio/pm03_reel_voice.mp3')} volume={1.0} />
       {/* Música melancólica hasta el silencio de "Hoy no puedo", luego cálida en CTA */}
-      <Sequence from={0} durationInFrames={Math.round(35.6 * fps)}>
+      <Sequence from={0} durationInFrames={Math.round(33.8 * fps)}>
         <Audio src={staticFile('music/pm03/01_pm03_night_piano.mp3')} volume={0.14} />
       </Sequence>
-      <Sequence from={Math.round(45.4 * fps)} durationInFrames={Math.round(6.0 * fps)}>
+      <Sequence from={Math.round(43.0 * fps)} durationInFrames={Math.round(5.6 * fps)}>
         <Audio src={staticFile('music/pm03/04_pm03_epilogue_warm.mp3')} volume={0.16} />
       </Sequence>
       {REEL_BEATS.map((b) => {
