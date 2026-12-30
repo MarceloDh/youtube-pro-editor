@@ -134,7 +134,8 @@ Elige 2 o 3 texturas en `project-brief.json` y altérnalas (evita depender solo 
 
 * **PROHIBIDO** poner etiquetas HUD en esquinas (`PARÁBOLA 01 //`, `ESCENA 02 //`, `00:07 //`) ni barritas verticales decorativas (`|`).
 * **PROHIBIDO** poner textos o badges flotantes en la esquina superior derecha (o inferior izquierda) sobre los videos de fondo B-roll: el B-roll debe verse limpio.
-* **PROHIBIDO** reciclar en bucle las mismas escenas, clips, imágenes o tarjetas de texto dentro del mismo video.
+* **PROHIBIDO** reciclar en bucle las mismas escenas, clips, imágenes o tarjetas de texto dentro del mismo video. Ninguna escena SVG puede repetirse **más de 2 veces en todo el video** ni aparecer **dos veces en un mismo capítulo**, y está **PROHIBIDO** añadir sufijos numéricos (`· 11`, `· 16`) para disimular repeticiones.
+* **Flujo Animation-First (primero las animaciones 2D coherentes con Helium):** Al producir un video largo, diseña y construye primero todas las animaciones 2D coherentes ancladas **1-a-1 al timestamp exacto del `transcript.json` (±2 s)** (delegando lotes de escenas SVG únicas a workers ligeros Helium) y luego completa el montaje con B-roll 100% temático, *stop-motion*/texturas y Motion Graphics cinematográficos.
 * **PROHIBIDO** poner subtítulos dentro de cajas negras rectangulares o píldoras con borde de color: usa **subtítulos limpios sin caja** (bold blanco/crema, contorno oscuro fino y palabra activa en color acento).
 * **PROHIBIDO** usar tarjetas con `border-radius` grande, *glassmorphism*, degradados morado/azul/cian tipo SaaS, listas tipo PowerPoint o `interpolate()` lineal.
 * **OBLIGATORIO:** Física real con `spring({ damping: 12, stiffness: 240 })` para golpes rápidos y `damping: 20` para deslizamientos suaves, más capa global de grano de película (5–7%).

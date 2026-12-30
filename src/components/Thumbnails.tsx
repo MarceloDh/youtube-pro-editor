@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { HandInkedCharacter } from './HandInkedCharacter';
+import { DarkForestCharacter, DarkForestLantern } from './DarkForestCharacters';
 import { FilmGrain } from './FilmGrain';
 import { FONTS } from '../fonts';
 
@@ -638,3 +639,285 @@ export const ThumbPm01C: React.FC = () => (
 );
 
 export const ThumbPm01: React.FC = ThumbPm01A;
+
+// ============================================================
+// MINIATURAS A/B PARA PM02 — LA PARÁBOLA DEL BOSQUE OSCURO
+// (100% código SVG con personajes v3 aprobados, CERO imágenes IA)
+// ============================================================
+
+const ThumbDfBackdrop: React.FC<{ moonX?: number; warmCenter?: { x: number; y: number; r: number; op?: number } }> = ({
+  moonX = 960,
+  warmCenter,
+}) => (
+  <g>
+    <rect x="-20" y="-20" width="1320" height="760" fill="#060A12" />
+    <rect x="-20" y="260" width="1320" height="500" fill="#0C1422" />
+    <circle cx={moonX} cy="130" r="106" fill="#E2E8F0" opacity="0.06" />
+    <circle cx={moonX} cy="130" r="46" fill="#FEF3C7" opacity="0.72" />
+    {[40, 170, 340, 520, 740, 910, 1090, 1210].map((tx, i) => (
+      <path
+        key={i}
+        d={`M ${tx} 720 Q ${tx + (i % 2 ? 12 : -12)} 340, ${tx + 4} -20 L ${tx + 42 + (i % 3) * 14} -20 Q ${tx + 48} 340, ${tx + 56} 720 Z`}
+        fill="#04070C"
+        opacity={i % 2 === 0 ? 0.85 : 0.48}
+      />
+    ))}
+    <ellipse cx="360" cy="610" rx="520" ry="88" fill="#94A3B8" opacity="0.14" />
+    <ellipse cx="960" cy="620" rx="540" ry="96" fill="#94A3B8" opacity="0.12" />
+    {warmCenter ? (
+      <g>
+        <circle cx={warmCenter.x} cy={warmCenter.y} r={warmCenter.r} fill="#F59E0B" opacity={warmCenter.op ?? 0.24} />
+        <circle cx={warmCenter.x} cy={warmCenter.y} r={warmCenter.r * 0.56} fill="#FBBF24" opacity={(warmCenter.op ?? 0.24) * 1.15} />
+      </g>
+    ) : null}
+    <rect x="-20" y="610" width="1320" height="140" fill="#070A10" />
+  </g>
+);
+
+/** Opción 1 (Recomendada): Tensión directa — Elías con farol vs Cazador encapuchado */
+export const ThumbPm02A: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#060A12', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp2a-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed={7} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <ThumbDfBackdrop moonX={660} warmCenter={{ x: 470, y: 410, r: 340, op: 0.28 }} />
+      <g filter="url(#tp2a-ink)">
+        {/* Cazador encapuchado grande acechando a la derecha en la niebla */}
+        <DarkForestCharacter
+          role="hunter"
+          x={995}
+          y={748}
+          scale={2.15}
+          facing={-1}
+          expression="suspicious"
+          hooded
+          holdStaff
+          frame={18}
+          lean={8}
+          lookX={0.6}
+          noFloorShadow
+        />
+        {/* Elías en primer plano a la izquierda levantando el farol encendido */}
+        <DarkForestCharacter
+          role="elias"
+          x={278}
+          y={752}
+          scale={2.05}
+          facing={1}
+          expression="fear"
+          holdLantern
+          lanternLit
+          rightArm={{ shoulder: -76, elbow: -26 }}
+          frame={18}
+          lean={-2}
+          lookX={0.75}
+          noFloorShadow
+        />
+      </g>
+      {/* Niebla frontal dramática */}
+      <ellipse cx="640" cy="690" rx="740" ry="96" fill="#0B1220" opacity="0.62" />
+    </svg>
+
+    {/* Viñeta superior suave para lectura perfecta sin caja */}
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(180deg, rgba(5,8,14,0.82) 0%, rgba(5,8,14,0.22) 32%, rgba(0,0,0,0) 60%)',
+        pointerEvents: 'none',
+      }}
+    />
+
+    {/* Titular grande serif crema/blanco sin caja */}
+    <div
+      style={{
+        position: 'absolute',
+        top: 38,
+        left: 56,
+        right: 56,
+        textAlign: 'center',
+        fontFamily: FONTS.serifDisplay,
+        fontSize: 108,
+        fontWeight: 800,
+        color: '#FAF6EE',
+        lineHeight: 0.95,
+        letterSpacing: '-0.03em',
+        textShadow: '0 8px 34px rgba(0,0,0,0.92), 0 2px 6px rgba(0,0,0,0.9)',
+      }}
+    >
+      NO HAGAS RUIDO
+    </div>
+    <FilmGrain opacity={0.06} />
+  </AbsoluteFill>
+);
+
+/** Opción 2: Escala y misterio — Elías pequeño con el único farol rodeado de 5 siluetas mirándolo */
+export const ThumbPm02B: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#05080F', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp2b-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed={11} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <ThumbDfBackdrop moonX={640} warmCenter={{ x: 640, y: 500, r: 280, op: 0.28 }} />
+
+      {/* 5 siluetas oscuras escondidas entre los árboles con ojos pálidos fijos en Elías */}
+      <g filter="url(#tp2b-ink)">
+        {[
+          { x: 145, y: 652, s: 1.32, f: 1 },
+          { x: 345, y: 626, s: 1.12, f: 1 },
+          { x: 935, y: 624, s: 1.14, f: -1 },
+          { x: 1125, y: 656, s: 1.34, f: -1 },
+          { x: 510, y: 598, s: 0.92, f: 1 },
+        ].map((sh, i) => (
+          <g key={i} opacity={i === 4 ? 0.68 : 0.88}>
+            <DarkForestCharacter
+              role="hunter"
+              x={sh.x}
+              y={sh.y}
+              scale={sh.s}
+              facing={sh.f as 1 | -1}
+              expression="suspicious"
+              hooded
+              holdStaff={i % 2 === 0}
+              frame={14}
+              lookX={0.5}
+            />
+          </g>
+        ))}
+
+        {/* Elías más pequeño al centro-abajo sosteniendo el único farol encendido */}
+        <DarkForestCharacter
+          role="elias"
+          x={630}
+          y={672}
+          scale={1.22}
+          facing={1}
+          expression="fear"
+          holdLantern
+          lanternLit
+          rightArm={{ shoulder: -72, elbow: -24 }}
+          frame={14}
+        />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(180deg, rgba(4,7,13,0.86) 0%, rgba(4,7,13,0.22) 34%, rgba(0,0,0,0) 64%)',
+        pointerEvents: 'none',
+      }}
+    />
+
+    <div
+      style={{
+        position: 'absolute',
+        top: 40,
+        left: 48,
+        right: 48,
+        textAlign: 'center',
+        fontFamily: FONTS.serifDisplay,
+        fontSize: 98,
+        fontWeight: 800,
+        color: '#FAF6EE',
+        lineHeight: 0.96,
+        letterSpacing: '-0.03em',
+        textShadow: '0 8px 32px rgba(0,0,0,0.95)',
+      }}
+    >
+      TODOS SE ESCONDEN
+    </div>
+    <FilmGrain opacity={0.06} />
+  </AbsoluteFill>
+);
+
+/** Opción 3: La decisión — Primer plano del fósforo encendiendo el farol con la cara de Elías bañada en luz */
+export const ThumbPm02C: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#06090F', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp2c-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed={19} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <ThumbDfBackdrop moonX={210} warmCenter={{ x: 870, y: 420, r: 420, op: 0.34 }} />
+
+      <g filter="url(#tp2c-ink)">
+        {/* Primer plano expresivo de Elías mirando la chispa */}
+        <DarkForestCharacter
+          role="elias"
+          x={965}
+          y={875}
+          scale={2.72}
+          facing={-1}
+          expression="wonder"
+          frame={20}
+          headTilt={6}
+          lookX={0.75}
+          lookY={0.4}
+          noFloorShadow
+        />
+
+        {/* Farol en primer plano + fósforo encendido justo frente a su rostro */}
+        <g transform="translate(745 360)">
+          <DarkForestLantern lit frame={20} scale={2.5} />
+        </g>
+        {/* Fósforo con llama grande entrando hacia el farol */}
+        <g transform="translate(650 475)">
+          <path d="M -130 90 L 22 -18" stroke="#D6B588" strokeWidth="16" strokeLinecap="round" />
+          <path d="M -130 90 L 22 -18" stroke="#0D0E12" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="26" cy="-22" r="14" fill="#991B1B" stroke="#0D0E12" strokeWidth="3.5" />
+          <path d="M 26 -96 C 54 -52, 54 -14, 26 0 C -2 -14, -2 -52, 26 -96 Z" fill="#F97316" stroke="#0D0E12" strokeWidth="3.5" />
+          <path d="M 26 -64 C 40 -36, 40 -14, 26 -4 C 12 -14, 12 -36, 26 -64 Z" fill="#FEF08A" />
+        </g>
+      </g>
+    </svg>
+
+    {/* Viñeta oscura a la izquierda para máxima legibilidad del título */}
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(90deg, rgba(5,8,14,0.92) 0%, rgba(5,8,14,0.68) 42%, rgba(0,0,0,0) 70%)',
+        pointerEvents: 'none',
+      }}
+    />
+
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 68px', maxWidth: 640 }}>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 108,
+          fontWeight: 800,
+          color: '#FAF6EE',
+          lineHeight: 0.94,
+          letterSpacing: '-0.03em',
+          textShadow: '0 8px 34px rgba(0,0,0,0.92)',
+        }}
+      >
+        EL PESO
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 108,
+          fontWeight: 800,
+          fontStyle: 'italic',
+          color: '#FDE68A',
+          lineHeight: 0.98,
+          letterSpacing: '-0.03em',
+          textShadow: '0 8px 34px rgba(0,0,0,0.92)',
+        }}
+      >
+        DEL MIEDO
+      </div>
+    </AbsoluteFill>
+    <FilmGrain opacity={0.06} />
+  </AbsoluteFill>
+);

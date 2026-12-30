@@ -4,47 +4,47 @@
   "durationSec": 599.34,
   "defaultOutfitColor": "#233F3D",
   "actTransitions": [
-    68.92,
-    170.81,
-    281.69,
-    389.57,
-    491.46,
-    557.39
+    56.94,
+    146.82,
+    228.07,
+    330.59,
+    446.74,
+    519.05
   ],
   "musicSegments": [
     {
       "file": "music/pm02/01_prologue_bluedream.mp3",
       "startSec": 0.0,
-      "endSec": 99.89,
+      "endSec": 56.94,
       "volume": 0.12
     },
     {
       "file": "music/pm02/02_ch1_morning.mp3",
-      "startSec": 99.89,
-      "endSec": 199.78,
-      "volume": 0.12
+      "startSec": 56.94,
+      "endSec": 146.82,
+      "volume": 0.11
     },
     {
-      "file": "music/pm02/03_ch2_musette.mp3",
-      "startSec": 199.78,
-      "endSec": 299.67,
-      "volume": 0.12
+      "file": "music/pm02/03_ch2_dark_suspense.mp3",
+      "startSec": 146.82,
+      "endSec": 271.49,
+      "volume": 0.15
     },
     {
       "file": "music/pm02/04_ch3_lacrimosa.mp3",
-      "startSec": 299.67,
-      "endSec": 399.56,
+      "startSec": 271.49,
+      "endSec": 378.4,
       "volume": 0.12
     },
     {
       "file": "music/pm02/05_ch4_betterdays.mp3",
-      "startSec": 399.56,
-      "endSec": 499.45,
+      "startSec": 378.4,
+      "endSec": 519.05,
       "volume": 0.12
     },
     {
       "file": "music/pm02/06_epilogue_bluedream.mp3",
-      "startSec": 499.45,
+      "startSec": 519.05,
       "endSec": 599.34,
       "volume": 0.12
     }

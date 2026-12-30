@@ -4,23 +4,18 @@
   "broll": {
     "pm02_night_woods": "broll/pm02_night_woods.mp4",
     "pm02_moon_sky": "broll/pm02_moon_sky.mp4",
-    "pm02_alone_bench": "broll/pm02_alone_bench.mp4",
-    "pm02_footprints_walk": "broll/pm02_footprints_walk.mp4",
-    "pm02_rain_leaves": "broll/pm02_rain_leaves.mp4",
-    "pm02_mist_trees": "broll/pm02_mist_trees.mp4",
-    "pm02_footprints_walk_2": "broll/pm02_footprints_walk_2.mp4",
-    "pm02_rain_leaves_2": "broll/pm02_rain_leaves_2.mp4",
-    "pm02_phone_night": "broll/pm02_phone_night.mp4",
-    "pm02_alone_bench_2": "broll/pm02_alone_bench_2.mp4",
+    "pm02_dark_stars": "broll/pm02_dark_stars.mp4",
+    "pm02_dark_stars_2": "broll/pm02_dark_stars_2.mp4",
+    "pm02_dark_shadow": "broll/pm02_dark_shadow.mp4",
+    "pm02_dark_sparks": "broll/pm02_dark_sparks.mp4",
     "pm02_candle_dark": "broll/pm02_candle_dark.mp4",
     "pm02_match_flame": "broll/pm02_match_flame.mp4",
+    "pm02_dark_campfire_3": "broll/pm02_dark_campfire_3.mp4",
     "pm02_candle_dark_2": "broll/pm02_candle_dark_2.mp4",
-    "pm02_sunlight_trees": "broll/pm02_sunlight_trees.mp4",
-    "pm02_sunlight_trees_2": "broll/pm02_sunlight_trees_2.mp4",
-    "pm02_sunlight_trees_3": "broll/pm02_sunlight_trees_3.mp4",
-    "pm02_sunrise_woods": "broll/pm02_sunrise_woods.mp4",
     "pm02_sunrise_woods_2": "broll/pm02_sunrise_woods_2.mp4",
-    "pm02_sunrise_woods_3": "broll/pm02_sunrise_woods_3.mp4"
+    "pm02_sunlight_trees_3": "broll/pm02_sunlight_trees_3.mp4",
+    "pm02_sunrise_woods_3": "broll/pm02_sunrise_woods_3.mp4",
+    "pm02_sunrise_woods": "broll/pm02_sunrise_woods.mp4"
   },
   "music": [
     {
@@ -34,9 +29,9 @@
       "credit": "Edvard Grieg - Morning Mood (Public Domain)"
     },
     {
-      "file": "music/pm02/03_ch2_musette.mp3",
+      "file": "music/pm02/03_ch2_dark_suspense.mp3",
       "mood": "night_tension",
-      "credit": "Traditionnel Musette (Public Domain)"
+      "credit": "Original Dark Cello & Low Piano Suspense (CC0 / Sintetizado local)"
     },
     {
       "file": "music/pm02/04_ch3_lacrimosa.mp3",

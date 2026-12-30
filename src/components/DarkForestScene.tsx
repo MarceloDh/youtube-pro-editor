@@ -9,6 +9,7 @@ import {
 } from 'remotion';
 import { FONTS } from '../fonts';
 import { DarkForestCharacter, DarkForestLantern } from './DarkForestCharacters';
+import { renderDarkForestExtraScene, type DarkForestExtraSceneId } from './DarkForestScenesExtra';
 
 export type DarkForestSceneId =
   | 'df_night_forest_entry'
@@ -24,7 +25,8 @@ export type DarkForestSceneId =
   | 'df_lantern_lift_glow'
   | 'df_hunter_hood_reveal'
   | 'df_clara_distant_light'
-  | 'df_forest_dawn_together';
+  | 'df_forest_dawn_together'
+  | DarkForestExtraSceneId;
 
 interface DarkForestSceneProps {
   sceneId: DarkForestSceneId;
@@ -177,9 +179,13 @@ export const DarkForestScene: React.FC<DarkForestSceneProps> = ({
   const isTense =
     sceneId === 'df_branch_snap_freeze' ||
     sceneId === 'df_hunter_silhouette_mist' ||
-    sceneId === 'df_paranoia_thoughts';
+    sceneId === 'df_paranoia_thoughts' ||
+    sceneId === 'df_ch1_soft_boots_leaves' ||
+    sceneId === 'df_ch2_chill_spine' ||
+    sceneId === 'df_ch2_hood_eyes_macro' ||
+    sceneId === 'df_ch2_heartbeat_chest';
 
-  if (sceneId === 'df_branch_snap_freeze' && frame >= 10 && frame <= 26) {
+  if ((sceneId === 'df_branch_snap_freeze' || sceneId === 'df_ch1_soft_boots_leaves') && frame >= 10 && frame <= 26) {
     const d = frame - 10;
     const dec = Math.exp(-d / 5);
     camX += Math.sin(d * 3.8) * 9 * dec;
@@ -188,11 +194,16 @@ export const DarkForestScene: React.FC<DarkForestSceneProps> = ({
 
   const defaultSfx =
     sfxTrigger ||
-    (sceneId === 'df_branch_snap_freeze'
+    (sceneId === 'df_branch_snap_freeze' || sceneId === 'df_ch1_soft_boots_leaves'
       ? 'sfx/impact.wav'
-      : sceneId === 'df_match_spark_closeup'
+      : sceneId === 'df_match_spark_closeup' ||
+          sceneId === 'df_ch4_hands_pocket_match' ||
+          sceneId === 'df_ch4_lantern_wick_door'
         ? 'sfx/pop.wav'
-        : sceneId === 'df_lantern_lift_glow' || sceneId === 'df_clara_distant_light'
+        : sceneId === 'df_lantern_lift_glow' ||
+            sceneId === 'df_clara_distant_light' ||
+            sceneId === 'df_ch5_distant_spark_pines' ||
+            sceneId === 'df_ch5_hills_stream_lights'
           ? 'sfx/bell_phase.wav'
           : isTense
             ? 'sfx/tick.wav'
@@ -761,7 +772,7 @@ export const DarkForestScene: React.FC<DarkForestSceneProps> = ({
       }
 
       default:
-        return null;
+        return renderDarkForestExtraScene(sceneId as DarkForestExtraSceneId, frame, fps, t);
     }
   };
 

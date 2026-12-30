@@ -24,6 +24,7 @@ ensureDir(assetsDir);
 
 const brief = readJson('src/data/project-brief.json');
 const storyboard = readJson('src/data/storyboard.json');
+const transcript = readJson('src/data/transcript.json', { words: [] });
 const manifest = readJson('src/data/assets-manifest.json', {
   broll: {},
   music: [],
@@ -31,6 +32,12 @@ const manifest = readJson('src/data/assets-manifest.json', {
   pets: {},
   textures: [],
 });
+
+const transcriptWords = transcript?.words || [];
+function getSpokenQuote(startSec, endSec) {
+  const matched = transcriptWords.filter((w) => w.end > startSec - 0.15 && w.start < endSec + 0.15);
+  return matched.map((w) => w.word).join(' ').trim();
+}
 
 const fps = Number(storyboard.fps || brief.fps || 30);
 const blocks = storyboard.blocks || [];
@@ -237,6 +244,8 @@ if (brief.useVectorCharacters === false || vectorBlocks.length === 0) {
 const seenBroll = new Map();
 const seenTextCard = new Map();
 const seenSceneCombo = new Map();
+const svgTotalCount = new Map();
+const svgChapterSeen = new Map();
 let totalRedAlerts = 0;
 const sceneRows = [];
 
@@ -325,6 +334,23 @@ for (let i = 0; i < blocks.length; i++) {
     } else {
       seenSceneCombo.set(combo, b.id);
     }
+    const sc = b.narrativeScene;
+    const prevCnt = svgTotalCount.get(sc) || 0;
+    svgTotalCount.set(sc, prevCnt + 1);
+    if (prevCnt + 1 > 2) {
+      alerts.push(`Escena SVG "${sc}" usada ${prevCnt + 1} veces (máx 2)`);
+    }
+    const chKey = `${b.scene}::${sc}`;
+    if (svgChapterSeen.has(chKey)) {
+      alerts.push(`Escena SVG "${sc}" repetida en mismo capítulo (${svgChapterSeen.get(chKey)})`);
+    } else {
+      svgChapterSeen.set(chKey, b.id);
+    }
+  }
+  for (const field of ['accentText', 'headline']) {
+    if (/·\s*\d+\s*$/.test(String(b[field] || ''))) {
+      alerts.push(`Sufijo numerado prohibido en ${field}: "${b[field]}"`);
+    }
   }
 
   if (alerts.length > 0) totalRedAlerts += alerts.length;
@@ -347,6 +373,7 @@ for (let i = 0; i < blocks.length; i++) {
     time: `${fmtTime(b.startSec)} – ${fmtTime(b.endSec)} (${dur}s)`,
     type: b.type,
     prop: propSummary || '—',
+    quote: getSpokenQuote(b.startSec, b.endSec) || '—',
     alerts,
   });
 }
@@ -511,6 +538,7 @@ const html = `<!doctype html>
         <th>Timestamp y duración</th>
         <th>Tipo de plano (<code>sceneType</code>)</th>
         <th>Texto / prop en pantalla</th>
+        <th>Frase narrada (audio sync)</th>
         <th>Semáforo QA</th>
       </tr>
     </thead>
@@ -522,6 +550,7 @@ const html = `<!doctype html>
         <td><strong>${esc(r.id)}</strong><br/>${esc(r.time)}</td>
         <td><code>${esc(r.type)}</code></td>
         <td>${esc(r.prop)}</td>
+        <td><em>${esc(r.quote)}</em></td>
         <td>${
           r.alerts.length === 0
             ? '<span class="badge ok">OK</span>'
