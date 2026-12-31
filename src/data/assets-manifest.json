@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-12-30T15:15:00-03:00",
+  "generatedAt": "2026-12-31T00:15:00-03:00",
   "voiceover": "audio/voiceover.mp3",
   "broll": {
-    "pm05_broll_snow_night": "broll/pm05_broll_snow_night.mp4",
-    "pm05_broll_warm_bokeh": "broll/pm05_broll_warm_bokeh.mp4",
-    "pm05_broll_winter_pass": "broll/pm05_broll_winter_pass.mp4",
-    "pm05_broll_rail_night": "broll/pm05_broll_rail_night.mp4",
-    "pm05_broll_steam_dark": "broll/pm05_broll_steam_dark.mp4",
-    "pm05_broll_furnace_fire": "broll/pm05_broll_furnace_fire.mp4",
-    "pm05_broll_dawn_cold": "broll/pm05_broll_dawn_cold.mp4",
-    "pm05_broll_golden_winter": "broll/pm05_broll_golden_winter.mp4",
-    "pm05_broll_sunrise_open": "broll/pm05_broll_sunrise_open.mp4"
+    "pm06_broll_night_sea": "broll/pm06_broll_night_sea.mp4",
+    "pm06_broll_woodwork": "broll/pm06_broll_woodwork.mp4",
+    "pm06_broll_ocean_waves": "broll/pm06_broll_ocean_waves.mp4",
+    "pm06_broll_sailing_dark": "broll/pm06_broll_sailing_dark.mp4",
+    "pm06_broll_clock_night": "broll/pm06_broll_clock_night.mp4",
+    "pm06_broll_sparks_gold": "broll/pm06_broll_sparks_gold.mp4",
+    "pm06_broll_fireworks_1": "broll/pm06_broll_fireworks_1.mp4",
+    "pm06_broll_fireworks_2": "broll/pm06_broll_fireworks_2.mp4",
+    "pm06_broll_newyear_dawn": "broll/pm06_broll_newyear_dawn.mp4"
   },
   "music": [
     {
-      "file": "music/pm05/01_pm05_winter_express_piano.mp3",
-      "mood": "winter_express",
+      "file": "music/pm06/01_pm06_harbor_night_piano.mp3",
+      "mood": "harbor_night",
       "credit": "Brrumario Original Synth Piano (CC0)"
     },
     {
-      "file": "music/pm05/02_pm05_hurried_corridor.mp3",
-      "mood": "hurried_corridor",
-      "credit": "Brrumario Original Synth Strings (CC0)"
+      "file": "music/pm06/02_pm06_theseus_riddle.mp3",
+      "mood": "theseus_riddle",
+      "credit": "Brrumario Original Synth Score (CC0)"
     },
     {
-      "file": "music/pm05/03_pm05_terminal_dawn.mp3",
-      "mood": "terminal_dawn",
-      "credit": "Brrumario Original Minimal Piano (CC0)"
+      "file": "music/pm06/03_pm06_midnight_clarity.mp3",
+      "mood": "midnight_clarity",
+      "credit": "Brrumario Original Piano (CC0)"
     },
     {
-      "file": "music/pm05/04_pm05_warm_window.mp3",
-      "mood": "warm_epilogue",
+      "file": "music/pm06/04_pm06_newyear_warm.mp3",
+      "mood": "newyear_warm",
       "credit": "Blue Dream — Cheel (YouTube Audio Library, CC0)"
     }
   ],

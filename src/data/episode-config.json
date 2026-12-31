@@ -1,47 +1,47 @@
 {
-  "episodeId": "pm05-el-vagon-de-adelante",
+  "episodeId": "pm06-el-barco-de-medianoche",
   "channel": "parabolas_modernas",
   "channelName": "Brrumario",
-  "durationSec": 326.72,
-  "defaultOutfitColor": "#1E3A34",
+  "durationSec": 291.57,
+  "defaultOutfitColor": "#1B2D45",
   "actTransitions": [
-    41.48,
-    109.02,
-    166.65,
-    221.25,
-    276.59
+    45.9,
+    110.3,
+    171.12,
+    213.21,
+    257.19
   ],
   "musicSegments": [
     {
-      "file": "music/pm05/01_pm05_winter_express_piano.mp3",
+      "file": "music/pm06/01_pm06_harbor_night_piano.mp3",
       "startSec": 0.0,
-      "endSec": 109.02,
+      "endSec": 110.3,
       "volume": 0.14
     },
     {
-      "file": "music/pm05/02_pm05_hurried_corridor.mp3",
-      "startSec": 109.02,
-      "endSec": 214.0,
+      "file": "music/pm06/02_pm06_theseus_riddle.mp3",
+      "startSec": 110.3,
+      "endSec": 207.2,
       "volume": 0.14
     },
     {
-      "file": "music/pm05/03_pm05_terminal_dawn.mp3",
-      "startSec": 221.4,
-      "endSec": 276.59,
-      "volume": 0.13
+      "file": "music/pm06/03_pm06_midnight_clarity.mp3",
+      "startSec": 213.4,
+      "endSec": 257.19,
+      "volume": 0.14
     },
     {
-      "file": "music/pm05/04_pm05_warm_window.mp3",
-      "startSec": 276.59,
-      "endSec": 326.72,
-      "volume": 0.15
+      "file": "music/pm06/04_pm06_newyear_warm.mp3",
+      "startSec": 257.19,
+      "endSec": 291.57,
+      "volume": 0.16
     }
   ],
   "credits": [
     "Narración: Gemini 3.8 Flash Lite TTS (Charon · es-CL)",
-    "B-roll invernal/nocturno: Mixkit Free Stock Video License (CC0)",
+    "B-roll puerto nocturno y fuegos artificiales: Mixkit Free Stock Video License (CC0)",
     "Música Prólogo–Cap IV: Brrumario Original Procedural Score (CC0, 100% libre de Content ID)",
     "Música Epílogo + Outro: Blue Dream — Cheel (YouTube Audio Library)",
-    "SFX ferroviarios: Brrumario Procedural SFX (CC0)"
+    "SFX náuticos y medianoche: Brrumario Procedural SFX (CC0)"
   ]
 }

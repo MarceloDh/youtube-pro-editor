@@ -8,6 +8,8 @@ import { HotelCharacter, OrnateMasterKey } from './HotelCharacters';
 import { HotelCorridorBackdrop, HotelLobbyBackdrop } from './HotelBackdrops';
 import { TrainCharacter, TrainTicketProp } from './TrainCharacters';
 import { MovingExpressTrainBackdrop, TrainCorridorBackdrop } from './TrainBackdrops';
+import { ShipCharacter } from './ShipCharacters';
+import { AnimatedSailboat, NewYearHarborBackdrop } from './ShipBackdrops';
 import { FilmGrain } from './FilmGrain';
 import { FONTS } from '../fonts';
 
@@ -1411,6 +1413,140 @@ export const ThumbPm05B: React.FC = () => (
         }}
       >
         SENTASTE
+      </div>
+    </AbsoluteFill>
+    <FilmGrain opacity={0.055} />
+  </AbsoluteFill>
+);
+
+// ============================================================
+// MINIATURAS A/B PARA PM06 — ESPECIAL DE AÑO NUEVO (EL BARCO DE MEDIANOCHE)
+// (100% código SVG Puerto Nocturno Año Nuevo, CERO imágenes IA)
+// ============================================================
+
+/** pm06 Miniatura A (Brrumario): Barco de Teseo mitad nuevo/viejo bajo fuegos artificiales + Mateo — "¿SIGUES SIENDO TÚ?" */
+export const ThumbPm06A: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#050914', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp6a-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.048" numOctaves="3" seed={17} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g transform="scale(0.667)">
+        <NewYearHarborBackdrop frame={28} mood="midnight" fireworks={1.0} showClockTower clockHour={12} clockMin={0} />
+      </g>
+      <g filter="url(#tp6a-ink)">
+        <AnimatedSailboat x={820} y={450} scale={0.95} frame={28} sailsUp newPlanksCount={3} />
+        <circle cx="285" cy="495" r="210" fill="#F59E0B" opacity="0.16" />
+        <ShipCharacter
+          role="mateo"
+          x={275}
+          y={775}
+          scale={2.55}
+          facing={1}
+          expression="wonder"
+          frame={28}
+          holdNotebook
+          noFloorShadow
+        />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background: 'linear-gradient(180deg, rgba(4,8,18,0.92) 0%, rgba(4,8,18,0.34) 34%, rgba(0,0,0,0) 64%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <div
+      style={{
+        position: 'absolute',
+        top: 26,
+        left: 34,
+        right: 34,
+        textAlign: 'center',
+        fontFamily: FONTS.serifDisplay,
+        fontSize: 92,
+        fontWeight: 800,
+        color: '#FAF6EE',
+        lineHeight: 0.94,
+        letterSpacing: '-0.03em',
+        textShadow: '0 10px 36px rgba(0,0,0,0.96)',
+      }}
+    >
+      ¿SIGUES <span style={{ color: '#FBBF24', fontStyle: 'italic' }}>SIENDO TÚ?</span>
+    </div>
+    <FilmGrain opacity={0.055} />
+  </AbsoluteFill>
+);
+
+/** pm06 Miniatura B (Brrumario): Barco sacando todas las tablas y hundiéndose a las 00:00 — "EL ERROR DEL 1 DE ENERO" */
+export const ThumbPm06B: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#050914', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp6b-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.048" numOctaves="3" seed={23} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g transform="scale(0.667)">
+        <NewYearHarborBackdrop frame={22} mood="midnight" fireworks={0.9} showPier={false} />
+      </g>
+      <g filter="url(#tp6b-ink)">
+        <circle cx="940" cy="400" r="245" fill="#F59E0B" opacity="0.2" />
+        <AnimatedSailboat x={935} y={445} scale={1.08} frame={22} sailsUp={false} newPlanksCount={0} scatterSinking={0.48} />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background: 'linear-gradient(90deg, rgba(4,8,16,0.96) 0%, rgba(4,8,16,0.82) 47%, rgba(4,8,16,0.12) 74%, rgba(0,0,0,0) 100%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 60px', maxWidth: 690 }}>
+      <div
+        style={{
+          fontFamily: FONTS.subtitle,
+          fontSize: 24,
+          fontWeight: 700,
+          letterSpacing: '0.2em',
+          color: '#F59E0B',
+          textTransform: 'uppercase',
+          marginBottom: 16,
+        }}
+      >
+        AÑO NUEVO · PARADOJA DE TESEO
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 96,
+          fontWeight: 800,
+          color: '#FAF6EE',
+          lineHeight: 0.96,
+          letterSpacing: '-0.03em',
+          textShadow: '0 10px 36px rgba(0,0,0,0.95)',
+        }}
+      >
+        EL ERROR DEL
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 96,
+          fontWeight: 800,
+          fontStyle: 'italic',
+          color: '#FDE68A',
+          lineHeight: 1.0,
+          letterSpacing: '-0.03em',
+          textShadow: '0 10px 36px rgba(0,0,0,0.95)',
+        }}
+      >
+        1 DE ENERO
       </div>
     </AbsoluteFill>
     <FilmGrain opacity={0.055} />

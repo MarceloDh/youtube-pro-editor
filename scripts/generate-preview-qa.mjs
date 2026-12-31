@@ -133,15 +133,48 @@ if (brief.useVectorCharacters === false || vectorBlocks.length === 0) {
   const hasTrain = blocks.some(
     (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('t_')
   );
+  const hasShip = blocks.some(
+    (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('s_')
+  );
   const hasNarrative = blocks.some(
     (b) =>
       b.type === 'narrative_animation' &&
       !String(b.narrativeScene || '').startsWith('df_') &&
       !String(b.narrativeScene || '').startsWith('tg_') &&
       !String(b.narrativeScene || '').startsWith('h_') &&
-      !String(b.narrativeScene || '').startsWith('t_')
+      !String(b.narrativeScene || '').startsWith('t_') &&
+      !String(b.narrativeScene || '').startsWith('s_')
   );
   const hasHandInked = blocks.some((b) => b.type === 'vector_character_scene');
+
+  if (hasShip) {
+    const sheetOut = path.join(charsDir, 'pm06_characters_sheet.jpg');
+    renderStill('ShipCharacterPreview', 15, sheetOut);
+    const mateoScenes = blocks
+      .filter((b) => String(b.narrativeScene || '').startsWith('s_'))
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+    characterRows.push({
+      img: './preview/characters/pm06_characters_sheet.jpg',
+      name: 'Mateo (Protagonista) — ShipCharacter (role="mateo")',
+      style: 'Puerto Nocturno Año Nuevo SVG · gorro burdeos, parka azul marino, cuaderno de metas, brazos articulados',
+      poses: 'frustrated, curious, anxious, tired, wonder, peaceful',
+      scenes: mateoScenes.slice(0, 10).join(', ') + (mateoScenes.length > 10 ? ` (+${mateoScenes.length - 10} más)` : ''),
+    });
+    characterRows.push({
+      img: './preview/characters/pm06_characters_sheet.jpg',
+      name: 'Don Gabriel (Carpintero Naval) — ShipCharacter (role="gabriel")',
+      style: 'Delantal de cuero · gafas redondas doradas · barba blanca · martillo de carpintero y farol',
+      poses: 'wise · astillero, explicando paradoja de Teseo, entregando 1 tabla y martillo',
+      scenes: 's_ch1_gabriel_workshop, s_ch1_gabriel_lantern, s_ch1_fifty_winters, s_ch3_one_oak_plank, s_epi_trio_fireworks',
+    });
+    characterRows.push({
+      img: './preview/characters/pm06_characters_sheet.jpg',
+      name: 'Valeria (Muelle) — ShipCharacter (role="valeria")',
+      style: 'Abrigo verde oliva · bufanda roja · bengala dorada chispeando',
+      poses: 'warm · llegando con bengalas, brindis de Año Nuevo, despidiendo el velero',
+      scenes: 's_ch3_valeria_sparklers, s_epi_trio_fireworks, s_epi_valeria_shares_sparkler, s_epi_gabriel_valeria_wave',
+    });
+  }
 
   if (hasTrain) {
     const sheetOut = path.join(charsDir, 'pm05_characters_sheet.jpg');
@@ -464,7 +497,7 @@ for (let i = 0; i < blocks.length; i++) {
   if (b.type === 'broll_video' && dur > 5.5) {
     alerts.push(`B-roll > 5.5s (${dur}s)`);
   }
-  if (b.blueprintPreset !== 'tg_outro_endscreen' && b.blueprintPreset !== 'h_outro_endscreen' && b.blueprintPreset !== 't_outro_endscreen' && dur > 6.5) {
+  if (b.blueprintPreset !== 'tg_outro_endscreen' && b.blueprintPreset !== 'h_outro_endscreen' && b.blueprintPreset !== 't_outro_endscreen' && b.blueprintPreset !== 's_outro_endscreen' && dur > 6.5) {
     alerts.push(`Duración > 6.5s (${dur}s)`);
   }
   if (b.type === 'broll_video' && (b.accentText || b.headline)) {

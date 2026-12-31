@@ -83,7 +83,7 @@ for (let i = 0; i < blocks.length; i++) {
   const dur = Math.max(0, (b.endSec || 0) - (b.startSec || 0));
   totalSec += dur;
 
-  const isOutro = b.blueprintPreset === 'tg_outro_endscreen' || b.blueprintPreset === 'h_outro_endscreen' || b.blueprintPreset === 't_outro_endscreen';
+  const isOutro = b.blueprintPreset === 'tg_outro_endscreen' || b.blueprintPreset === 'h_outro_endscreen' || b.blueprintPreset === 't_outro_endscreen' || b.blueprintPreset === 's_outro_endscreen';
 
   // Fallo duro global (> 6.5 s, salvo outro pantalla final YouTube <= 8.0s)
   if (!isOutro && dur > 6.5) {

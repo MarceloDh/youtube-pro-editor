@@ -1,14 +1,14 @@
 {
-  "episodeId": "pm05-el-vagon-de-adelante",
-  "title": "La Parábola del Vagón de Adelante",
+  "episodeId": "pm06-el-barco-de-medianoche",
+  "title": "El Barco de Medianoche: La Paradoja de Año Nuevo",
   "channel": "parabolas_modernas",
   "format": "16:9",
   "fps": 30,
   "tone": "reflexivo",
   "palette": {
-    "bg": "#080E1B",
+    "bg": "#060B16",
     "ink": "#FAF6EE",
-    "accent": "#D99B26"
+    "accent": "#F59E0B"
   },
   "backgroundTheme": ["boiling_paper"],
   "fontPairing": {
@@ -26,7 +26,7 @@
     "geminiVoice": "Charon",
     "voice": "Charon",
     "rate": "+0%",
-    "style": "Warm, authentic Chilean Spanish male narrator. Calm, cinematic storytelling tone with clear articulation, subtle emotional depth, intimate winter noir mood, and studio condenser microphone warmth."
+    "style": "Warm, authentic Chilean Spanish male narrator. Calm, cinematic storytelling tone with clear articulation, emotional depth, New Year midnight reflection warmth, and studio condenser microphone clarity."
   },
-  "musicMood": "winter_express_piano"
+  "musicMood": "harbor_night_piano"
 }
