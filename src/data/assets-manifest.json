@@ -1,46 +1,36 @@
 {
-  "generatedAt": "2026-12-31T00:15:00-03:00",
+  "generatedAt": "2027-01-01T22:22:00Z",
   "voiceover": "audio/voiceover.mp3",
   "broll": {
-    "pm06_broll_night_sea": "broll/pm06_broll_night_sea.mp4",
-    "pm06_broll_woodwork": "broll/pm06_broll_woodwork.mp4",
-    "pm06_broll_ocean_waves": "broll/pm06_broll_ocean_waves.mp4",
-    "pm06_broll_sailing_dark": "broll/pm06_broll_sailing_dark.mp4",
-    "pm06_broll_clock_night": "broll/pm06_broll_clock_night.mp4",
-    "pm06_broll_sparks_gold": "broll/pm06_broll_sparks_gold.mp4",
-    "pm06_broll_fireworks_1": "broll/pm06_broll_fireworks_1.mp4",
-    "pm06_broll_fireworks_2": "broll/pm06_broll_fireworks_2.mp4",
-    "pm06_broll_newyear_dawn": "broll/pm06_broll_newyear_dawn.mp4"
+    "pm07_broll_rain_drops": "broll/pm07_broll_rain_drops.mp4",
+    "pm07_broll_night_vessel": "broll/pm07_broll_night_vessel.mp4",
+    "pm07_broll_dark_sea": "broll/pm07_broll_dark_sea.mp4",
+    "pm07_broll_night_sky": "broll/pm07_broll_night_sky.mp4",
+    "pm07_broll_warm_flames": "broll/pm07_broll_warm_flames.mp4"
   },
   "music": [
     {
-      "file": "music/pm06/01_pm06_harbor_night_piano.mp3",
-      "mood": "harbor_night",
-      "credit": "Brrumario Original Synth Piano (CC0)"
+      "file": "music/pm07/01_pm07_cliff_night_piano.mp3",
+      "mood": "nocturnal_piano",
+      "credit": "Brrumario Original Procedural Score (CC0 / Libre de Content ID)"
     },
     {
-      "file": "music/pm06/02_pm06_theseus_riddle.mp3",
-      "mood": "theseus_riddle",
-      "credit": "Brrumario Original Synth Score (CC0)"
+      "file": "music/pm07/02_pm07_fog_tension.mp3",
+      "mood": "fog_tension",
+      "credit": "Brrumario Original Procedural Score (CC0 / Libre de Content ID)"
     },
     {
-      "file": "music/pm06/03_pm06_midnight_clarity.mp3",
-      "mood": "midnight_clarity",
-      "credit": "Brrumario Original Piano (CC0)"
+      "file": "music/pm07/03_pm07_storm_rescue.mp3",
+      "mood": "storm_rescue",
+      "credit": "Brrumario Original Procedural Score (CC0 / Libre de Content ID)"
     },
     {
-      "file": "music/pm06/04_pm06_newyear_warm.mp3",
-      "mood": "newyear_warm",
-      "credit": "Blue Dream — Cheel (YouTube Audio Library, CC0)"
+      "file": "music/pm07/04_pm07_dawn_letters_warm.mp3",
+      "mood": "dawn_warm",
+      "credit": "Brrumario Original Procedural Score (CC0 / Libre de Content ID)"
     }
   ],
   "memes": {},
   "pets": {},
-  "textures": [
-    "textures/paper_16x9_01.jpg",
-    "textures/paper_16x9_02.jpg",
-    "textures/paper_16x9_03.jpg",
-    "textures/paper_16x9_04.jpg",
-    "textures/paper_16x9_05.jpg"
-  ]
+  "textures": []
 }

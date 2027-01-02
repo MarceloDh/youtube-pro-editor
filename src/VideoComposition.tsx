@@ -17,6 +17,7 @@ import storyboardJson from './data/storyboard.json';
 import transcriptJson from './data/transcript.json';
 import type {
   AssetsManifest,
+  MusicSilenceRange,
   ProjectBrief,
   StoryboardData,
   TranscriptData,
@@ -27,6 +28,7 @@ interface EpisodeConfig {
   durationSec: number;
   actTransitions: number[];
   musicSegments: MusicSegment[];
+  musicSilences?: MusicSilenceRange[];
 }
 
 const brief = briefJson as ProjectBrief;
@@ -70,10 +72,12 @@ export const VideoComposition: React.FC = () => {
         />
       ) : null}
 
-      {/* Mezcla de locución + 6 pistas musicales con ducking automático y silencio en memes */}
+      {/* Mezcla de locución (-15 LUFS) + música con ducking suave y silencios dramáticos */}
       <AudioMix
         voiceoverFile={manifest.voiceover}
         musicSegments={episodeConfig.musicSegments}
+        musicSilences={episodeConfig.musicSilences}
+        channel={brief.channel}
         words={transcript.words}
         blocks={storyboard.blocks}
       />

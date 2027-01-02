@@ -18,6 +18,8 @@ import { TrainScene, type TrainSceneId } from './TrainScene';
 import { TrainMotionGraphic, type TrainMgPreset } from './TrainMotionGraphics';
 import { ShipScene, type ShipSceneId } from './ShipScene';
 import { ShipMotionGraphic, type ShipMgPreset } from './ShipMotionGraphics';
+import { LighthouseScene, type LighthouseSceneId } from './LighthouseScene';
+import { LighthouseMotionGraphic, type LighthouseMgPreset } from './LighthouseMotionGraphics';
 import { PetMemePopup } from './PetMemePopup';
 import { PhaseSeparator } from './PhaseSeparator';
 import {
@@ -41,10 +43,13 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
   defaultOutfitColor = '#2563EB',
 }) => {
   const { fps } = useVideoConfig();
+  const isBrrumario = brief.channel === 'parabolas_modernas';
+  const brrumarioCamCycle = ['zoom_in', 'pan_right', 'zoom_out', 'pan_left'] as const;
 
   return (
     <AbsoluteFill>
       {blocks.map((block, idx) => {
+        const legacyShot = block.cameraShot === 'macro' ? 'closeup' : block.cameraShot;
         const from = Math.round(block.startSec * fps);
         const durationInFrames = Math.max(1, Math.round((block.endSec - block.startSec) * fps));
         const bgTheme = block.background ?? 'boiling_paper';
@@ -109,7 +114,7 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
               block.narrativeScene.startsWith('df_') ? (
                 <DarkForestScene
                   sceneId={block.narrativeScene as DarkForestSceneId}
-                  cameraShot={block.cameraShot}
+                  cameraShot={legacyShot}
                   beatPhase={block.beatPhase}
                   accentText={block.accentText}
                   sfxTrigger={block.sfxTrigger}
@@ -117,7 +122,7 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
               ) : block.narrativeScene.startsWith('tg_') ? (
                 <TimeGiverScene
                   sceneId={block.narrativeScene as TimeGiverSceneId}
-                  cameraShot={block.cameraShot}
+                  cameraShot={legacyShot}
                   beatPhase={block.beatPhase}
                   accentText={block.accentText}
                   sfxTrigger={block.sfxTrigger}
@@ -125,7 +130,7 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
               ) : block.narrativeScene.startsWith('h_') ? (
                 <HotelScene
                   sceneId={block.narrativeScene as HotelSceneId}
-                  cameraShot={block.cameraShot}
+                  cameraShot={legacyShot}
                   beatPhase={block.beatPhase}
                   accentText={block.accentText}
                   sfxTrigger={block.sfxTrigger}
@@ -133,7 +138,7 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
               ) : block.narrativeScene.startsWith('t_') ? (
                 <TrainScene
                   sceneId={block.narrativeScene as TrainSceneId}
-                  cameraShot={block.cameraShot}
+                  cameraShot={legacyShot}
                   beatPhase={block.beatPhase}
                   accentText={block.accentText}
                   sfxTrigger={block.sfxTrigger}
@@ -141,6 +146,14 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
               ) : block.narrativeScene.startsWith('s_') ? (
                 <ShipScene
                   sceneId={block.narrativeScene as ShipSceneId}
+                  cameraShot={legacyShot}
+                  beatPhase={block.beatPhase}
+                  accentText={block.accentText}
+                  sfxTrigger={block.sfxTrigger}
+                />
+              ) : block.narrativeScene.startsWith('lh_') ? (
+                <LighthouseScene
+                  sceneId={block.narrativeScene as LighthouseSceneId}
                   cameraShot={block.cameraShot}
                   beatPhase={block.beatPhase}
                   accentText={block.accentText}
@@ -148,8 +161,8 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                 />
               ) : (
                 <NarrativeAnimationScene
-                  sceneId={block.narrativeScene as Exclude<typeof block.narrativeScene, DarkForestSceneId | TimeGiverSceneId | HotelSceneId | TrainSceneId | ShipSceneId>}
-                  cameraShot={block.cameraShot}
+                  sceneId={block.narrativeScene as Exclude<typeof block.narrativeScene, DarkForestSceneId | TimeGiverSceneId | HotelSceneId | TrainSceneId | ShipSceneId | LighthouseSceneId>}
+                  cameraShot={legacyShot}
                   beatPhase={block.beatPhase}
                   accentText={block.accentText}
                   sfxTrigger={block.sfxTrigger}
@@ -178,9 +191,14 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                   preset={block.blueprintPreset as ShipMgPreset}
                   title={block.accentText}
                 />
+              ) : String(block.blueprintPreset || '').startsWith('lh_') ? (
+                <LighthouseMotionGraphic
+                  preset={block.blueprintPreset as LighthouseMgPreset}
+                  title={block.accentText}
+                />
               ) : (
                 <BlueprintPhysicsGraphic
-                  preset={(block.blueprintPreset ?? 'gravity_drop') as Exclude<NonNullable<typeof block.blueprintPreset>, TimeGiverMgPreset | HotelMgPreset | TrainMgPreset | ShipMgPreset>}
+                  preset={(block.blueprintPreset ?? 'gravity_drop') as Exclude<NonNullable<typeof block.blueprintPreset>, TimeGiverMgPreset | HotelMgPreset | TrainMgPreset | ShipMgPreset | LighthouseMgPreset>}
                   accentColor={brief.palette.accent}
                   accentText={block.accentText}
                   brollBg={brollBgSrc}
@@ -248,24 +266,25 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
 
         return (
           <React.Fragment key={block.id}>
-            {block.type === 'phase_separator' && from > 9 ? (
+            {/* J-Cut de fase: solo Canal B (en Brrumario prohibidos whooshes/pops/pings de app) */}
+            {!isBrrumario && block.type === 'phase_separator' && from > 9 ? (
               <Sequence from={jCutStart} durationInFrames={14}>
                 <Audio src={staticFile('sfx/whoosh.wav')} volume={0.30} />
               </Sequence>
             ) : null}
 
             <Sequence from={from} durationInFrames={durationInFrames}>
-              {/* Auto Micro-SFX por tipo de bloque y golpes de cámara */}
-              {block.type === 'broll_video' && (idx === 0 || blocks[idx - 1].type !== 'broll_video') ? (
+              {/* Auto Micro-SFX táctiles SOLO en Canal B (en Brrumario solo foley diegético realista debajo de la voz) */}
+              {!isBrrumario && block.type === 'broll_video' && (idx === 0 || blocks[idx - 1].type !== 'broll_video') ? (
                 <Audio src={staticFile('sfx/swoosh_soft.wav')} volume={0.28} />
               ) : null}
-              {block.type === 'vector_character_scene' ? (
+              {!isBrrumario && block.type === 'vector_character_scene' ? (
                 <Audio src={staticFile('sfx/pop.wav')} volume={0.32} />
               ) : null}
-              {block.cameraShake === true ? (
+              {!isBrrumario && block.cameraShake === true ? (
                 <Audio src={staticFile('sfx/impact.wav')} volume={0.36} />
               ) : null}
-              {block.cameraPunch === true ? (
+              {!isBrrumario && block.cameraPunch === true ? (
                 <Audio src={staticFile('sfx/whoosh.wav')} volume={0.32} />
               ) : null}
 
@@ -279,12 +298,16 @@ export const SceneRenderer: React.FC<ModularSceneProps> = ({
                     block.blueprintPreset === 'car_vs_plane' ||
                     block.blueprintPreset === 'ad_honesty_split' ||
                     block.blueprintPreset === 'time_vs_pain_split' ||
-                    block.blueprintPreset === 'armor_cost_split'
-                      ? 'breathe'
-                      : idx % 3 === 0
-                        ? 'pan'
-                        : 'breathe')
+                    block.blueprintPreset === 'armor_cost_split' ||
+                    String(block.blueprintPreset || '').endsWith('_outro_endscreen')
+                      ? 'zoom_in'
+                      : isBrrumario
+                        ? brrumarioCamCycle[idx % brrumarioCamCycle.length]
+                        : idx % 3 === 0
+                          ? 'pan'
+                          : 'breathe')
                   }
+                  zoomAmount={isBrrumario ? 0.048 : 0.04}
                   zoomPunch={Boolean(block.cameraPunch)}
                   microShake={Boolean(block.cameraShake)}
                 >

@@ -10,6 +10,8 @@ import { TrainCharacter, TrainTicketProp } from './TrainCharacters';
 import { MovingExpressTrainBackdrop, TrainCorridorBackdrop } from './TrainBackdrops';
 import { ShipCharacter } from './ShipCharacters';
 import { AnimatedSailboat, NewYearHarborBackdrop } from './ShipBackdrops';
+import { LighthouseCharacter, LitMatchProp } from './LighthouseCharacters';
+import { CliffLighthouseBackdrop, LanternRoomBackdrop } from './LighthouseBackdrops';
 import { FilmGrain } from './FilmGrain';
 import { FONTS } from '../fonts';
 
@@ -1549,6 +1551,150 @@ export const ThumbPm06B: React.FC = () => (
         1 DE ENERO
       </div>
     </AbsoluteFill>
+    <FilmGrain opacity={0.055} />
+  </AbsoluteFill>
+);
+
+/** pm07 Miniatura A (Brrumario): Sebastián frente a la palanca del faro encendido con tormenta — "¿Y SI APAGO LA LUZ?" */
+export const ThumbPm07A: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#050A14', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp7a-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.044" numOctaves="2" seed={17} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g transform="scale(0.667)">
+        <LanternRoomBackdrop frame={16} lampLit leverDown={0.18} rain={0.85} />
+      </g>
+      <g filter="url(#tp7a-ink)">
+        <LighthouseCharacter
+          role="sebastian"
+          x={950}
+          y={855}
+          scale={2.9}
+          facing={-1}
+          expression="bitter"
+          frame={16}
+          lookX={-2.2}
+          warmRim
+          noFloorShadow
+        />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(90deg, rgba(5,10,20,0.94) 0%, rgba(5,10,20,0.78) 48%, rgba(5,10,20,0.12) 76%, rgba(0,0,0,0) 100%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <AbsoluteFill style={{ justifyContent: 'center', padding: '0 62px', maxWidth: 720 }}>
+      <div
+        style={{
+          fontFamily: FONTS.subtitle,
+          fontSize: 23,
+          fontWeight: 700,
+          letterSpacing: '0.24em',
+          color: '#F59E0B',
+          marginBottom: 14,
+        }}
+      >
+        BRRUMARIO
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 96,
+          fontWeight: 800,
+          color: '#FAF6EE',
+          lineHeight: 0.96,
+          letterSpacing: '-0.03em',
+          textShadow: '0 10px 34px rgba(0,0,0,0.95)',
+        }}
+      >
+        ¿Y SI APAGO
+      </div>
+      <div
+        style={{
+          fontFamily: FONTS.serifDisplay,
+          fontSize: 102,
+          fontWeight: 800,
+          fontStyle: 'italic',
+          color: '#FDE68A',
+          lineHeight: 1.0,
+          letterSpacing: '-0.03em',
+          textShadow: '0 10px 34px rgba(0,0,0,0.95)',
+        }}
+      >
+        LA LUZ?
+      </div>
+    </AbsoluteFill>
+    <FilmGrain opacity={0.055} />
+  </AbsoluteFill>
+);
+
+/** pm07 Miniatura B (Brrumario): Faro oscuro en el acantilado + barco acercándose a las rocas + fósforo encendido — "NADIE TE APLAUDE" */
+export const ThumbPm07B: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#050A14', overflow: 'hidden' }}>
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style={{ display: 'block' }}>
+      <defs>
+        <filter id="tp7b-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.044" numOctaves="2" seed={29} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g transform="scale(0.667)">
+        <CliffLighthouseBackdrop frame={20} mood="rescue" beamOn beamAngle={14} rain={0.8} distantBoatX={1480} />
+      </g>
+      <g filter="url(#tp7b-ink)">
+        <LitMatchProp x={1090} y={530} scale={4.2} frame={20} />
+      </g>
+    </svg>
+
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(180deg, rgba(5,10,20,0.88) 0%, rgba(5,10,20,0.34) 36%, rgba(5,10,20,0.08) 70%, rgba(5,10,20,0.68) 100%)',
+        pointerEvents: 'none',
+      }}
+    />
+    <div
+      style={{
+        position: 'absolute',
+        top: 38,
+        left: 56,
+        right: 56,
+        textAlign: 'center',
+        fontFamily: FONTS.subtitle,
+        fontSize: 22,
+        fontWeight: 700,
+        letterSpacing: '0.26em',
+        color: '#F59E0B',
+      }}
+    >
+      BRRUMARIO · EL FARERO QUE APAGÓ SU LUZ
+    </div>
+    <div
+      style={{
+        position: 'absolute',
+        top: 76,
+        left: 48,
+        right: 48,
+        textAlign: 'center',
+        fontFamily: FONTS.serifDisplay,
+        fontSize: 102,
+        fontWeight: 800,
+        color: '#FAF6EE',
+        lineHeight: 0.96,
+        letterSpacing: '-0.03em',
+        textShadow: '0 10px 36px rgba(0,0,0,0.95)',
+      }}
+    >
+      NADIE TE APLAUDE
+    </div>
     <FilmGrain opacity={0.055} />
   </AbsoluteFill>
 );

@@ -11,6 +11,8 @@ import type { TrainSceneId } from './components/TrainScene';
 import type { TrainMgPreset } from './components/TrainMotionGraphics';
 import type { ShipSceneId } from './components/ShipScene';
 import type { ShipMgPreset } from './components/ShipMotionGraphics';
+import type { LighthouseSceneId } from './components/LighthouseScene';
+import type { LighthouseMgPreset } from './components/LighthouseMotionGraphics';
 
 export type VideoFormat = '16:9' | '9:16';
 
@@ -34,6 +36,8 @@ export interface ProjectBrief {
   episodeId: string;
   title: string;
   channel?: 'parabolas_modernas' | 'experimentos_mentales';
+  /** Nombre público unificado del canal (siempre "Brrumario" para parabolas_modernas) */
+  brandName?: string;
   format: VideoFormat;
   fps: number;
   tone: 'narrativo' | 'documental' | 'satirico' | 'reflexivo';
@@ -104,12 +108,12 @@ export interface StoryboardBlock {
   phaseColor?: string;
   comicColor?: string;
   outfitColor?: string;
-  blueprintPreset?: BlueprintPreset | TimeGiverMgPreset | HotelMgPreset | TrainMgPreset | ShipMgPreset;
+  blueprintPreset?: BlueprintPreset | TimeGiverMgPreset | HotelMgPreset | TrainMgPreset | ShipMgPreset | LighthouseMgPreset;
   brollBgId?: string;
   timelineStages?: Array<{ label: string; desc: string; color: string }>;
   editorialVariant?: 'forum' | 'report' | 'comment';
-  /** Cámara viva */
-  cameraMode?: 'breathe' | 'pan';
+  /** Cámara viva (zoom lento 3%–6% o paneo suave obligatorio) */
+  cameraMode?: 'zoom_in' | 'zoom_out' | 'pan_left' | 'pan_right' | 'breathe' | 'pan';
   cameraPunch?: boolean;
   cameraShake?: boolean;
   /** Separador de fase (1.5 s) */
@@ -122,11 +126,18 @@ export interface StoryboardBlock {
   stampText?: string;
   handle?: string;
   note?: string;
-  /** Animación narrativa literal tipo serie (Canal A: Brrumario / Parábolas Modernas) */
-  narrativeScene?: NarrativeSceneId | DarkForestSceneId | TimeGiverSceneId | HotelSceneId | TrainSceneId | ShipSceneId;
-  cameraShot?: 'wide' | 'medium' | 'closeup';
+  /** Animación narrativa literal tipo serie (Canal A: Brrumario) */
+  narrativeScene?: NarrativeSceneId | DarkForestSceneId | TimeGiverSceneId | HotelSceneId | TrainSceneId | ShipSceneId | LighthouseSceneId;
+  cameraShot?: 'wide' | 'medium' | 'closeup' | 'macro';
   beatPhase?: 'start' | 'mid' | 'climax';
   sfxTrigger?: string;
+}
+
+export interface MusicSilenceRange {
+  startSec: number;
+  endSec: number;
+  /** Duración del fade-out / fade-in suave en segundos (default 0.18) */
+  fadeSec?: number;
 }
 
 export interface StoryboardData {

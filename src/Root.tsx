@@ -20,17 +20,21 @@ import {
   ThumbPm05B,
   ThumbPm06A,
   ThumbPm06B,
+  ThumbPm07A,
+  ThumbPm07B,
 } from './components/Thumbnails';
 import { DarkForestCharacterPreview } from './components/DarkForestCharacters';
 import { TimeGiverCharacterPreview } from './components/TimeGiverCharacters';
 import { HotelCharacterPreview } from './components/HotelCharacters';
 import { TrainCharacterPreview } from './components/TrainCharacters';
 import { ShipCharacterPreview } from './components/ShipCharacters';
+import { LighthouseCharacterPreview } from './components/LighthouseCharacters';
 import { DarkForestReel } from './components/DarkForestReel';
 import { TimeGiverReel } from './components/TimeGiverReel';
 import { HotelReel } from './components/HotelReel';
 import { TrainReel } from './components/TrainReel';
 import { ShipReel } from './components/ShipReel';
+import { LighthouseReel } from './components/LighthouseReel';
 import briefJson from './data/project-brief.json';
 import storyboardJson from './data/storyboard.json';
 import transcriptJson from './data/transcript.json';
@@ -75,6 +79,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HotelCharacterPreview" component={HotelCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="TrainCharacterPreview" component={TrainCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="ShipCharacterPreview" component={ShipCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="LighthouseCharacterPreview" component={LighthouseCharacterPreview} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="ThumbPm02A" component={ThumbPm02A} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm02B" component={ThumbPm02B} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm02C" component={ThumbPm02C} durationInFrames={1} fps={30} width={1280} height={720} />
@@ -91,6 +96,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ThumbPm06A" component={ThumbPm06A} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ThumbPm06B" component={ThumbPm06B} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="ShipReel" component={ShipReel} durationInFrames={1500} fps={30} width={1080} height={1920} />
+      <Composition id="ThumbPm07A" component={ThumbPm07A} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="ThumbPm07B" component={ThumbPm07B} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="LighthouseReel" component={LighthouseReel} durationInFrames={1566} fps={30} width={1080} height={1920} />
     </>
   );
 };

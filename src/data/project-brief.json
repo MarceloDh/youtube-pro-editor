@@ -1,20 +1,23 @@
 {
-  "episodeId": "pm06-el-barco-de-medianoche",
-  "title": "El Barco de Medianoche: La Paradoja de Año Nuevo",
+  "episodeId": "pm07-el-farero-que-apago-su-luz",
+  "title": "El Farero que Apagó su Luz",
   "channel": "parabolas_modernas",
+  "brandName": "Brrumario",
   "format": "16:9",
   "fps": 30,
   "tone": "reflexivo",
   "palette": {
-    "bg": "#060B16",
+    "bg": "#050A14",
     "ink": "#FAF6EE",
     "accent": "#F59E0B"
   },
-  "backgroundTheme": ["boiling_paper"],
+  "backgroundTheme": [
+    "boiling_paper"
+  ],
   "fontPairing": {
-    "display": "Playfair Display",
+    "display": "Fraunces",
     "handwritten": "Caveat",
-    "subtitle": "Plus Jakarta Sans"
+    "subtitle": "Hanken Grotesk"
   },
   "allowMemes": false,
   "useVectorCharacters": true,
@@ -24,9 +27,9 @@
     "provider": "gemini",
     "geminiModel": "gemini-3.8-flash-lite-tts",
     "geminiVoice": "Charon",
-    "voice": "Charon",
+    "voice": "es-CL-LorenzoNeural",
     "rate": "+0%",
-    "style": "Warm, authentic Chilean Spanish male narrator. Calm, cinematic storytelling tone with clear articulation, emotional depth, New Year midnight reflection warmth, and studio condenser microphone clarity."
+    "style": "Warm, natural Chilean Spanish male narrator. Calm, intimate, cinematic storytelling tone with clear articulation, subtle emotional gravitas, natural breathing pauses, and studio condenser microphone warmth."
   },
-  "musicMood": "harbor_night_piano"
+  "musicMood": "nocturnal_minimalist_coastal_piano"
 }

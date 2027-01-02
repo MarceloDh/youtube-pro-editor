@@ -25,10 +25,11 @@ Usa esta skill para cualquier formato o nicho de YouTube (ensayos, parábolas/re
 
 ### 1B. Canales activos
 
-* **Canal A — "Parábolas Modernas":**
-  * **Formato:** Relatos y fábulas modernas con tensión narrativa y un giro final memorable.
+* **Canal A — "Brrumario" (`channel: "parabolas_modernas"`, `brandName: "Brrumario"`):**
+  * **Marca unificada:** El nombre público del canal es siempre exactamente **`Brrumario`** en placas, intros/outros, créditos (`out/credits.txt`), Shorts y metadatos de YouTube (prohibido usar "Parábolas Modernas" como nombre visible del canal).
+  * **Formato:** Relatos, fábulas y paradojas modernas con tensión narrativa y un giro final memorable (ver reglas cinematográficas obligatorias en la **Sección 5G**).
   * **Tono:** Reflexivo, cinematográfico, pausado en momentos clave (`allowMemes: false`).
-  * **Estética:** Fondos de papel granulado animado (*boiling paper*), tipografía editorial con serif (*Fraunces* / *Newsreader*), música acústica/piano libre de derechos con *ducking*, B-roll atmosférico de hasta 5 s y personajes vectoriales estilizados.
+  * **Estética:** Fondos atmosféricos nocturnos con profundidad por capas (`BrrumarioAtmosphere.tsx`: siluetas limpias, niebla viva, bokeh en primer plano, luz de rebote cálida vs. sombra azul fría — cero cuadrículas planas de ventanas amarillas), tipografía editorial con serif (*Fraunces* / *Newsreader*), música minimalista nocturna libre de Content ID con *ducking* suave y silencios dramáticos (`0.5 s – 1.5 s`), foley diegético realista (cero SFX de app/videojuego), B-roll 100% literal o primer plano animado y rigs detallados de personajes con ojos expresivos tipo Rick & Morty.
 * **Canal B — "Experimentos Mentales" ("¿Qué pasaría si...?"):**
   * **Formato:** Escenarios hipotéticos fascinantes estructurados por fases temporales reales: **Minuto 1 → Hora 1 → Día 1 → Semana 1** (con escalada de consecuencias y remate final).
   * **Tono:** Curioso, ágil, ritmo alto y humor seco inteligente (`allowMemes: true`).
@@ -45,7 +46,7 @@ No pidas al usuario que copie el guion manualmente. Usa `scripts/generate-voice.
   * `edge-tts` ($0): **`es-MX-JorgeNeural`** (voz principal varonil por defecto, natural y cálida) con redacción mexicana/LatAm cotidiana (*celular*, *terminal*, *meseros*, *efectivo*). Usa `es-MX-DaliaNeural` solo si el usuario solicita explícitamente voz femenina. Alternativas: `es-ES-AlvaroNeural`, `es-AR-TomasNeural`, `es-CO-GonzaloNeural`.
   * **Local offline (priorizar si están instalados):** **Kokoro TTS** o **Piper TTS** para mejor entonación sin depender de red.
   * **API de estudio (opcional):** Si existe `ELEVENLABS_API_KEY` en `.env` o GitHub Secrets, úsala por bloques para máxima naturalidad.
-* **Pausas reales con FFmpeg (`[pause:Xs]`):** Usa `[pause:450ms]` **únicamente en cambios reales de idea o acto** (no cada oración), genera cada párrafo y une con **silencios reales** (`anullsrc`). Antes de normalizar a `-14 LUFS`, aplica la cadena cálida de locución: `highpass=f=70,lowshelf=g=2.5:f=180,acompressor=threshold=-19dB:ratio=2:attack=20:release=200,loudnorm=I=-14:TP=-1.5:LRA=11`.
+* **Pausas reales con FFmpeg (`[pause:Xs]`):** Usa `[pause:450ms]` **únicamente en cambios reales de idea o acto** (no cada oración), genera cada párrafo y une con **silencios reales** (`anullsrc`). Normaliza la voz como protagonista a **`-15 LUFS`** aplicando la cadena cálida de locución: `highpass=f=70,lowshelf=g=2.0:f=180,acompressor=threshold=-19dB:ratio=2:attack=20:release=200,loudnorm=I=-15:TP=-1.5:LRA=11`.
 * **Ritmo vocal dinámico (sin voz monótona ni `--pitch`):** En `src/data/script.txt` usa etiquetas de ritmo solo por velocidad: `[pace:fast]...[/pace]` (`+5%`) para secuencias caóticas y `[pace:tense]...[/pace]` (`-3%`, **sin modificar pitch**) para suspenso. Mantén el texto base en `+0%`.
 * **J-Cuts de audio (0.3 s):** Adelanta el SFX o ambiente de la escena siguiente ~`9 frames` (`0.3 s`) antes del corte visual en separadores de fase o impactos clave para una transición cinematográfica.
 * **Alineación palabra por palabra real:** Ejecuta Whisper CLI o `@remotion/whisper-webgpu` sobre `public/audio/voiceover.mp3` (o acumula el offset real de cada segmento + pausa desde `edge-tts`) para escribir `src/data/transcript.json`. **No** repartas tiempos a ojo sobre frases largas.
@@ -67,10 +68,11 @@ Antigravity debe descargar recursos reales por CLI en `public/` en lugar de rell
     --force-keyframes-at-cuts \
     -o "public/broll/clip_archivo.mp4" "<URL>"
   ```
-* **Coherencia semántica y verificación visual obligatoria:**
-  * Cada clip `broll_video` debe coincidir directamente con lo que narra la locución en ese timestamp exacto (`transcript.json`); **PROHIBIDO** usar B-roll genérico de relleno (*stock filler*) o clips sin relación directa con la frase hablada.
-  * Tras descargar los clips en `public/broll/`, verifica visualmente al menos **1 frame de cada clip** (por ejemplo, generando un mosaico de revisión con FFmpeg/PIL) para confirmar que el contenido real corresponde al `assetId` y al tema narrado, ya que las búsquedas en Pexels/Pixabay/Mixkit suelen devolver resultados fuera de contexto.
-  * Si un clip no encaja con la frase narrada, reemplázalo por uno verificado o sustitúyelo por un `motion_graphic_visual` o `vector_character_scene` hecho a medida.
+* **Filtro estricto de B-roll — Coherencia literal y verificación visual obligatoria (CERO stock fuera de contexto):**
+  * **PROHIBIDO** buscar B-roll por palabras clave genéricas sueltas que devuelvan contenido absurdo o anacrónico (ej. soldadura eléctrica para un carpintero antiguo, peces de arrecife para un puerto nocturno, clips diurnos en escenas de noche).
+  * Cada clip `broll_video` debe coincidir **literalmente** con la **época**, la **iluminación nocturna** y el **objeto exacto** de la oración en `transcript.json`; **PROHIBIDO** usar B-roll genérico de relleno (*stock filler*).
+  * Tras descargar los clips en `public/broll/`, verifica visualmente al menos **1 frame de cada clip** (mosaico de revisión con FFmpeg/PIL + Tabla 3 de `preview-qa.html`) para confirmar coherencia total.
+  * **Regla de descarte inmediato:** si no existe un clip 100% coherente con época, luz y objeto, **NO uses B-roll**; resuelve ese corte con un **primer plano animado (`narrative_animation` `closeup`/`macro`)** o un `motion_graphic_visual` hecho a medida.
 
 ### B. Memes reales en video, fotos de gatos/perros (Pinterest) y audios virales
 
@@ -184,8 +186,10 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
   1. **`mixed_media`:** personaje con contorno blanco tipo sticker (`4px`) y `drop-shadow` suave sobre B-roll real acorde a la escena con `blur(3px) brightness(0.85)`.
   2. **`parallax_25d`:** 3 capas SVG (pared con color de fase + haz diagonal de luz de ventana, mobiliario/objetos en plano medio, personaje en primer plano) con movimiento lento de cámara (`zoom 1.0 -> 1.06` o paneo) a distinta velocidad por capa.
   3. **`comic_burst`:** rayos radiales giratorios suaves o trama *halftone* en movimiento diagonal sobre color sólido vibrante (ocre `#D97706`, coral `#EA580C` o petróleo `#0F766E`) para reacciones, sorpresas y giros.
-* **`<CameraRig>` global:** respiración lenta (`1.0 -> 1.04`) en todo plano, `zoomPunch` rápido (`1.0 -> 1.12` en 6 frames con `spring`) en remates y `microShake` (`±4px`, `0.25s`) en impactos/alertas.
-* **Capa de Micro-SFX táctil audible (-12 a -15 dB vs voz, `volume: 0.30–0.48`):** 14 audios sintetizados/CC0 en `public/sfx/` (`pop.wav`, `whoosh.wav`, `tick.wav`, `paper_rustle.wav`, `paper_tear.wav`, `impact.wav`, `glitch.wav`, `notify.wav`, `bell_phase.wav`, `stamp.wav`, `power_down.wav`, `swoosh_soft.wav`, `ding_counter.wav`, `keyboard_click.wav`) disparados automáticamente en transiciones, gráficos, contadores, golpes de cámara (`cameraPunch`/`cameraShake`), `vector_character_scene` y props de mundo real.
+* **`<CameraRig>` global:** movimiento sutil obligatorio en todo plano (`zoom_in` / `zoom_out` lento de **3%–6%**, `pan_left` / `pan_right` suave o respiración `1.0 -> 1.036`) para eliminar planos congelados; `zoomPunch` rápido (`1.0 -> 1.12` en 6 frames con `spring`) y `microShake` (`±4px`, `0.25s`) disponibles para remates e impactos.
+* **Capa de SFX diferenciada por canal:**
+  * **Canal A ("Brrumario" / `parabolas_modernas`) — Diseño sonoro limpio y diegético:** **PROHIBIDO** usar pops, blops, pings de notificación ni whooshes metálicos fuertes encima de la voz (`SceneRenderer` desactiva automáticamente los auto-SFX de app en este canal). Usa **exclusivamente foley diegético sutil y realista** del entorno (lluvia suave, viento bajo, pasos, madera, golpes secos, tic-tac, olas, fuego) mezclado siempre **por debajo de la voz** (`volume: 0.14–0.28`), más **silencios musicales breves (`0.5 s – 1.5 s`)** (`musicSilences` en `episode-config.json`) antes de la frase clave o giro emocional.
+  * **Canal B ("Experimentos Mentales") — Capa de Micro-SFX táctil (-12 a -15 dB vs voz, `volume: 0.30–0.48`):** 14 audios sintetizados/CC0 en `public/sfx/` (`pop.wav`, `whoosh.wav`, `tick.wav`, `paper_rustle.wav`, `paper_tear.wav`, `impact.wav`, `glitch.wav`, `notify.wav`, `bell_phase.wav`, `stamp.wav`, `power_down.wav`, `swoosh_soft.wav`, `ding_counter.wav`, `keyboard_click.wav`) disparados automáticamente en transiciones, gráficos, contadores, golpes de cámara y props de mundo real.
 * **Props de mundo real en código (`RealWorldProps.tsx`):** `PhoneNotificationProp` (push desde arriba + `notify.wav`), `BreakingNewsProp` (titular con `paper_rustle.wav` + sello rojo con `stamp.wav`) y `ViralSocialPostProp` (post/comentario viral con `pop.wav` + `tick.wav`).
 * **Separadores de fase (1.5 s / 45 frames):** placa de reset de dopamina entre fases temporales (`Minuto 1 → Hora 1 → Día 1 → Semana 1`) con barra de progreso y `bell_phase.wav` + `whoosh.wav`.
 * **Unificador de color en B-roll:** aplica `filter: 'contrast(1.06) saturate(0.92)'` + viñeta suave a todo clip B-roll.
@@ -198,11 +202,13 @@ Usa `useCurrentFrame()`, `useVideoConfig()` y `spring()` de Remotion para:
 * **Reglas duras de ritmo y edición (validadas automáticamente por `scripts/validate-storyboard.mjs`):**
   1. **Placas de texto, tweets, notificaciones, titulares y certificados** (`kinetic_type`, `viral_post`, `phone_notification`, `breaking_news`, `editorial_cutout`): **MÁXIMO 4.0 s**.
   2. **B-roll real (`broll_video`):** **MÁXIMO 5.0 s** por clip (si una idea dura 12 s, divídela en 3 clips distintos o intercala animación/gráfico). Máximo 2 clips consecutivos.
-  3. **Personaje 2D (`vector_character_scene`, `narrative_animation`) o gráficos (`motion_graphic_visual`):** **MÁXIMO 6.0 s** por encuadre (corta a zoom-in, cambio de plano o B-roll).
-  4. **Fallo duro del build:** `validate-storyboard.mjs` falla (`exit 1`) si cualquier bloque supera **6.5 s**.
-  5. **Densidad mínima obligatoria:** `bloques >= Math.floor(duracion_total_segundos / 4.2)` (un video de 7–8 min DEBE tener **≥100 cortes** en el timeline).
-  6. **Separadores obligatorios:** en Canal B incluir siempre las **4 placas de fase (`1/4` a `4/4`)**; en Canal A usar separadores editoriales de capítulo.
-  7. **Subtítulos:** desactivados por defecto en 16:9 (`enableSubtitles: false` + `.vtt` para CC opcional en YouTube); si un episodio los activa (`true`), mantenerlos consistentes y ocultarlos solo en tarjetas con texto largo.
+  3. **Brrumario 16:9 (`parabolas_modernas`):** **MÁXIMO 4.0 a 5.0 s** por plano en **cualquier escena** (`<= 5.0 s`, salvo outro pantalla final de YouTube `<= 8.0 s`), siempre con `<CameraRig>` activo (`3%–6%` zoom lento o paneo suave). En Canal B (`experimentos_mentales`): máximo `6.0 s` por encuadre de personaje/gráfico.
+  4. **Shorts 9:16 (todos los canales):** **MÁXIMO 2.5 a 3.5 s** por plano (`<= 3.5 s` estricto) con cambio real de plano, encuadre o acción visible.
+  5. **PROHIBIDO abrir en `0:00` con placa negra de título:** el bloque `0` (frame `0`) debe iniciar directo en una escena animada con tensión visual y movimiento (nunca `*_chapter_card`, `kinetic_type` ni `phase_separator`).
+  6. **Fallo duro del build:** `validate-storyboard.mjs` falla (`exit 1`) si un Short supera `3.5 s`, si un plano de Brrumario 16:9 supera `5.0 s`, si el bloque `0` abre con placa negra/título, si hay 2 planos `wide` seguidos, si los primeros planos/macro son `< 35%`, o si cualquier bloque en Canal B supera `6.5 s`.
+  7. **Densidad mínima obligatoria:** `bloques >= Math.floor(duracion_total_segundos / 4.2)` (en Brrumario 16:9 con planos de `4–5 s` o menos; un video de 7–8 min DEBE tener **≥100 cortes** en el timeline).
+  8. **Separadores obligatorios:** en Canal B incluir siempre las **4 placas de fase (`1/4` a `4/4`)**; en Brrumario usar separadores editoriales de capítulo (nunca en el frame `0`).
+  9. **Subtítulos:** desactivados por defecto en 16:9 (`enableSubtitles: false` + `.vtt` para CC opcional en YouTube); en **Shorts 9:16 de Brrumario**, subtítulos limpios sincronizados a timestamps reales de la voz (`ShortSubtitles.tsx`, 3–5 palabras en zona segura, sin recuadros pesados).
 
 ### 5E. Preview Visual Obligatorio Pre-Render (`out/preview-qa.html`) y Aprobación Previa de Personajes
 
@@ -245,6 +251,32 @@ El preview debe incluir obligatoriamente **3 tablas con imágenes reales incrust
 3. **Economía de texto:** Máximo 2 niveles de texto por lado: etiqueta corta superior (2–3 palabras, `24–28px`) + titular de impacto (máximo 2 líneas, `56–72px`). **PROHIBIDO** incluir párrafos o frases explicativas pequeñas en el pie de cada columna.
 4. **Zonas seguras:** Mantener un padding mínimo de `90px` en los bordes superior e inferior para evitar cortes o choques con subtítulos/UI.
 
+### 5G. Estándar Cinematográfico Obligatorio — Canal "Brrumario" (16:9 y Shorts 9:16)
+
+Estas **6 reglas son obligatorias y bloqueantes** en todos los próximos episodios (videos largos 16:9 y Shorts 9:16) del canal **Brrumario** (`channel: "parabolas_modernas"`, `brandName: "Brrumario"`):
+
+1. **Ritmo y duración de planos (Cero escenas congeladas):**
+   * **Shorts (9:16):** ningún plano puede durar más de **`2.5 a 3.5 s`** (`<= 3.5 s` estricto) sin un cambio real (corte de plano, cambio de encuadre o acción visible). **PROHIBIDO** dejar personajes parados mirando al frente sin movimiento durante 5+ s.
+   * **Videos largos (16:9):** máximo **`4.0 a 5.0 s`** por plano (`<= 5.0 s` estricto, salvo outro de pantalla final YouTube `<= 8.0 s`), siempre envuelto en `<CameraRig>` con movimiento sutil continuo (**zoom-in / zoom-out lento de `3%–6%`** o **paneo suave** `pan_left` / `pan_right`).
+   * **PROHIBIDO abrir con placa negra de título en `0:00`:** el video debe iniciar en el **frame 0** directo en una escena animada con tensión visual y movimiento real.
+2. **Variedad de encuadres (Romper el «Plano Teatro Frontal»):**
+   * **Nunca** encadenar dos planos generales frontales (`wide`) seguidos con personajes en fila mirando a cámara (`validate-storyboard.mjs` bloquea `wide → wide`).
+   * Alternar obligatoriamente entre: **Plano General (`wide`)** (establecer lugar) → **Plano Medio / Tres Cuartos (`medium`)** (interacción) → **Primer Plano / Macro (`closeup` / `macro`)** (ojos, manos, objetos clave como llaves, relojes, tazas, martillos).
+   * **Cuota mínima obligatoria:** al menos el **`35%`** de los cortes visuales deben ser **`closeup` o `macro`** de manos, objetos o rostro.
+3. **Calidad visual y fondos (Adiós vector plano repetitivo):**
+   * **Eliminar** fachadas repetitivas con cuadrículas de ventanas amarillas brillantes y fondos geométricos vacíos.
+   * Usar **fondos atmosféricos con profundidad por capas** (`src/components/BrrumarioAtmosphere.tsx`: siluetas nocturnas limpias, niebla en movimiento, desenfoque/bokeh en primeros planos, luz de rebote cálida vs. sombra azul fría) y **rigs detallados de personajes** con ojos expresivos tipo *Rick & Morty*, parpadeo automático, respiración constante y postura corporal acorde a la emoción.
+4. **Filtro estricto de B-roll (Cero stock fuera de contexto):**
+   * **PROHIBIDO** buscar B-roll por palabras clave genéricas sueltas que devuelvan material absurdo (ej. soldadura eléctrica para un carpintero antiguo o peces de arrecife para un puerto nocturno).
+   * Cada clip B-roll debe coincidir **literalmente** con la **época**, la **iluminación nocturna** y el **objeto exacto** de la oración; si no existe un clip 100% coherente y verificado visualmente, **NO usar B-roll** y resolver ese corte con un **primer plano animado (`closeup`/`macro`)**.
+5. **Diseño sonoro limpio (Cero SFX de app o videojuego):**
+   * **PROHIBIDO** usar pops, blops, pings agudos tipo notificación o whooshes metálicos fuertes encima de la voz (`pop.wav`, `notify.wav`, `ding_counter.wav`, `whoosh.wav`, `swoosh_soft.wav`, `glitch.wav`, `bell_phase.wav`, `keyboard_click.wav` bloqueados en `SceneRenderer` y `validate-storyboard.mjs`).
+   * Usar **solo foley diegético sutil y realista del entorno** (lluvia suave, viento bajo, pasos, madera, golpes secos, tic-tac, olas, fuego) mezclado siempre **por debajo de la voz narrada** (`volume: 0.14–0.28`), más **silencios musicales breves (`0.5 s – 1.5 s`)** (`musicSilences` en `episode-config.json` / `AudioMix.tsx`) antes de la frase clave o giro emocional.
+   * Normalizar la voz como protagonista a **`-15 LUFS`** (`loudnorm=I=-15:TP=-1.5:LRA=11`) y mantener música minimalista nocturna con *ducking* suave.
+6. **Subtítulos y marca en Shorts (9:16):**
+   * En **Shorts (9:16)**, **reemplazar los titulares estáticos largos arriba** por **subtítulos limpios (`src/components/ShortSubtitles.tsx`) sincronizados exactamente a los timestamps reales de la voz** (`transcript.json` / `reel_transcript.json`), en bloques breves de **3 a 5 palabras** en **zona segura** (centro-inferior por encima de la UI y libre de los botones derechos), **sin recuadros pesados**.
+   * Unificar el nombre de marca exactamente como **`"Brrumario"`** en placas, créditos (`out/credits.txt`), intros/outros y metadatos de YouTube.
+
 ---
 
 ## 6. Arquitectura $0 en GitHub Actions (render paralelo y almacenamiento)
@@ -262,8 +294,9 @@ El preview debe incluir obligatoriamente **3 tablas con imágenes reales incrust
 * [ ] ¿Se cumple la **regla 75/25** y el **balance 30/30/30** (nunca 3+ `broll_video` seguidos ni 2 pantallas de solo texto seguidas)?
 * [ ] ¿Cada clip **`broll_video`** tiene sentido literal/directo con la frase narrada en ese instante (`transcript.json`) y fue verificado visualmente (al menos 1 frame por clip, cero relleno genérico)?
 * [ ] ¿Los **subtítulos quemados** están desactivados por defecto en 16:9 (`enableSubtitles: false`, con `subtitles.vtt` listo para CC opcional en YouTube)?
-* [ ] ¿La voz TTS usa **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, voz masculina `Charon`, español mexicano natural con `speech_metadata`, Free Tier via `GEMINI_API_KEY` en `.env`)** — o fallback `es-MX-JorgeNeural` sin `--pitch` si no hay API key — más cadena cálida `-14 LUFS`?
-* [ ] ¿Los **Micro-SFX** (14 WAVs en `public/sfx/`) se escuchan equilibrados (`volume: 0.30–0.48`) y sincronizados con gráficos, transiciones, golpes de cámara y props?
+* [ ] ¿La voz TTS usa **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, voz masculina `Charon`, español natural con `speech_metadata`, Free Tier via `GEMINI_API_KEY` en `.env`)** — o fallback `es-MX-JorgeNeural` sin `--pitch` si no hay API key — normalizada como protagonista a **`-15 LUFS`**?
+* [ ] ¿El diseño sonoro respeta el canal (**Brrumario**: **CERO pops/blops/pings/whooshes metálicos**, solo foley diegético sutil debajo de la voz + silencios musicales de `0.5–1.5 s` antes del giro emocional + música nocturna con *ducking* suave; **Canal B**: Micro-SFX táctiles equilibrados)?
+* [ ] ¿En **Brrumario (16:9 y 9:16)** se cumplen las **6 reglas cinematográficas obligatorias**: (1) planos `<= 5.0 s` en 16:9 y `<= 3.5 s` en Shorts con movimiento continuo de cámara `3%–6%` y **frame 0 directo en escena animada** (sin placa negra de título); (2) **cero `wide → wide` seguidos** y **`>= 35%` de primeros planos/macro**; (3) fondos atmosféricos por capas sin cuadrículas amarillas planas; (4) B-roll 100% literal en época/luz nocturna/objeto o primer plano animado; (5) foley diegético limpio y voz `-15 LUFS`; (6) Shorts con subtítulos sincronizados de **3–5 palabras** en zona segura sin titulares estáticos largos y marca unificada **`Brrumario`**?
 * [ ] ¿Se usaron videos MP4 reales de B-roll, memes en video con audio viral mostrados **íntegros** (`objectFit: 'contain'` sobre fondo difuminado oscuro, sin recortes destructivos) y `pet_meme_popup` (gatos/perros con sombreado negro en bordes y desliz suave hacia arriba)?
 * [ ] ¿Se usan solo tipografías con carácter (cero *Montserrat/Poppins/Bebas/Inter*) y fondos creativos con textura viva?
 * [ ] ¿Se eliminaron etiquetas HUD (`//`), cajas de subtítulos, barritas `|` y tarjetas SaaS con degradados?

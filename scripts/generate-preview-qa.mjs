@@ -136,6 +136,9 @@ if (brief.useVectorCharacters === false || vectorBlocks.length === 0) {
   const hasShip = blocks.some(
     (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('s_')
   );
+  const hasLighthouse = blocks.some(
+    (b) => b.type === 'narrative_animation' && String(b.narrativeScene || '').startsWith('lh_')
+  );
   const hasNarrative = blocks.some(
     (b) =>
       b.type === 'narrative_animation' &&
@@ -143,9 +146,39 @@ if (brief.useVectorCharacters === false || vectorBlocks.length === 0) {
       !String(b.narrativeScene || '').startsWith('tg_') &&
       !String(b.narrativeScene || '').startsWith('h_') &&
       !String(b.narrativeScene || '').startsWith('t_') &&
-      !String(b.narrativeScene || '').startsWith('s_')
+      !String(b.narrativeScene || '').startsWith('s_') &&
+      !String(b.narrativeScene || '').startsWith('lh_')
   );
   const hasHandInked = blocks.some((b) => b.type === 'vector_character_scene');
+
+  if (hasLighthouse) {
+    const sheetOut = path.join(charsDir, 'pm07_characters_sheet.jpg');
+    renderStill('LighthouseCharacterPreview', 12, sheetOut);
+    const lhScenes = blocks
+      .filter((b) => String(b.narrativeScene || '').startsWith('lh_'))
+      .map((b) => `${b.id} (${b.narrativeScene})`);
+    characterRows.push({
+      img: './preview/characters/pm07_characters_sheet.jpg',
+      name: 'Sebastián (El Farero) — LighthouseCharacter (role="sebastian")',
+      style: 'Brrumario Atmosférico SVG · abrigo impermeable marino · gorro tejido · ojos R&M · rim light cálido',
+      poses: 'weary, bitter, doubt, shock, wonder, peaceful · aceitera, bitácora, fósforo',
+      scenes: lhScenes.slice(0, 10).join(', ') + (lhScenes.length > 10 ? ` (+${lhScenes.length - 10} más)` : ''),
+    });
+    characterRows.push({
+      img: './preview/characters/pm07_characters_sheet.jpg',
+      name: 'Lucía (La Navegante) — LighthouseCharacter (role="lucia")',
+      style: 'Parka verde tormenta · bufanda roja · cabello al viento · brújula de latón',
+      poses: 'focused, doubt, alarmed, grateful · timón en tormenta y brindis silencioso',
+      scenes: 'lh_ch2_fishing_boat_mist_med, lh_ch2_lucia_at_helm_cu, lh_ch3_lucia_wrenches_helm_cu, lh_epi_lucia_silent_toast_cu',
+    });
+    characterRows.push({
+      img: './preview/characters/pm07_characters_sheet.jpg',
+      name: 'Don Ernesto (Cartero del Muelle) — LighthouseCharacter (role="ernesto")',
+      style: 'Abrigo ocre · gorra marinera · bigote blanco · bolso de cuero y cartas con lacre rojo',
+      poses: 'kind · umbral del faro, cartas sobre la mesa, mano en el hombro',
+      scenes: 'lh_ch4_ernesto_doorway_med, lh_ch4_ernesto_calm_smile_cu, lh_ch4_two_men_table_med, lh_ch4_ernesto_key_line_macro',
+    });
+  }
 
   if (hasShip) {
     const sheetOut = path.join(charsDir, 'pm06_characters_sheet.jpg');
@@ -489,16 +522,66 @@ await Promise.all(
   })
 );
 
+const isBrrumario = brief.channel === 'parabolas_modernas';
+const isShort = brief.format === '9:16';
+const FORBIDDEN_BRRUMARIO_SFX = ['pop', 'blop', 'notify', 'ding', 'ping', 'glitch', 'whoosh', 'swoosh', 'bell_phase', 'keyboard_click'];
+let prevAnimWasWide = false;
+let visualShotsTotal = 0;
+let closeupShotsTotal = 0;
+
 for (let i = 0; i < blocks.length; i++) {
   const b = blocks[i];
   const dur = Number((b.endSec - b.startSec).toFixed(2));
+  const isOutro = String(b.blueprintPreset || '').endsWith('_outro_endscreen');
 
   const alerts = [];
-  if (b.type === 'broll_video' && dur > 5.5) {
-    alerts.push(`B-roll > 5.5s (${dur}s)`);
+  if (i === 0 && (isBrrumario || isShort)) {
+    const isTitleCard =
+      b.type === 'kinetic_type' ||
+      b.type === 'phase_separator' ||
+      String(b.blueprintPreset || '').endsWith('_chapter_card');
+    if (isTitleCard) {
+      alerts.push('Apertura 0:00 con placa de título (prohibido: debe abrir directo en escena animada)');
+    }
   }
-  if (b.blueprintPreset !== 'tg_outro_endscreen' && b.blueprintPreset !== 'h_outro_endscreen' && b.blueprintPreset !== 't_outro_endscreen' && b.blueprintPreset !== 's_outro_endscreen' && dur > 6.5) {
-    alerts.push(`Duración > 6.5s (${dur}s)`);
+  if (isShort && !isOutro && dur > 3.55) {
+    alerts.push(`Short 9:16 > 3.5s (${dur}s)`);
+  } else if (isBrrumario && !isOutro && dur > 5.05) {
+    alerts.push(`Brrumario 16:9 > 5.0s (${dur}s)`);
+  } else {
+    if (b.type === 'broll_video' && dur > 5.5) {
+      alerts.push(`B-roll > 5.5s (${dur}s)`);
+    }
+    if (!isOutro && dur > 6.5) {
+      alerts.push(`Duración > 6.5s (${dur}s)`);
+    }
+  }
+  const isAnimShot = b.type === 'narrative_animation' || b.type === 'vector_character_scene';
+  if (isAnimShot || b.type === 'broll_video') {
+    visualShotsTotal += 1;
+    if (b.cameraShot === 'closeup' || b.cameraShot === 'macro') closeupShotsTotal += 1;
+  }
+  if (isBrrumario) {
+    if (isAnimShot) {
+      const isWide = b.cameraShot === 'wide';
+      if (isWide && prevAnimWasWide) {
+        alerts.push('Dos planos generales "wide" seguidos (romper Plano Teatro Frontal)');
+      }
+      prevAnimWasWide = isWide;
+    } else {
+      prevAnimWasWide = false;
+    }
+    if (b.sfxTrigger) {
+      const lowSfx = String(b.sfxTrigger).toLowerCase();
+      if (FORBIDDEN_BRRUMARIO_SFX.some((bad) => lowSfx.includes(bad))) {
+        alerts.push(`SFX de app/videojuego prohibido en Brrumario ("${b.sfxTrigger}")`);
+      }
+    }
+    for (const field of ['accentText', 'headline', 'phaseSubtitle']) {
+      if (/par[aá]bolas\s+modernas/i.test(String(b[field] || ''))) {
+        alerts.push(`Marca inconsistente en ${field} (usar siempre "Brrumario")`);
+      }
+    }
   }
   if (b.type === 'broll_video' && (b.accentText || b.headline)) {
     alerts.push(`Texto/badge flotante sobre B-roll ("${b.accentText || b.headline}")`);
@@ -658,6 +741,12 @@ for (const { sub, kind } of scanDirs) {
   }
 }
 
+const closeupPct = visualShotsTotal > 0 ? Number(((closeupShotsTotal / visualShotsTotal) * 100).toFixed(1)) : 0;
+if (isBrrumario && visualShotsTotal > 0 && closeupPct < 35) {
+  totalRedAlerts += 1;
+}
+const brandDisplay = isBrrumario ? 'Brrumario' : (brief.brandName || brief.channel || 'Canal');
+
 // ============================================================
 // Generar HTML autocontenido out/preview-qa.html
 // ============================================================
@@ -689,8 +778,8 @@ const html = `<!doctype html>
 </style>
 </head>
 <body>
-  <h1>Preview Visual Obligatorio Pre-Render</h1>
-  <div class="meta">Episodio: <strong>${esc(brief.episodeId)}</strong> · Canal: <strong>${esc(brief.channel)}</strong> · Escenas: <strong>${blocks.length}</strong> · Assets en <code>public/</code>: <strong>${inventoryRows.length}</strong></div>
+  <h1>Preview Visual Obligatorio Pre-Render — ${esc(brandDisplay)}</h1>
+  <div class="meta">Episodio: <strong>${esc(brief.episodeId)}</strong> · Marca: <strong>${esc(brandDisplay)}</strong> · Formato: <strong>${esc(brief.format || '16:9')}</strong> · Escenas: <strong>${blocks.length}</strong> · Primeros planos/Macro: <strong>${closeupPct}%</strong> ${isBrrumario ? '(mín. 35%)' : ''} · Assets en <code>public/</code>: <strong>${inventoryRows.length}</strong></div>
   <div class="banner ${totalRedAlerts === 0 ? 'ok' : 'bad'}">
     ${
       totalRedAlerts === 0

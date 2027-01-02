@@ -1,47 +1,50 @@
 {
-  "episodeId": "pm06-el-barco-de-medianoche",
-  "channel": "parabolas_modernas",
-  "channelName": "Brrumario",
-  "durationSec": 291.57,
-  "defaultOutfitColor": "#1B2D45",
+  "episodeId": "pm07-el-farero-que-apago-su-luz",
+  "durationSec": 494.5,
   "actTransitions": [
-    45.9,
-    110.3,
-    171.12,
-    213.21,
-    257.19
+    58.85,
+    143.31,
+    231.98,
+    363.91,
+    451.06
   ],
   "musicSegments": [
     {
-      "file": "music/pm06/01_pm06_harbor_night_piano.mp3",
+      "file": "music/pm07/01_pm07_cliff_night_piano.mp3",
       "startSec": 0.0,
-      "endSec": 110.3,
-      "volume": 0.14
+      "endSec": 143.31
     },
     {
-      "file": "music/pm06/02_pm06_theseus_riddle.mp3",
-      "startSec": 110.3,
-      "endSec": 207.2,
-      "volume": 0.14
+      "file": "music/pm07/02_pm07_fog_tension.mp3",
+      "startSec": 143.31,
+      "endSec": 266.01
     },
     {
-      "file": "music/pm06/03_pm06_midnight_clarity.mp3",
-      "startSec": 213.4,
-      "endSec": 257.19,
-      "volume": 0.14
+      "file": "music/pm07/03_pm07_storm_rescue.mp3",
+      "startSec": 266.01,
+      "endSec": 363.91
     },
     {
-      "file": "music/pm06/04_pm06_newyear_warm.mp3",
-      "startSec": 257.19,
-      "endSec": 291.57,
-      "volume": 0.16
+      "file": "music/pm07/04_pm07_dawn_letters_warm.mp3",
+      "startSec": 363.91,
+      "endSec": 494.5
     }
   ],
-  "credits": [
-    "Narración: Gemini 3.8 Flash Lite TTS (Charon · es-CL)",
-    "B-roll puerto nocturno y fuegos artificiales: Mixkit Free Stock Video License (CC0)",
-    "Música Prólogo–Cap IV: Brrumario Original Procedural Score (CC0, 100% libre de Content ID)",
-    "Música Epílogo + Outro: Blue Dream — Cheel (YouTube Audio Library)",
-    "SFX náuticos y medianoche: Brrumario Procedural SFX (CC0)"
+  "musicSilences": [
+    {
+      "startSec": 147.8,
+      "endSec": 149.1,
+      "fadeSec": 0.18
+    },
+    {
+      "startSec": 247.3,
+      "endSec": 248.6,
+      "fadeSec": 0.18
+    },
+    {
+      "startSec": 417.6,
+      "endSec": 418.9,
+      "fadeSec": 0.18
+    }
   ]
 }

@@ -484,7 +484,7 @@ async function main() {
         '-i',
         mergedWav,
         '-af',
-        'highpass=f=70,lowshelf=g=2.0:f=180,acompressor=threshold=-19dB:ratio=2:attack=20:release=200,loudnorm=I=-14:TP=-1.5:LRA=11',
+        'highpass=f=70,lowshelf=g=2.0:f=180,acompressor=threshold=-19dB:ratio=2:attack=20:release=200,loudnorm=I=-15:TP=-1.5:LRA=11',
         '-ar',
         '44100',
         '-b:a',
@@ -494,7 +494,7 @@ async function main() {
       { stdio: 'pipe' }
     );
     console.log(
-      `[voice] Audio unido (${useGemini ? 'Gemini 3.8 TTS' : 'edge-tts'}) con pausas reales y -14 LUFS.`
+      `[voice] Audio unido (${useGemini ? 'Gemini 3.8 TTS' : 'edge-tts'}) con pausas reales y -15 LUFS.`
     );
   } finally {
     fs.rmSync(segmentsDir, { recursive: true, force: true });

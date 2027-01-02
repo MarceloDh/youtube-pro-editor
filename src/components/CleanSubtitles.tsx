@@ -14,6 +14,7 @@ const PUNCTUATION_END = /[.,?!;:…]["'»”)]*$/;
 const VISUAL_SUBTITLE_TYPES = new Set([
   'broll_video',
   'vector_character_scene',
+  'narrative_animation',
   'motion_graphic_visual',
 ]);
 
